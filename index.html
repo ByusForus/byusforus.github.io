@@ -43,6 +43,23 @@
       background: #000000;
     }
 
+    .admin-only { display: none !important; }
+    body.admin-mode .admin-only { display: inline-flex !important; }
+
+    .admin-indicator-bar {
+      display: none;
+      background: #7a1515;
+      color: #fff;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 102;
+    }
+    body.admin-mode .admin-indicator-bar { display: block; }
+
     /* TOP BANNER */
     .pause-banner {
       background: #000000;
@@ -301,9 +318,304 @@
         font-size: 1.65rem;
       }
     }
+
+    /* MAIN & LIVE STAGE */
+    main {
+      max-width: 1200px;
+      margin: 36px auto;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 26px;
+      background: var(--emerald-accent);
+      border-radius: 3px;
+    }
+
+    .stage-column-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .stream-viewport {
+      background: #000;
+      border: 2px solid var(--gold-accent);
+      border-radius: var(--radius-md);
+      aspect-ratio: 16/9;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.85), 0 0 22px var(--gold-glow);
+    }
+
+    .stream-video-element {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    .stream-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(0, 0, 0, 0.8);
+      border: 1px solid var(--emerald-accent);
+      color: var(--emerald-accent);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    .stream-audio-overlay-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.82);
+      border: 1.5px solid var(--gold-accent);
+      color: var(--gold-accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stream-controls-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(10, 10, 10, 0.92);
+      border: 1px solid var(--gold-accent);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      z-index: 15;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .stream-url-input {
+      flex: 1;
+      min-width: 200px;
+      background: var(--onyx-card);
+      border: 1px solid var(--onyx-border);
+      color: var(--text-main);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .stream-actions-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-stream-action, .standby-file-btn, .btn-load-audio-files {
+      background: var(--emerald-accent);
+      color: #000;
+      border: none;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .stage-chat-card {
+      background: var(--onyx-surface);
+      border: 1.5px solid var(--onyx-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--onyx-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .chat-header h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+    }
+
+    .chat-messages-scroll {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      min-height: 110px;
+    }
+
+    .chat-bubble {
+      background: var(--onyx-card);
+      border: 1px solid var(--onyx-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chat-bubble.council {
+      border-color: var(--emerald-accent);
+      background: rgba(0, 208, 108, 0.08);
+    }
+
+    .chat-author {
+      font-weight: 800;
+      color: var(--emerald-accent);
+      font-size: 0.78rem;
+    }
+
+    .chat-author.gold { color: var(--gold-accent); }
+    .chat-text { color: var(--text-main); font-size: 0.92rem; line-height: 1.4; }
+
+    .chat-input-row {
+      padding: 10px 14px;
+      border-top: 1px solid var(--onyx-border);
+      display: flex;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .chat-input {
+      flex: 1;
+      background: var(--onyx-card);
+      border: 1px solid var(--onyx-border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .chat-send-btn {
+      background: var(--gold-accent);
+      color: #000;
+      border: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .stream-archive-card {
+      background: var(--onyx-surface);
+      border: 1.5px solid var(--emerald-accent);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: 0 0 15px var(--emerald-glow);
+    }
+
+    .archive-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .archive-header-row h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald-accent);
+    }
+
+    .stream-archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .archive-item-card {
+      background: var(--onyx-card);
+      border: 1px solid var(--onyx-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .archive-item-card:hover {
+      border-color: var(--gold-accent);
+      background: rgba(255, 209, 92, 0.08);
+    }
+
+    .archive-item-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+    }
+
+    .archive-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+      padding: 20px;
+      text-align: center;
+      border-top: 1.5px solid var(--onyx-border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
   </style>
 </head>
 <body>
+
+  <div class="admin-indicator-bar">
+    CREATOR EDIT MODE ACTIVE — Click any image or use select buttons to update files. (Press Ctrl+Shift+E to exit)
+  </div>
 
   <!-- TOP BANNER: HOLIDAY COUNTDOWN + 7-DAY STRIKE COUNTDOWN + GUIDANCE -->
   <div class="pause-banner" id="imani-top-boycott-banner">
@@ -376,7 +688,86 @@
     </div>
   </header>
 
+  <main>
+
+    <!-- LIVE BROADCAST STAGE & SANCTUARY -->
+    <section>
+      <h2 class="section-title">Live Broadcast Stage & Sanctuary</h2>
+      <div class="stage-column-layout">
+        <div class="stream-viewport" id="stream-viewport-container">
+          <span class="stream-badge" id="live-indicator">STANDBY • WE R IMANI</span>
+          <button type="button" class="stream-audio-overlay-btn" id="standby-mute-btn" onclick="toggleStandbyAudio()">
+            🔊 <span id="standby-mute-text">Unmute Music</span>
+          </button>
+
+          <video
+            id="standby-motion-player"
+            class="stream-video-element"
+            src="media/videos/unity-in-motion.mp4"
+            poster="media/images/we-r-imani-poster.png"
+            autoplay loop playsinline muted
+            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;"
+          ></video>
+
+          <video
+            id="live-video-player"
+            class="stream-video-element"
+            controls playsinline
+            style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: none; background: #000;"
+          >Your browser does not support HTML5 video.</video>
+
+          <div class="stream-controls-bar admin-only">
+            <input type="text" id="stream-source-url" class="stream-url-input" placeholder="HLS Stream URL (.m3u8) or video file path (.mp4)..." value="http://localhost:8888/live/stage/index.m3u8">
+            <div class="stream-actions-group">
+              <button type="button" class="btn-stream-action" onclick="connectLiveStream()">Connect Stream</button>
+              <button type="button" class="btn-stream-action" style="background: var(--gold-accent);" onclick="triggerFileSelect('local-video-input')">Load Live</button>
+              <button type="button" class="standby-file-btn" onclick="triggerFileSelect('standby-file-input')">Set Standby</button>
+              <input type="file" id="local-video-input" accept="video/*" style="display: none;" onchange="loadLocalVideoFile(event)">
+              <input type="file" id="standby-file-input" accept="video/*" style="display: none;" onchange="loadStandbyVideoFile(event)">
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-chat-card">
+          <div class="chat-header">
+            <h4>Stage Chat & Live Feed</h4>
+            <span style="font-size: 0.72rem; color: var(--emerald-accent); font-weight: 800;">LIVE SYNC</span>
+          </div>
+          <div class="chat-messages-scroll" id="chat-messages-container">
+            <div class="chat-bubble council">
+              <span class="chat-author gold">Chatty Wisdom</span>
+              <span class="chat-text">Welcome to the Stage sanctuary. Move with precision and maintain the frequency.</span>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input-field" class="chat-input" placeholder="Transmit thought to the Stage..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Send</button>
+          </div>
+        </div>
+
+        <div class="stream-archive-card">
+          <div class="archive-header-row">
+            <h3>On-Demand Live Stream Archive</h3>
+            <button type="button" class="btn-load-audio-files admin-only" onclick="triggerFileSelect('archive-video-input')">Add Archive Video</button>
+            <input type="file" id="archive-video-input" accept="video/*" multiple style="display: none;" onchange="loadUserArchiveVideos(event)">
+          </div>
+          <div class="stream-archive-grid" id="stream-archive-container"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ImanI Cultural Movement © 2026. All Rights Reserved.</p>
+    <p style="margin-top: 6px;">
+      <a href="javascript:void(0)" onclick="toggleAdminEditMode()" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem;">Creator Portal</a>
+    </p>
+  </footer>
+
   <script>
+    const SECRET_ADMIN_KEY = "IMANI2026";
+
     const topBoycottSchedule = [
       { name: "Christmas Day", date: "2026-12-25T00:00:00" },
       { name: "New Year's Day", date: "2027-01-01T00:00:00" },
@@ -414,6 +805,42 @@
         text: "Resist post-holiday clearance and 'end-of-season' traps. Review how much money stayed in your pocket during the 7-day strike, move a portion into savings or family reserves, and lock in that discipline for the week ahead."
       }
     };
+
+    const streamArchiveItems = [
+      { title: "Written in the Law — Official Video", meta: "Music Video • HD", src: "https://archive.org/download/written-in-the-law-video/written-in-the-law-video.mp4" },
+      { title: "Written in the Law Letter — Documentary", meta: "Cinema • Chapter 1", src: "https://archive.org/download/written-in-the-law-letter_202609/written-in-the-law-letter.ia.mp4" }
+    ];
+
+    function isEditModeActive() {
+      return localStorage.getItem("imani_admin_edit_mode") === "true" || window.location.search.includes("edit=true");
+    }
+
+    function toggleAdminEditMode() {
+      if (isEditModeActive()) {
+        localStorage.setItem("imani_admin_edit_mode", "false");
+        document.body.classList.remove("admin-mode");
+      } else {
+        const pass = prompt("Enter Creator Passphrase:");
+        if (pass && pass.toUpperCase() === SECRET_ADMIN_KEY) {
+          localStorage.setItem("imani_admin_edit_mode", "true");
+          document.body.classList.add("admin-mode");
+        } else if (pass !== null) {
+          alert("Incorrect passphrase.");
+        }
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
+        e.preventDefault();
+        toggleAdminEditMode();
+      }
+    });
+
+    function triggerFileSelect(id) {
+      const input = document.getElementById(id);
+      if (input) input.click();
+    }
 
     function setTopStrikeBrief(key, btnEl) {
       const info = topStrikeBriefs[key] || topStrikeBriefs.why;
@@ -453,7 +880,6 @@
       setTxt("cd-mins", mins);
       setTxt("cd-secs", secs);
 
-      // 7-day strike window: 3 days before holiday through 3 days after (7 full days = 168 hours)
       const strikeStart = new Date(nextTarget.dt.getTime() - (3 * 24 * 60 * 60 * 1000));
       const strikeEnd = new Date(nextTarget.dt.getTime() + (4 * 24 * 60 * 60 * 1000));
       const strikeLabelEl = document.getElementById("strike-window-label");
@@ -482,9 +908,128 @@
       setTxt("strike-cd-mins", sMins);
     }
 
+    function toggleStandbyAudio() {
+      const video = document.getElementById("standby-motion-player");
+      const muteText = document.getElementById("standby-mute-text");
+      if (!video) return;
+      if (video.muted || video.volume === 0) {
+        video.muted = false;
+        video.volume = 1.0;
+        video.play().then(() => {
+          if (muteText) muteText.textContent = "Mute Music";
+        }).catch(() => {});
+      } else {
+        video.muted = true;
+        if (muteText) muteText.textContent = "Unmute Music";
+      }
+    }
+
+    function playArchiveVideo(src, title) {
+      const standby = document.getElementById("standby-motion-player");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      if (standby) standby.pause();
+      livePlayer.style.display = "block";
+      livePlayer.src = src;
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `ARCHIVE • ${title}`;
+    }
+
+    function connectLiveStream() {
+      const urlInput = document.getElementById("stream-source-url");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!urlInput || !livePlayer) return;
+      const url = urlInput.value.trim();
+      if (!url) return;
+
+      livePlayer.style.display = "block";
+      if (window.Hls && Hls.isSupported() && url.endsWith(".m3u8")) {
+        const hls = new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(livePlayer);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => livePlayer.play().catch(() => {}));
+      } else {
+        livePlayer.src = url;
+        livePlayer.play().catch(() => {});
+      }
+      if (badge) badge.textContent = "LIVE STREAM • ON AIR";
+    }
+
+    function loadLocalVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      livePlayer.style.display = "block";
+      livePlayer.src = URL.createObjectURL(file);
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `LOCAL LIVE • ${file.name}`;
+    }
+
+    function loadStandbyVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const standby = document.getElementById("standby-motion-player");
+      if (!standby) return;
+      standby.src = URL.createObjectURL(file);
+      standby.play().catch(() => {});
+    }
+
+    function loadUserArchiveVideos(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        streamArchiveItems.unshift({
+          title: file.name.replace(/\.[^/.]+$/, ""),
+          meta: "Local Archive • Video",
+          src: URL.createObjectURL(file)
+        });
+      });
+      renderStreamArchive();
+    }
+
+    function renderStreamArchive() {
+      const container = document.getElementById("stream-archive-container");
+      if (!container) return;
+      container.innerHTML = "";
+      streamArchiveItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "archive-item-card";
+        card.onclick = () => playArchiveVideo(item.src, item.title);
+        card.innerHTML = `
+          <div class="archive-item-title">${item.title}</div>
+          <div class="archive-item-meta"><span>${item.meta}</span><span>Play</span></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chat-input-field");
+      const container = document.getElementById("chat-messages-container");
+      if (!input || !container) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      bubble.innerHTML = `
+        <span class="chat-author">Guest</span>
+        <span class="chat-text"></span>
+      `;
+      bubble.querySelector(".chat-text").textContent = text;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+      input.value = "";
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      if (isEditModeActive()) document.body.classList.add("admin-mode");
       updateTopHolidayAndStrikeCountdowns();
       setInterval(updateTopHolidayAndStrikeCountdowns, 1000);
+      renderStreamArchive();
     });
   </script>
 
