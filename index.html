@@ -198,9 +198,9 @@
       background: var(--onyx-card);
       border: 1.5px solid var(--onyx-border);
       color: var(--text-main);
-      padding: 8px 14px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -600,6 +600,128 @@
       justify-content: space-between;
     }
 
+    /* MANIFESTO & DOCTRINE CARDS */
+    .doctrine-card {
+      background: var(--onyx-surface);
+      border: 2px solid var(--gold-accent);
+      border-radius: var(--radius-md);
+      padding: 32px 34px;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.8), 0 0 25px var(--gold-glow);
+    }
+
+    .manifesto-lead {
+      font-size: 1.12rem;
+      color: var(--text-main);
+      line-height: 1.75;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--onyx-border);
+    }
+
+    .manifesto-lead strong {
+      color: var(--gold-accent);
+    }
+
+    .manifesto-pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pillar-tab-btn {
+      background: linear-gradient(135deg, #3d2f00 0%, #b8860b 25%, #ffd700 50%, #daa520 75%, #2a2000 100%);
+      border: 2px solid #ffea85;
+      color: #000000;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+
+    .pillar-tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.45);
+    }
+
+    .pillar-tab-btn.active {
+      background: linear-gradient(135deg, #ffffff 0%, #ffd700 35%, #ffa500 75%, #b8860b 100%);
+      border-color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+    }
+
+    .button-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .revelation-box {
+      background: linear-gradient(145deg, rgba(14, 14, 14, 0.98), rgba(20, 24, 22, 0.96));
+      border: 2.5px solid var(--emerald-accent);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.85), 0 0 30px var(--emerald-glow);
+    }
+
+    .rev-header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rev-tag {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--emerald-accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .rev-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold-accent);
+      text-shadow: 0 0 15px var(--gold-glow);
+      line-height: 1.25;
+    }
+
+    .rev-content {
+      font-size: 1.18rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    .btn-audio-narrate {
+      background: var(--onyx-card);
+      border: 1.5px solid var(--gold-accent);
+      color: var(--gold-accent);
+      padding: 9px 18px;
+      border-radius: 24px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .btn-audio-narrate:hover {
+      background: var(--gold-accent);
+      color: #000;
+    }
+
     footer {
       max-width: 1200px;
       margin: 40px auto 0 auto;
@@ -690,7 +812,7 @@
 
   <main>
 
-    <!-- LIVE BROADCAST STAGE & SANCTUARY -->
+    <!-- 1. LIVE BROADCAST STAGE & SANCTUARY -->
     <section>
       <h2 class="section-title">Live Broadcast Stage & Sanctuary</h2>
       <div class="stage-column-layout">
@@ -756,6 +878,40 @@
       </div>
     </section>
 
+    <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
+    <section id="imani-manifesto-section">
+      <h2 class="section-title">The ImanI Manifesto & Sovereign Doctrine</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          <strong>ImanI</strong> is a declaration of self-definition, faith in action, and sovereign standing—capitalized at both ends to signify the Alpha and Omega of a self-determining people. Select any manifesto pillar below, then click each button to explore its full principle or listen aloud.
+        </p>
+
+        <!-- Category Tabs for the 5 Manifesto Pillars -->
+        <div class="manifesto-pillar-tabs" id="manifesto-category-tabs">
+          <button type="button" class="pillar-tab-btn active" onclick="selectManifestoCategory('origin', this)">1. Origin & Identity</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('mysteries', this)">2. Ten Mysteries of the Name</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('activities', this)">3. Ten Activities of Life</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('codes', this)">4. Operational Codes</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('restitution', this)">5. 9 Pillars of Restitution</button>
+        </div>
+
+        <!-- Dynamic Item Buttons for Selected Pillar -->
+        <div class="button-matrix" id="manifesto-item-buttons"></div>
+
+        <!-- Revelation Display Card -->
+        <div class="revelation-box">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="manifesto-rev-tag">Origin & Identity • 01</div>
+              <h3 class="rev-title" id="manifesto-rev-title">Sovereign Ontology</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateManifesto()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="manifesto-rev-desc"></p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -806,232 +962,39 @@
       }
     };
 
-    const streamArchiveItems = [
-      { title: "Written in the Law — Official Video", meta: "Music Video • HD", src: "https://archive.org/download/written-in-the-law-video/written-in-the-law-video.mp4" },
-      { title: "Written in the Law Letter — Documentary", meta: "Cinema • Chapter 1", src: "https://archive.org/download/written-in-the-law-letter_202609/written-in-the-law-letter.ia.mp4" }
-    ];
-
-    function isEditModeActive() {
-      return localStorage.getItem("imani_admin_edit_mode") === "true" || window.location.search.includes("edit=true");
-    }
-
-    function toggleAdminEditMode() {
-      if (isEditModeActive()) {
-        localStorage.setItem("imani_admin_edit_mode", "false");
-        document.body.classList.remove("admin-mode");
-      } else {
-        const pass = prompt("Enter Creator Passphrase:");
-        if (pass && pass.toUpperCase() === SECRET_ADMIN_KEY) {
-          localStorage.setItem("imani_admin_edit_mode", "true");
-          document.body.classList.add("admin-mode");
-        } else if (pass !== null) {
-          alert("Incorrect passphrase.");
-        }
-      }
-    }
-
-    window.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
-        e.preventDefault();
-        toggleAdminEditMode();
-      }
-    });
-
-    function triggerFileSelect(id) {
-      const input = document.getElementById(id);
-      if (input) input.click();
-    }
-
-    function setTopStrikeBrief(key, btnEl) {
-      const info = topStrikeBriefs[key] || topStrikeBriefs.why;
-      const phaseEl = document.getElementById("guidance-phase");
-      const titleEl = document.getElementById("guidance-title");
-      const textEl = document.getElementById("guidance-text");
-      if (phaseEl) phaseEl.textContent = info.badge;
-      if (titleEl) titleEl.textContent = info.title;
-      if (textEl) textEl.textContent = info.text;
-
-      document.querySelectorAll("#top-strike-tabs .doctrine-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-    }
-
-    function updateTopHolidayAndStrikeCountdowns() {
-      const now = new Date();
-      const upcoming = topBoycottSchedule
-        .map(item => ({ ...item, dt: new Date(item.date) }))
-        .filter(item => item.dt.getTime() > now.getTime())
-        .sort((a, b) => a.dt.getTime() - b.dt.getTime());
-
-      const nextTarget = upcoming[0] || { name: "Christmas Day", dt: new Date("2026-12-25T00:00:00") };
-      const diffMs = Math.max(0, nextTarget.dt.getTime() - now.getTime());
-
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((diffMs % (1000 * 60)) / 1000);
-
-      const setTxt = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = String(val).padStart(2, "0");
-      };
-
-      setTxt("cd-days", days);
-      setTxt("cd-hours", hours);
-      setTxt("cd-mins", mins);
-      setTxt("cd-secs", secs);
-
-      const strikeStart = new Date(nextTarget.dt.getTime() - (3 * 24 * 60 * 60 * 1000));
-      const strikeEnd = new Date(nextTarget.dt.getTime() + (4 * 24 * 60 * 60 * 1000));
-      const strikeLabelEl = document.getElementById("strike-window-label");
-      const subEl = document.getElementById("banner-holiday-name");
-
-      const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      if (subEl) {
-        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(strikeEnd)}`;
-      }
-
-      let strikeRemainingMs;
-      if (now.getTime() >= strikeStart.getTime() && now.getTime() <= strikeEnd.getTime()) {
-        strikeRemainingMs = Math.max(0, strikeEnd.getTime() - now.getTime());
-        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Active (Time Left)";
-      } else {
-        strikeRemainingMs = 7 * 24 * 60 * 60 * 1000;
-        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Length";
-      }
-
-      const sDays = Math.floor(strikeRemainingMs / (1000 * 60 * 60 * 24));
-      const sHours = Math.floor((strikeRemainingMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const sMins = Math.floor((strikeRemainingMs % (1000 * 60 * 60)) / (1000 * 60));
-
-      setTxt("strike-cd-days", sDays);
-      setTxt("strike-cd-hours", sHours);
-      setTxt("strike-cd-mins", sMins);
-    }
-
-    function toggleStandbyAudio() {
-      const video = document.getElementById("standby-motion-player");
-      const muteText = document.getElementById("standby-mute-text");
-      if (!video) return;
-      if (video.muted || video.volume === 0) {
-        video.muted = false;
-        video.volume = 1.0;
-        video.play().then(() => {
-          if (muteText) muteText.textContent = "Mute Music";
-        }).catch(() => {});
-      } else {
-        video.muted = true;
-        if (muteText) muteText.textContent = "Unmute Music";
-      }
-    }
-
-    function playArchiveVideo(src, title) {
-      const standby = document.getElementById("standby-motion-player");
-      const livePlayer = document.getElementById("live-video-player");
-      const badge = document.getElementById("live-indicator");
-      if (!livePlayer) return;
-      if (standby) standby.pause();
-      livePlayer.style.display = "block";
-      livePlayer.src = src;
-      livePlayer.play().catch(() => {});
-      if (badge) badge.textContent = `ARCHIVE • ${title}`;
-    }
-
-    function connectLiveStream() {
-      const urlInput = document.getElementById("stream-source-url");
-      const livePlayer = document.getElementById("live-video-player");
-      const badge = document.getElementById("live-indicator");
-      if (!urlInput || !livePlayer) return;
-      const url = urlInput.value.trim();
-      if (!url) return;
-
-      livePlayer.style.display = "block";
-      if (window.Hls && Hls.isSupported() && url.endsWith(".m3u8")) {
-        const hls = new Hls();
-        hls.loadSource(url);
-        hls.attachMedia(livePlayer);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => livePlayer.play().catch(() => {}));
-      } else {
-        livePlayer.src = url;
-        livePlayer.play().catch(() => {});
-      }
-      if (badge) badge.textContent = "LIVE STREAM • ON AIR";
-    }
-
-    function loadLocalVideoFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const livePlayer = document.getElementById("live-video-player");
-      const badge = document.getElementById("live-indicator");
-      if (!livePlayer) return;
-      livePlayer.style.display = "block";
-      livePlayer.src = URL.createObjectURL(file);
-      livePlayer.play().catch(() => {});
-      if (badge) badge.textContent = `LOCAL LIVE • ${file.name}`;
-    }
-
-    function loadStandbyVideoFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const standby = document.getElementById("standby-motion-player");
-      if (!standby) return;
-      standby.src = URL.createObjectURL(file);
-      standby.play().catch(() => {});
-    }
-
-    function loadUserArchiveVideos(event) {
-      const files = Array.from(event.target.files || []);
-      files.forEach(file => {
-        streamArchiveItems.unshift({
-          title: file.name.replace(/\.[^/.]+$/, ""),
-          meta: "Local Archive • Video",
-          src: URL.createObjectURL(file)
-        });
-      });
-      renderStreamArchive();
-    }
-
-    function renderStreamArchive() {
-      const container = document.getElementById("stream-archive-container");
-      if (!container) return;
-      container.innerHTML = "";
-      streamArchiveItems.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "archive-item-card";
-        card.onclick = () => playArchiveVideo(item.src, item.title);
-        card.innerHTML = `
-          <div class="archive-item-title">${item.title}</div>
-          <div class="archive-item-meta"><span>${item.meta}</span><span>Play</span></div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function sendChatMessage() {
-      const input = document.getElementById("chat-input-field");
-      const container = document.getElementById("chat-messages-container");
-      if (!input || !container) return;
-      const text = input.value.trim();
-      if (!text) return;
-
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      bubble.innerHTML = `
-        <span class="chat-author">Guest</span>
-        <span class="chat-text"></span>
-      `;
-      bubble.querySelector(".chat-text").textContent = text;
-      container.appendChild(bubble);
-      container.scrollTop = container.scrollHeight;
-      input.value = "";
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      if (isEditModeActive()) document.body.classList.add("admin-mode");
-      updateTopHolidayAndStrikeCountdowns();
-      setInterval(updateTopHolidayAndStrikeCountdowns, 1000);
-      renderStreamArchive();
-    });
-  </script>
-
-</body>
-</html>
+    const manifestoSections = {
+      origin: {
+        label: "Origin & Identity",
+        items: [
+          { code: "01", title: "Sovereign Ontology", desc: "Moving away from external labels and assigned adjectives, ImanI stands as a proper noun representing self-defined standing, spiritual clarity, and original character." },
+          { code: "02", title: "The People of Faith", desc: "Rooted in unwavering conviction, ImanI affirms a people anchored in inner truth, discipline, and purposeful self-determination." },
+          { code: "03", title: "Faith in Action", desc: "Faith is measured not by passive wishes, but by daily stewardship—how we build, protect our households, and circulate resources among ourselves." },
+          { code: "04", title: "Proper Noun Identity", desc: "Both initial and final letters are capitalized in ImanI to anchor beginning and end in sovereign authority—never reduced to a temporary adjective." },
+          { code: "05", title: "I M Very Beautiful", desc: "Spoken aloud, ImanI carries the living affirmation 'I M very beautiful'—restoring self-worth, dignity, and clarity of mind." },
+          { code: "06", title: "Emerald, Onyx & Gold", desc: "Three foundational colors define the visual covenant: Emerald for growth and awakening, Onyx for strength and rooted identity, and Gold for enduring value and destiny." }
+        ]
+      },
+      mysteries: {
+        label: "Ten Mysteries of the Name",
+        items: [
+          { code: "01", title: "Alpha and Omega", desc: "The two capitalized 'I' bookends symbolize the complete cycle—awareness at the beginning and mastery at the culmination." },
+          { code: "02", title: "The Me in the Essence", desc: "At the center of ImanI sits 'man'—reminding every individual that personal accountability and consciousness live at the core." },
+          { code: "03", title: "Pillars of Solomon", desc: "The twin vertical 'I' pillars stand like temple columns framing wisdom, balance, and measured judgment." },
+          { code: "04", title: "Sun and Moon Power", desc: "Harmonizing active execution (solar) with reflective strategy (lunar) so every move is both bold and calculated." },
+          { code: "05", title: "I and I", desc: "Unity between the individual self and the collective family—recognizing that strengthening one strengthens the whole." },
+          { code: "06", title: "I M is I am", desc: "A direct statement of present-tense existence and self-authorship: standing in your own name without asking permission." },
+          { code: "07", title: "I M ani", desc: "Linking personal presence ('I M') with beauty, grace, and intentional purpose ('ani')." },
+          { code: "08", title: "Initiation", desc: "Entering a higher standard of personal conduct, financial discipline, and continuous self-education." },
+          { code: "09", title: "Strategy", desc: "Thinking three steps ahead—replacing emotional reaction with long-range planning and quiet execution." },
+          { code: "10", title: "1 0 1 ImanI 3 6 9", desc: "Structural symmetry and rhythm: order, balance, and alignment across thought, word, and action." }
+        ]
+      },
+      activities: {
+        label: "Ten Activities of Life",
+        items: [
+          { code: "01", title: "Economics", desc: "Practicing Ujamaa (cooperative economics), retaining capital inside our households, and supporting community-owned enterprises." },
+          { code: "02", title: "Education", desc: "Making every home the first school of life—teaching critical thinking, financial literacy, and true history." },
+          { code: "03", title: "Entertainment", desc: "Creating original music, cinema, art, and storytelling that uplift consciousness rather than programming self-defeat." },
+          { code: "04", title: "Health", desc: "Treating physical, mental, and spiritual vitality as civilization maintenance through clean nutrition, movement, and rest." },
+          { code: "05", title: "Labor", desc: "Directing our skills, time, and craftsmanship toward building lasting assets we control." },
+          { code: "06", title: "Law", desc: "Understanding governance, contracts,
