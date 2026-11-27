@@ -1,4 +1,312 @@
-<div class="pause-banner" id="imani-top-boycott-banner">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>ImanI — Live Stage, Cultural Vault & Doctrine</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ImanI">
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+  <style>
+    :root {
+      --onyx-deep: #000000;
+      --onyx-surface: rgba(14, 14, 14, 0.94);
+      --onyx-card: rgba(22, 22, 22, 0.92);
+      --onyx-border: #222624;
+      --emerald-accent: #00D06C;
+      --emerald-glow: rgba(0, 208, 108, 0.25);
+      --gold-accent: #FFD15C;
+      --gold-glow: rgba(255, 209, 92, 0.2);
+      --purple-accent: #A855F7;
+      --purple-glow: rgba(168, 85, 247, 0.3);
+      --text-main: #F4F6F5;
+      --text-muted: #9BA8A1;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding-bottom: 60px;
+      min-height: 100vh;
+      background: #000000;
+    }
+
+    /* TOP BANNER */
+    .pause-banner {
+      background: #000000;
+      border-bottom: 2px solid var(--gold-accent);
+      padding: 16px 24px;
+      position: relative;
+      z-index: 101;
+      box-shadow: 0 4px 25px var(--gold-glow);
+    }
+
+    .pause-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .pause-text-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pause-indicator {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--gold-accent);
+      box-shadow: 0 0 12px var(--gold-accent);
+      animation: pulse 2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .pause-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--gold-accent);
+      text-transform: uppercase;
+    }
+
+    .pause-subtitle {
+      font-size: 1.02rem;
+      color: var(--emerald-accent);
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .countdown-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .countdown-group-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .countdown-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .countdown-unit {
+      background: var(--onyx-surface);
+      border: 1.5px solid var(--emerald-accent);
+      border-radius: 8px;
+      padding: 6px 12px;
+      text-align: center;
+      min-width: 58px;
+    }
+
+    .countdown-unit.strike-unit {
+      border-color: var(--gold-accent);
+    }
+
+    .countdown-val {
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--emerald-accent);
+      line-height: 1.1;
+    }
+
+    .countdown-unit.strike-unit .countdown-val {
+      color: var(--gold-accent);
+    }
+
+    .countdown-lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .fast-guidance-bar {
+      max-width: 1200px;
+      margin: 16px auto 4px auto;
+      background: rgba(18, 18, 18, 0.98);
+      border: 2px solid var(--emerald-accent);
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 0 20px var(--emerald-glow);
+    }
+
+    .guidance-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .strike-tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .doctrine-btn {
+      background: var(--onyx-card);
+      border: 1.5px solid var(--onyx-border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .doctrine-btn span.badge {
+      color: var(--gold-accent);
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+
+    .doctrine-btn:hover {
+      border-color: var(--emerald-accent);
+      background: rgba(0, 208, 108, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .doctrine-btn.active {
+      border-color: var(--gold-accent);
+      background: rgba(255, 209, 92, 0.18);
+      color: var(--gold-accent);
+      box-shadow: 0 0 14px var(--gold-glow);
+    }
+
+    .guidance-phase-badge {
+      background: #000000;
+      border: 1.5px solid var(--gold-accent);
+      color: var(--gold-accent);
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 7px 14px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .guidance-body {
+      font-size: 1.08rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .guidance-body strong {
+      color: var(--emerald-accent);
+      font-weight: 800;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: 1px solid var(--onyx-border);
+      background: rgba(0, 0, 0, 0.98);
+      width: 100%;
+    }
+
+    .header-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      align-items: center;
+      padding: 18px 24px;
+      gap: 16px;
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .header-proclamation {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .header-proclamation.emerald {
+      color: var(--emerald-accent);
+      text-shadow: 0 0 14px var(--emerald-glow);
+    }
+
+    .header-proclamation.gold {
+      color: var(--gold-accent);
+      text-shadow: 0 0 14px var(--gold-glow);
+    }
+
+    .header-center {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .header-emblem-large {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      max-height: 240px;
+      object-fit: contain;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .header-layout {
+        grid-template-columns: 1fr;
+      }
+      .header-proclamation {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BANNER: HOLIDAY COUNTDOWN + 7-DAY STRIKE COUNTDOWN + GUIDANCE -->
+  <div class="pause-banner" id="imani-top-boycott-banner">
     <div class="pause-content">
       <div class="pause-text-wrap">
         <div class="pause-indicator"></div>
@@ -8,9 +316,9 @@
         </div>
       </div>
 
-      <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center;">
+      <div class="countdown-groups">
         <div>
-          <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--gold-accent); font-weight: 800; margin-bottom: 4px; letter-spacing: 0.05em;">Until Next Holiday</div>
+          <div class="countdown-group-label" style="color: var(--gold-accent);">Until Next Holiday</div>
           <div class="countdown-display">
             <div class="countdown-unit"><div class="countdown-val" id="cd-days">00</div><div class="countdown-lbl">Days</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
@@ -20,30 +328,165 @@
         </div>
 
         <div>
-          <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--emerald-accent); font-weight: 800; margin-bottom: 4px; letter-spacing: 0.05em;" id="strike-window-label">7-Day Strike Countdown</div>
+          <div class="countdown-group-label" style="color: var(--emerald-accent);" id="strike-window-label">7-Day Strike Countdown</div>
           <div class="countdown-display">
-            <div class="countdown-unit" style="border-color: var(--gold-accent);"><div class="countdown-val" id="strike-cd-days" style="color: var(--gold-accent);">07</div><div class="countdown-lbl">Strike Days</div></div>
-            <div class="countdown-unit" style="border-color: var(--gold-accent);"><div class="countdown-val" id="strike-cd-hours" style="color: var(--gold-accent);">00</div><div class="countdown-lbl">Hours</div></div>
-            <div class="countdown-unit" style="border-color: var(--gold-accent);"><div class="countdown-val" id="strike-cd-mins" style="color: var(--gold-accent);">00</div><div class="countdown-lbl">Mins</div></div>
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-days">07</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="fast-guidance-bar" id="fast-guidance-container" style="flex-direction: column; align-items: stretch; gap: 12px;">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;" id="top-strike-tabs">
-          <button type="button" class="doctrine-btn active" style="padding: 7px 14px; font-size: 0.85rem;" onclick="setTopStrikeBrief('why', this)"><span class="badge">01</span> Y We Strike</button>
-          <button type="button" class="doctrine-btn" style="padding: 7px 14px; font-size: 0.85rem;" onclick="setTopStrikeBrief('prep', this)"><span class="badge">02</span> Days 1–3 Prep</button>
-          <button type="button" class="doctrine-btn" style="padding: 7px 14px; font-size: 0.85rem;" onclick="setTopStrikeBrief('strike', this)"><span class="badge">03</span> What 2 Do On Strike</button>
-          <button type="button" class="doctrine-btn" style="padding: 7px 14px; font-size: 0.85rem;" onclick="setTopStrikeBrief('after', this)"><span class="badge">04</span> Days 5–7 Discipline</button>
+    <div class="fast-guidance-bar" id="fast-guidance-container">
+      <div class="guidance-top-row">
+        <div class="strike-tabs-row" id="top-strike-tabs">
+          <button type="button" class="doctrine-btn active" onclick="setTopStrikeBrief('why', this)"><span class="badge">01</span> Y We Strike</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('prep', this)"><span class="badge">02</span> Days 1–3 Prep</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('strike', this)"><span class="badge">03</span> What 2 Do On Strike</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('after', this)"><span class="badge">04</span> Days 5–7 Discipline</button>
         </div>
-        <div class="guidance-phase-badge" id="guidance-phase">3 + 1 + 3 STRIKE</div>
+        <div class="guidance-phase-badge" id="guidance-phase">Y WE STRIKE</div>
       </div>
 
       <div class="guidance-body">
         <strong id="guidance-title">Y We Strike & Fast</strong>:
-        <span id="guidance-text">Commercialized holidays drain household reserves into outside retail and debt cycles without building our own independence. A quiet 7-day economic strike shifts our focus from spending to self-reliance, family order, and remembrance.</span>
+        <span id="guidance-text">Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance.</span>
       </div>
     </div>
   </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-layout">
+      <div class="header-left">
+        <div class="header-proclamation emerald">ImanI R a new people</div>
+      </div>
+      <div class="header-center">
+        <img
+          id="header-emblem-view"
+          src="media/images/websitepix/header-emblem.png"
+          alt="ImanI Emblem"
+          class="header-emblem-large"
+        >
+      </div>
+      <div class="header-right">
+        <div class="header-proclamation gold">Onyx is the new black</div>
+      </div>
+    </div>
+  </header>
+
+  <script>
+    const topBoycottSchedule = [
+      { name: "Christmas Day", date: "2026-12-25T00:00:00" },
+      { name: "New Year's Day", date: "2027-01-01T00:00:00" },
+      { name: "Birthday of Martin Luther King, Jr.", date: "2027-01-18T00:00:00" },
+      { name: "Washington's Birthday", date: "2027-02-15T00:00:00" },
+      { name: "Memorial Day", date: "2027-05-31T00:00:00" },
+      { name: "Juneteenth National Independence Day", date: "2027-06-18T00:00:00" },
+      { name: "Independence Day", date: "2027-07-05T00:00:00" },
+      { name: "Labor Day", date: "2027-09-06T00:00:00" },
+      { name: "Columbus Day", date: "2027-10-11T00:00:00" },
+      { name: "Veterans Day", date: "2027-11-11T00:00:00" },
+      { name: "Thanksgiving Day", date: "2027-11-25T00:00:00" },
+      { name: "Christmas Day", date: "2027-12-24T00:00:00" }
+    ];
+
+    const topStrikeBriefs = {
+      why: {
+        badge: "Y WE STRIKE",
+        title: "Y We Strike & Fast",
+        text: "Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance."
+      },
+      prep: {
+        badge: "DAYS 1–3 PREP",
+        title: "What 2 Do Before the Holiday (3 Days Prep)",
+        text: "Audit upcoming expenses, stock up on everyday household essentials and fresh food ahead of time, settle bills early so nothing forces an emergency purchase, and set a firm zero-nonessential-spending rule."
+      },
+      strike: {
+        badge: "STRIKE ACTION",
+        title: "What 2 Do While Striking",
+        text: "Keep commercial spending at zero—skip retail sales, impulse online carts, and restaurant/event markups. Use the quiet time to cook at home, organize household finances, listen to ImanI audio, write or create, and hold real family conversations."
+      },
+      after: {
+        badge: "DAYS 5–7 DISCIPLINE",
+        title: "What 2 Do After the Holiday (3 Days Discipline)",
+        text: "Resist post-holiday clearance and 'end-of-season' traps. Review how much money stayed in your pocket during the 7-day strike, move a portion into savings or family reserves, and lock in that discipline for the week ahead."
+      }
+    };
+
+    function setTopStrikeBrief(key, btnEl) {
+      const info = topStrikeBriefs[key] || topStrikeBriefs.why;
+      const phaseEl = document.getElementById("guidance-phase");
+      const titleEl = document.getElementById("guidance-title");
+      const textEl = document.getElementById("guidance-text");
+      if (phaseEl) phaseEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (textEl) textEl.textContent = info.text;
+
+      document.querySelectorAll("#top-strike-tabs .doctrine-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function updateTopHolidayAndStrikeCountdowns() {
+      const now = new Date();
+      const upcoming = topBoycottSchedule
+        .map(item => ({ ...item, dt: new Date(item.date) }))
+        .filter(item => item.dt.getTime() > now.getTime())
+        .sort((a, b) => a.dt.getTime() - b.dt.getTime());
+
+      const nextTarget = upcoming[0] || { name: "Christmas Day", dt: new Date("2026-12-25T00:00:00") };
+      const diffMs = Math.max(0, nextTarget.dt.getTime() - now.getTime());
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val).padStart(2, "0");
+      };
+
+      setTxt("cd-days", days);
+      setTxt("cd-hours", hours);
+      setTxt("cd-mins", mins);
+      setTxt("cd-secs", secs);
+
+      // 7-day strike window: 3 days before holiday through 3 days after (7 full days = 168 hours)
+      const strikeStart = new Date(nextTarget.dt.getTime() - (3 * 24 * 60 * 60 * 1000));
+      const strikeEnd = new Date(nextTarget.dt.getTime() + (4 * 24 * 60 * 60 * 1000));
+      const strikeLabelEl = document.getElementById("strike-window-label");
+      const subEl = document.getElementById("banner-holiday-name");
+
+      const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      if (subEl) {
+        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(strikeEnd)}`;
+      }
+
+      let strikeRemainingMs;
+      if (now.getTime() >= strikeStart.getTime() && now.getTime() <= strikeEnd.getTime()) {
+        strikeRemainingMs = Math.max(0, strikeEnd.getTime() - now.getTime());
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Active (Time Left)";
+      } else {
+        strikeRemainingMs = 7 * 24 * 60 * 60 * 1000;
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Length";
+      }
+
+      const sDays = Math.floor(strikeRemainingMs / (1000 * 60 * 60 * 24));
+      const sHours = Math.floor((strikeRemainingMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const sMins = Math.floor((strikeRemainingMs % (1000 * 60 * 60)) / (1000 * 60));
+
+      setTxt("strike-cd-days", sDays);
+      setTxt("strike-cd-hours", sHours);
+      setTxt("strike-cd-mins", sMins);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      updateTopHolidayAndStrikeCountdowns();
+      setInterval(updateTopHolidayAndStrikeCountdowns, 1000);
+    });
+  </script>
+
+</body>
+</html>
