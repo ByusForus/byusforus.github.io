@@ -40,7 +40,7 @@
       overflow-y: auto;
     }
 
-    /* ACTUAL ONYX, EMERALD & GOLD STONE BACKGROUND */
+    /* FACETED EMERALD, ONYX & GOLD (#D4AF37) MINERAL BACKGROUND */
     body {
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -48,14 +48,15 @@
       padding-bottom: 64px;
       background-color: #060908;
       background-image:
-        linear-gradient(180deg, rgba(5, 8, 6, 0.44) 0%, rgba(5, 8, 6, 0.36) 50%, rgba(5, 8, 6, 0.48) 100%),
-        url("media/images/minerals/onyx-stone.avif"),
-        url("media/images/minerals/emerald-crystals.jpg"),
-        url("media/images/minerals/gold-nuggets.jpg");
-      background-size: 100% 100%, 100% auto, 560px 560px, 560px 560px;
-      background-position: center top, center top, left 650px, right 1350px;
-      background-repeat: no-repeat, repeat-y, repeat, repeat;
-      background-blend-mode: normal, normal, soft-light, lighten;
+        linear-gradient(122deg, transparent 48.8%, rgba(212, 175, 55, 0.42) 49.4%, rgba(255, 209, 92, 0.56) 50%, rgba(212, 175, 55, 0.42) 50.6%, transparent 51.2%),
+        linear-gradient(34deg, transparent 63.7%, rgba(212, 175, 55, 0.34) 64.3%, rgba(255, 209, 92, 0.44) 64.8%, transparent 65.4%),
+        linear-gradient(152deg, transparent 21.6%, rgba(212, 175, 55, 0.28) 22.1%, transparent 22.6%),
+        radial-gradient(circle, rgba(212, 175, 55, 0.48) 1.3px, transparent 1.7px),
+        radial-gradient(circle, rgba(255, 209, 92, 0.34) 1px, transparent 1.5px),
+        linear-gradient(135deg, #050807 0%, #050807 24%, #0C3622 24.2%, #082316 48%, #060908 48.2%, #060908 72%, #0E3E27 72.2%, #060908 100%),
+        linear-gradient(45deg, rgba(0, 208, 108, 0.14) 0%, rgba(0, 208, 108, 0.14) 33%, rgba(6, 9, 8, 0.86) 33.2%, rgba(6, 9, 8, 0.86) 66%, rgba(212, 175, 55, 0.16) 66.2%, rgba(6, 9, 8, 0.96) 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 92px 92px, 420px 420px, 320px 320px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 28px 36px, 0 0, 0 0;
     }
 
     .admin-only { display: none !important; }
@@ -74,7 +75,7 @@
 
     /* TOP BANNER */
     .pause-banner {
-      background: rgba(6, 9, 8, 0.92);
+      background: rgba(6, 9, 8, 0.93);
       border-bottom: 2px solid var(--gold-accent);
       padding: 16px 24px;
       box-shadow: 0 4px 25px var(--gold-glow);
@@ -264,7 +265,7 @@
     /* HEADER */
     header {
       border-bottom: 1.5px solid rgba(212, 175, 55, 0.5);
-      background: rgba(6, 9, 8, 0.92);
+      background: rgba(6, 9, 8, 0.93);
       width: 100%;
     }
 
@@ -359,59 +360,63 @@
       border-radius: 3px;
     }
 
-    /* BORDERLESS 3D PROCLAMATION ABOVE MANIFESTO */
-    .manifesto-popout-proclamation {
+    /* BORDERLESS 3D POP-OUT PROCLAMATION RIGHT ABOVE MANIFESTO */
+    .manifesto-hero-proclamation {
       border: none;
       background: transparent;
       box-shadow: none;
-      padding: 12px 8px 4px 8px;
-      margin-bottom: -18px;
+      padding: 14px 8px 6px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      transform: perspective(700px) translateZ(24px);
     }
 
-    .popout-line-1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1.12;
-      color: var(--gold-bright);
-      text-shadow:
-        0 2px 0 #8a6914,
-        0 4px 0 #57410a,
-        0 6px 0 #2b2004,
-        0 14px 28px rgba(0, 0, 0, 0.98),
-        0 0 24px rgba(212, 175, 55, 0.45);
-    }
-
-    .popout-line-2 {
-      font-size: clamp(1.85rem, 4vw, 2.95rem);
-      font-weight: 900;
-      letter-spacing: 0.02em;
-      line-height: 1.16;
-      color: #ffffff;
-      text-shadow:
-        0 2px 0 #008c48,
-        0 4px 0 #00592d,
-        0 6px 0 #052616,
-        0 14px 28px rgba(0, 0, 0, 0.98),
-        0 0 22px rgba(0, 208, 108, 0.35);
-    }
-
-    .popout-line-3 {
-      font-size: clamp(1.9rem, 4.1vw, 3.05rem);
-      font-weight: 900;
+    .manifesto-hero-line {
+      font-size: clamp(1.85rem, 4.1vw, 3.35rem);
+      font-weight: 950;
       letter-spacing: 0.03em;
-      line-height: 1.16;
-      color: var(--emerald-accent);
+      line-height: 1.22;
+      background: transparent;
+      border: none;
+    }
+
+    .manifesto-hero-line.emerald-pop {
+      color: #10FF8B;
       text-shadow:
-        0 2px 0 #00733b,
-        0 4px 0 #004523,
-        0 6px 0 #031f10,
-        0 16px 32px rgba(0, 0, 0, 0.99),
-        0 0 26px rgba(0, 208, 108, 0.42);
+        0 1px 0 #008A48,
+        0 2px 0 #006635,
+        0 3px 0 #004423,
+        0 4px 0 #022412,
+        0 10px 22px rgba(0, 0, 0, 0.95),
+        0 0 24px rgba(0, 208, 108, 0.5);
+    }
+
+    .manifesto-hero-line.gold-pop {
+      color: #FFE27A;
+      text-shadow:
+        0 1px 0 #B5891A,
+        0 2px 0 #8C660E,
+        0 3px 0 #634606,
+        0 4px 0 #382602,
+        0 10px 22px rgba(0, 0, 0, 0.95),
+        0 0 24px rgba(212, 175, 55, 0.55);
+    }
+
+    .manifesto-hero-line.sovereign-pop {
+      font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+      color: #FFF3B0;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+      text-shadow:
+        0 1px 0 #C49622,
+        0 2px 0 #967012,
+        0 3px 0 #694C08,
+        0 4px 0 #008A48,
+        0 6px 0 #021F10,
+        0 14px 28px rgba(0, 0, 0, 0.98),
+        0 0 30px rgba(255, 209, 92, 0.65);
     }
 
     .stage-column-layout {
@@ -674,7 +679,7 @@
 
     /* MANIFESTO & DOCTRINE CARDS */
     .doctrine-card {
-      background: rgba(10, 14, 12, 0.91);
+      background: rgba(10, 14, 12, 0.92);
       border: 2px solid var(--gold-accent);
       border-radius: var(--radius-md);
       padding: 32px 34px;
@@ -734,7 +739,7 @@
     }
 
     .revelation-box {
-      background: rgba(13, 20, 16, 0.93);
+      background: rgba(13, 20, 16, 0.94);
       border: 2.5px solid var(--emerald-accent);
       border-radius: var(--radius-md);
       padding: 28px 32px;
@@ -815,7 +820,7 @@
       max-height: 430px;
       overflow-y: auto;
       padding: 10px;
-      background: rgba(6, 9, 8, 0.92);
+      background: rgba(6, 9, 8, 0.94);
       border: 1.5px solid var(--onyx-border);
       border-radius: var(--radius-sm);
     }
@@ -1285,15 +1290,16 @@
       </div>
     </section>
 
-    <!-- BORDERLESS 3D PROCLAMATION RIGHT ABOVE MANIFESTO -->
-    <div class="manifesto-popout-proclamation" aria-label="ImanI Faith Proclamation">
-      <div class="popout-line-1">ImanI is faith,</div>
-      <div class="popout-line-2">faith is the substance of things hoped for,</div>
-      <div class="popout-line-3">the evidence of things not seen.”</div>
-    </div>
-
     <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
     <section id="imani-manifesto-section">
+      <!-- BORDERLESS 3D PROCLAMATION RIGHT ABOVE THE MANIFESTO -->
+      <div class="manifesto-hero-proclamation" aria-label="ImanI Faith Proclamation">
+        <div class="manifesto-hero-line emerald-pop">ImanI is faith,</div>
+        <div class="manifesto-hero-line gold-pop">faith is the substance of things hoped for,</div>
+        <div class="manifesto-hero-line emerald-pop">the evidence of things not seen.”</div>
+        <div class="manifesto-hero-line sovereign-pop">We R the people of ImanI.</div>
+      </div>
+
       <h2 class="section-title">The ImanI Manifesto & Sovereign Doctrine</h2>
       <div class="doctrine-card">
         <p class="manifesto-lead">
