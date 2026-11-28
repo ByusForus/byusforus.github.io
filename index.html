@@ -42,14 +42,11 @@
       min-height: 100vh;
       background-color: #050706;
       background-image:
-        /* Prominent Gold (#D4AF37) mineral veins & metallic seams */
         linear-gradient(122deg, transparent 48.9%, rgba(212, 175, 55, 0.42) 49.4%, rgba(255, 209, 92, 0.55) 50%, rgba(212, 175, 55, 0.42) 50.6%, transparent 51.1%),
         linear-gradient(34deg, transparent 63.8%, rgba(212, 175, 55, 0.34) 64.3%, rgba(255, 209, 92, 0.44) 64.8%, transparent 65.3%),
         linear-gradient(152deg, transparent 21.8%, rgba(212, 175, 55, 0.28) 22.2%, transparent 22.6%),
-        /* Gold mineral grain & crystalline flecks */
         radial-gradient(circle, rgba(212, 175, 55, 0.45) 1.2px, transparent 1.6px),
         radial-gradient(circle, rgba(255, 209, 92, 0.32) 1px, transparent 1.5px),
-        /* Crisp Emerald & Onyx cut-mineral geometric facets */
         linear-gradient(135deg, #040605 0%, #040605 24%, #092919 24.2%, #061C12 48%, #050706 48.2%, #050706 72%, #0B301E 72.2%, #050706 100%),
         linear-gradient(45deg, rgba(0, 208, 108, 0.1) 0%, rgba(0, 208, 108, 0.1) 33%, rgba(5, 7, 6, 0.9) 33.2%, rgba(5, 7, 6, 0.9) 66%, rgba(212, 175, 55, 0.12) 66.2%, rgba(5, 7, 6, 1) 100%);
       background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 92px 92px, 420px 420px, 320px 320px;
@@ -743,6 +740,86 @@
       color: #000;
     }
 
+    /* RUNNING HOLIDAY CALENDAR GRID */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .calendar-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calendar-scroll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #060908;
+      border: 1.5px solid var(--onyx-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .holiday-row-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--onyx-card);
+      border: 1.5px solid var(--onyx-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .holiday-row-card:hover,
+    .holiday-row-card.active {
+      border-color: var(--gold-accent);
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .holiday-row-card.next-up {
+      border-left: 4px solid var(--emerald-accent);
+    }
+
+    .holiday-row-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .holiday-row-meta {
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .holiday-row-strike {
+      font-size: 0.78rem;
+      color: var(--emerald-accent);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .holiday-days-badge {
+      background: #050706;
+      border: 1px solid var(--emerald-accent);
+      color: var(--emerald-accent);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
     footer {
       max-width: 1200px;
       margin: 40px auto 0 auto;
@@ -1002,6 +1079,37 @@
       </div>
     </section>
 
+    <!-- 5. RUNNING HOLIDAY BOYCOTT & 7-DAY ECONOMIC FAST CALENDAR -->
+    <section id="running-holiday-calendar-section">
+      <h2 class="section-title">Running Holiday Boycott & 7-Day Economic Fast Calendar</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          Each observance follows the <strong>3 + 1 + 3 = 7-Day Economic Fast</strong>: 3 days of preparation before the holiday, 1 day of sovereign reflection on the holiday itself, and 3 days of disciplined non-spending afterward. Select any upcoming holiday in the running calendar below to view its 7-day strike dates, live countdown, and full ImanI reasoning.
+        </p>
+
+        <div class="calendar-grid">
+          <!-- Left: Running Upcoming Holiday List -->
+          <div class="calendar-scroll-list" id="holiday-calendar-container"></div>
+
+          <!-- Right: Selected Holiday Details & Sovereign Reasoning -->
+          <div class="revelation-box" id="holiday-info-box">
+            <div class="rev-header-wrap">
+              <div>
+                <div class="rev-tag" id="info-holiday-date">Next Holiday • December 25, 2026</div>
+                <h3 class="rev-title" id="info-holiday-title">Christmas Day</h3>
+              </div>
+              <button type="button" class="btn-audio-narrate" onclick="narrateHolidayInfo()">🔊 Listen</button>
+            </div>
+            <p style="font-size: 0.96rem; color: var(--emerald-accent); font-weight: 800; margin-bottom: 12px;" id="info-holiday-window">
+              7-Day Economic Fast Window: Dec 22 – Dec 28, 2026
+            </p>
+            <p class="rev-content" id="info-holiday-brief" style="font-size: 1.02rem; color: var(--text-muted); margin-bottom: 14px;"></p>
+            <p class="rev-content" id="info-holiday-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -1014,18 +1122,73 @@
   <script>
     const SECRET_ADMIN_KEY = "IMANI2026";
 
-    const topBoycottSchedule = [
-      { name: "Christmas Day", date: "2026-12-25T00:00:00" },
-      { name: "New Year's Day", date: "2027-01-01T00:00:00" },
-      { name: "Birthday of Martin Luther King, Jr.", date: "2027-01-18T00:00:00" },
-      { name: "Washington's Birthday", date: "2027-02-15T00:00:00" },
-      { name: "Memorial Day", date: "2027-05-31T00:00:00" },
-      { name: "Juneteenth National Independence Day", date: "2027-06-18T00:00:00" },
-      { name: "Independence Day", date: "2027-07-05T00:00:00" },
-      { name: "Labor Day", date: "2027-09-06T00:00:00" },
-      { name: "Columbus Day", date: "2027-10-11T00:00:00" },
-      { name: "Veterans Day", date: "2027-11-11T00:00:00" },
-      { name: "Thanksgiving Day", date: "2027-11-25T00:00:00" }
+    const runningHolidaysSchedule = [
+      {
+        name: "Christmas Day",
+        date: "2026-12-25T00:00:00",
+        brief: "Commercialized into an annual debt and impulse-shopping cycle designed to drain household reserves.",
+        why: "Christmas has been turned into a heavy retail and debt trap that extracts billions from working households every December. By observing our 7-day economic fast (Dec 22–28), we step outside debt-driven buying and center peace, family unity, and true inner wealth."
+      },
+      {
+        name: "New Year's Day",
+        date: "2027-01-01T00:00:00",
+        brief: "The calendar reset, often marked by costly entertainment and impulse spending.",
+        why: "Initiating the new year with a 7-day economic fast locks in financial discipline from day one—keeping reserves inside our households rather than handing them over to outside commercial ledgers."
+      },
+      {
+        name: "Birthday of Martin Luther King, Jr.",
+        date: "2027-01-18T00:00:00",
+        brief: "Too often reduced by retailers to a clearance-sale weekend instead of economic self-determination.",
+        why: "Dr. King's call for economic justice and collective self-reliance is diluted when turned into retail weekend sales. We honor substantive progress through our 7-day economic fast and cooperative economics (Ujamaa)."
+      },
+      {
+        name: "Washington's Birthday (Presidents' Day)",
+        date: "2027-02-15T00:00:00",
+        brief: "Marketed almost exclusively as a major retail, mattress, and auto clearance event.",
+        why: "Presidents' Day functions as a corporate sales promotion. Observing our 7-day economic fast keeps our focus on building our own household equity rather than financing commercial clearance events."
+      },
+      {
+        name: "Memorial Day",
+        date: "2027-05-31T00:00:00",
+        brief: "Marks the start of summer retail promotions and travel markups.",
+        why: "Memorial Day kicks off seasonal commercial price hikes. A quiet 7-day economic fast protects household budgets and redirects energy toward family rest and resilience."
+      },
+      {
+        name: "Juneteenth National Independence Day",
+        date: "2027-06-18T00:00:00",
+        brief: "Observed Friday, June 18, 2027 (legal date June 19)—susceptible to corporate commercialization.",
+        why: "True freedom requires economic independence. Observing our 7-day economic fast around Juneteenth ensures our remembrance is anchored in self-reliance and family education rather than corporate merchandise."
+      },
+      {
+        name: "Independence Day",
+        date: "2027-07-05T00:00:00",
+        brief: "Observed Monday, July 5, 2027 (legal date July 4)—a major mid-year retail and entertainment spending peak.",
+        why: "We stand in our own sovereign identity and use this 7-day fast to practice financial independence, quiet reflection, and household solidarity."
+      },
+      {
+        name: "Labor Day",
+        date: "2027-09-06T00:00:00",
+        brief: "Marks the end of summer with heavy back-to-school and retail promotions.",
+        why: "Honoring our labor means keeping the fruits of our work inside our own families and enterprises instead of surrendering it to end-of-summer retail sales."
+      },
+      {
+        name: "Columbus Day",
+        date: "2027-10-11T00:00:00",
+        brief: "Observed the second Monday in October alongside autumn retail sales.",
+        why: "We refuse to finance narratives that erase original peoples. Our 7-day economic fast redirects attention toward accurate history, truth, and self-determination."
+      },
+      {
+        name: "Veterans Day",
+        date: "2027-11-11T00:00:00",
+        brief: "Observed November 11 alongside pre-holiday retail promotions.",
+        why: "Rather than participating in commercial pageantry and retail sales, we observe our 7-day economic fast to protect household reserves and support family well-being."
+      },
+      {
+        name: "Thanksgiving Day",
+        date: "2027-11-25T00:00:00",
+        brief: "Paired with Black Friday and Cyber Monday retail stampedes.",
+        why: "Thanksgiving has been fused to the largest consumer shopping frenzy of the year. Our 7-day economic fast breaks the Black Friday reflex and feeds our households from calm, planned preparation."
+      }
     ];
 
     const topStrikeBriefs = {
@@ -1245,14 +1408,26 @@
       if (btnEl) btnEl.classList.add("active");
     }
 
+    function getOrderedRunningHolidays() {
+      const now = new Date();
+      return runningHolidaysSchedule
+        .map(item => {
+          const dt = new Date(item.date);
+          const strikeStart = new Date(dt.getTime() - (3 * 24 * 60 * 60 * 1000));
+          const strikeEnd = new Date(dt.getTime() + (3 * 24 * 60 * 60 * 1000));
+          const isUpcoming = strikeEnd.getTime() >= now.getTime();
+          return { ...item, dt, strikeStart, strikeEnd, isUpcoming };
+        })
+        .sort((a, b) => {
+          if (a.isUpcoming !== b.isUpcoming) return a.isUpcoming ? -1 : 1;
+          return a.dt.getTime() - b.dt.getTime();
+        });
+    }
+
     function updateTopHolidayAndStrikeCountdowns() {
       const now = new Date();
-      const upcoming = topBoycottSchedule
-        .map(item => ({ ...item, dt: new Date(item.date) }))
-        .filter(item => item.dt.getTime() > now.getTime())
-        .sort((a, b) => a.dt.getTime() - b.dt.getTime());
-
-      const nextTarget = upcoming[0] || { name: "Christmas Day", dt: new Date("2026-12-25T00:00:00") };
+      const ordered = getOrderedRunningHolidays();
+      const nextTarget = ordered.find(item => item.dt.getTime() > now.getTime()) || ordered[0];
       const diffMs = Math.max(0, nextTarget.dt.getTime() - now.getTime());
 
       const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
@@ -1277,7 +1452,7 @@
 
       const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
       if (subEl) {
-        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(strikeEnd)}`;
+        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(nextTarget.strikeEnd)}`;
       }
 
       let strikeRemainingMs;
@@ -1296,6 +1471,81 @@
       setTxt("strike-cd-days", sDays);
       setTxt("strike-cd-hours", sHours);
       setTxt("strike-cd-mins", sMins);
+    }
+
+    function renderRunningHolidayCalendar() {
+      const container = document.getElementById("holiday-calendar-container");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const now = new Date();
+      const ordered = getOrderedRunningHolidays();
+
+      ordered.forEach((holiday, idx) => {
+        const diffDays = Math.ceil((holiday.dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+        const fmtDate = holiday.dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        const fmtWinStart = holiday.strikeStart.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const fmtWinEnd = holiday.strikeEnd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+        const row = document.createElement("div");
+        row.className = `holiday-row-card ${idx === 0 ? "active next-up" : ""}`;
+
+        let badgeText = `${diffDays} days away`;
+        if (diffDays === 0) badgeText = "Today";
+        else if (diffDays < 0) badgeText = "Completed";
+
+        row.innerHTML = `
+          <div>
+            <div class="holiday-row-title">${idx === 0 ? "NEXT • " : ""}${holiday.name}</div>
+            <div class="holiday-row-meta">${fmtDate}</div>
+            <div class="holiday-row-strike">7-Day Fast: ${fmtWinStart} – ${fmtWinEnd}</div>
+          </div>
+          <span class="holiday-days-badge">${badgeText}</span>
+        `;
+
+        row.onclick = () => {
+          document.querySelectorAll("#holiday-calendar-container .holiday-row-card").forEach(el => el.classList.remove("active"));
+          row.classList.add("active");
+          selectHolidayDetail(holiday, diffDays, fmtDate, `${fmtWinStart} – ${fmtWinEnd}`, idx === 0);
+        };
+
+        container.appendChild(row);
+      });
+
+      if (ordered.length > 0) {
+        const first = ordered[0];
+        const diffDays = Math.ceil((first.dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+        const fmtDate = first.dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        const fmtWinStart = first.strikeStart.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const fmtWinEnd = first.strikeEnd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        selectHolidayDetail(first, diffDays, fmtDate, `${fmtWinStart} – ${fmtWinEnd}`, true);
+      }
+    }
+
+    function selectHolidayDetail(holiday, diffDays, fmtDate, windowText, isNext) {
+      const dateEl = document.getElementById("info-holiday-date");
+      const titleEl = document.getElementById("info-holiday-title");
+      const winEl = document.getElementById("info-holiday-window");
+      const briefEl = document.getElementById("info-holiday-brief");
+      const descEl = document.getElementById("info-holiday-desc");
+
+      const statusLabel = diffDays > 0 ? `${diffDays} days away` : (diffDays === 0 ? "Today" : "Observance passed");
+      if (dateEl) dateEl.textContent = `${isNext ? "Next Holiday • " : ""}${fmtDate} (${statusLabel})`;
+      if (titleEl) titleEl.textContent = holiday.name;
+      if (winEl) winEl.textContent = `7-Day Economic Fast Window: ${windowText}`;
+      if (briefEl) briefEl.textContent = holiday.brief;
+      if (descEl) descEl.textContent = holiday.why;
+    }
+
+    function narrateHolidayInfo() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("info-holiday-title")?.textContent || "";
+      const win = document.getElementById("info-holiday-window")?.textContent || "";
+      const desc = document.getElementById("info-holiday-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${win}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
     }
 
     function selectManifestoCategory(categoryKey, btnEl) {
@@ -1535,6 +1785,7 @@
       displayManifestoItem(0);
       selectMystery("01");
       selectActivity("01");
+      renderRunningHolidayCalendar();
     }
 
     if (document.readyState === "loading") {
