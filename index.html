@@ -997,4 +997,322 @@
           { code: "03", title: "Entertainment", desc: "Creating original music, cinema, art, and storytelling that uplift consciousness rather than programming self-defeat." },
           { code: "04", title: "Health", desc: "Treating physical, mental, and spiritual vitality as civilization maintenance through clean nutrition, movement, and rest." },
           { code: "05", title: "Labor", desc: "Directing our skills, time, and craftsmanship toward building lasting assets we control." },
-          { code: "06", title: "Law", desc: "Understanding governance, contracts,
+          { code: "06", title: "Law", desc: "Understanding governance, contracts, and constitutional standing so our rights and property are defended with precision." },
+          { code: "07", title: "Politics", desc: "Organizing around clear community interests and structural leverage rather than empty slogans." },
+          { code: "08", title: "Religion", desc: "Honoring spiritual alignment, moral integrity, and reverence for creation in everyday conduct." },
+          { code: "09", title: "Sex", desc: "Upholding mutual respect, family stability, and generational responsibility." },
+          { code: "10", title: "War", desc: "Mastering strategic defense—protecting household wealth, mental focus, and community sovereignty against distraction." }
+        ]
+      },
+      codes: {
+        label: "Operational Codes",
+        items: [
+          { code: "01", title: "The Code of Silence", desc: "Moving in stealth mode without broadcasting internal plans, maneuvers, or financial strategies before execution is complete." },
+          { code: "02", title: "The Code of Ownership", desc: "Prioritizing ownership of land, tools, media, and intellectual property over perpetual renting and consumption." },
+          { code: "03", title: "Answer Questions with a Question", desc: "Maintaining strategic composure—never surrendering leverage or information when pressed by outside agendas." }
+        ]
+      },
+      restitution: {
+        label: "9 Pillars of Total Restitution",
+        items: [
+          { code: "01", title: "Specie Cash", desc: "Direct unconditional capital anchored in tangible value (Gold and Silver specie standard) rather than depreciating debt promises." },
+          { code: "02", title: "Medical", desc: "Comprehensive, preventive healthcare and wellness infrastructure dedicated to restoring generational vitality." },
+          { code: "03", title: "Housing", desc: "Secure, debt-free home and property ownership that anchors family stability across generations." },
+          { code: "04", title: "Food", desc: "Sovereign agricultural production, local food distribution, and clean nutrition independent of predatory supply chains." },
+          { code: "05", title: "Education", desc: "Fully funded academies of purpose equipping youth and adults with technical, financial, and cultural mastery." },
+          { code: "06", title: "Land & Wealth", desc: "Productive land stewardship and intergenerational asset accumulation." },
+          { code: "07", title: "Justice", desc: "Equal protection, fair adjudication, and accountability under law." },
+          { code: "08", title: "Environment", desc: "Clean air, safe water, and revitalized neighborhoods free from industrial neglect." },
+          { code: "09", title: "Narrative", desc: "Full control of our historical record, media platforms, and cultural voice." }
+        ]
+      }
+    };
+
+    const streamArchiveItems = [
+      { title: "Written in the Law — Official Video", meta: "Music Video • HD", src: "https://archive.org/download/written-in-the-law-video/written-in-the-law-video.mp4" },
+      { title: "Written in the Law Letter — Documentary", meta: "Cinema • Chapter 1", src: "https://archive.org/download/written-in-the-law-letter_202609/written-in-the-law-letter.ia.mp4" }
+    ];
+
+    let activeManifestoCategory = "origin";
+    let activeManifestoIndex = 0;
+
+    function isEditModeActive() {
+      return localStorage.getItem("imani_admin_edit_mode") === "true" || window.location.search.includes("edit=true");
+    }
+
+    function toggleAdminEditMode() {
+      if (isEditModeActive()) {
+        localStorage.setItem("imani_admin_edit_mode", "false");
+        document.body.classList.remove("admin-mode");
+      } else {
+        const pass = prompt("Enter Creator Passphrase:");
+        if (pass && pass.toUpperCase() === SECRET_ADMIN_KEY) {
+          localStorage.setItem("imani_admin_edit_mode", "true");
+          document.body.classList.add("admin-mode");
+        } else if (pass !== null) {
+          alert("Incorrect passphrase.");
+        }
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
+        e.preventDefault();
+        toggleAdminEditMode();
+      }
+    });
+
+    function triggerFileSelect(id) {
+      const input = document.getElementById(id);
+      if (input) input.click();
+    }
+
+    function setTopStrikeBrief(key, btnEl) {
+      const info = topStrikeBriefs[key] || topStrikeBriefs.why;
+      const phaseEl = document.getElementById("guidance-phase");
+      const titleEl = document.getElementById("guidance-title");
+      const textEl = document.getElementById("guidance-text");
+      if (phaseEl) phaseEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (textEl) textEl.textContent = info.text;
+
+      document.querySelectorAll("#top-strike-tabs .doctrine-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function updateTopHolidayAndStrikeCountdowns() {
+      const now = new Date();
+      const upcoming = topBoycottSchedule
+        .map(item => ({ ...item, dt: new Date(item.date) }))
+        .filter(item => item.dt.getTime() > now.getTime())
+        .sort((a, b) => a.dt.getTime() - b.dt.getTime());
+
+      const nextTarget = upcoming[0] || { name: "Christmas Day", dt: new Date("2026-12-25T00:00:00") };
+      const diffMs = Math.max(0, nextTarget.dt.getTime() - now.getTime());
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val).padStart(2, "0");
+      };
+
+      setTxt("cd-days", days);
+      setTxt("cd-hours", hours);
+      setTxt("cd-mins", mins);
+      setTxt("cd-secs", secs);
+
+      const strikeStart = new Date(nextTarget.dt.getTime() - (3 * 24 * 60 * 60 * 1000));
+      const strikeEnd = new Date(nextTarget.dt.getTime() + (4 * 24 * 60 * 60 * 1000));
+      const strikeLabelEl = document.getElementById("strike-window-label");
+      const subEl = document.getElementById("banner-holiday-name");
+
+      const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      if (subEl) {
+        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(strikeEnd)}`;
+      }
+
+      let strikeRemainingMs;
+      if (now.getTime() >= strikeStart.getTime() && now.getTime() <= strikeEnd.getTime()) {
+        strikeRemainingMs = Math.max(0, strikeEnd.getTime() - now.getTime());
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Active (Time Left)";
+      } else {
+        strikeRemainingMs = 7 * 24 * 60 * 60 * 1000;
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Length";
+      }
+
+      const sDays = Math.floor(strikeRemainingMs / (1000 * 60 * 60 * 24));
+      const sHours = Math.floor((strikeRemainingMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const sMins = Math.floor((strikeRemainingMs % (1000 * 60 * 60)) / (1000 * 60));
+
+      setTxt("strike-cd-days", sDays);
+      setTxt("strike-cd-hours", sHours);
+      setTxt("strike-cd-mins", sMins);
+    }
+
+    function selectManifestoCategory(categoryKey, btnEl) {
+      if (!manifestoSections[categoryKey]) return;
+      activeManifestoCategory = categoryKey;
+      activeManifestoIndex = 0;
+
+      document.querySelectorAll("#manifesto-category-tabs .pillar-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      renderManifestoButtons();
+      displayManifestoItem(0);
+    }
+
+    function renderManifestoButtons() {
+      const container = document.getElementById("manifesto-item-buttons");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const section = manifestoSections[activeManifestoCategory];
+      section.items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `doctrine-btn ${idx === activeManifestoIndex ? "active" : ""}`;
+        btn.innerHTML = `<span class="badge">${item.code}</span> ${item.title}`;
+        btn.onclick = () => {
+          activeManifestoIndex = idx;
+          renderManifestoButtons();
+          displayManifestoItem(idx);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function displayManifestoItem(idx) {
+      const section = manifestoSections[activeManifestoCategory];
+      const item = section.items[idx] || section.items[0];
+      const tagEl = document.getElementById("manifesto-rev-tag");
+      const titleEl = document.getElementById("manifesto-rev-title");
+      const descEl = document.getElementById("manifesto-rev-desc");
+
+      if (tagEl) tagEl.textContent = `${section.label} • ${item.code}`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    function narrateManifesto() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("manifesto-rev-title")?.textContent || "";
+      const desc = document.getElementById("manifesto-rev-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleStandbyAudio() {
+      const video = document.getElementById("standby-motion-player");
+      const muteText = document.getElementById("standby-mute-text");
+      if (!video) return;
+      if (video.muted || video.volume === 0) {
+        video.muted = false;
+        video.volume = 1.0;
+        video.play().then(() => {
+          if (muteText) muteText.textContent = "Mute Music";
+        }).catch(() => {});
+      } else {
+        video.muted = true;
+        if (muteText) muteText.textContent = "Unmute Music";
+      }
+    }
+
+    function playArchiveVideo(src, title) {
+      const standby = document.getElementById("standby-motion-player");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      if (standby) standby.pause();
+      livePlayer.style.display = "block";
+      livePlayer.src = src;
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `ARCHIVE • ${title}`;
+    }
+
+    function connectLiveStream() {
+      const urlInput = document.getElementById("stream-source-url");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!urlInput || !livePlayer) return;
+      const url = urlInput.value.trim();
+      if (!url) return;
+
+      livePlayer.style.display = "block";
+      if (window.Hls && Hls.isSupported() && url.endsWith(".m3u8")) {
+        const hls = new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(livePlayer);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => livePlayer.play().catch(() => {}));
+      } else {
+        livePlayer.src = url;
+        livePlayer.play().catch(() => {});
+      }
+      if (badge) badge.textContent = "LIVE STREAM • ON AIR";
+    }
+
+    function loadLocalVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      livePlayer.style.display = "block";
+      livePlayer.src = URL.createObjectURL(file);
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `LOCAL LIVE • ${file.name}`;
+    }
+
+    function loadStandbyVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const standby = document.getElementById("standby-motion-player");
+      if (!standby) return;
+      standby.src = URL.createObjectURL(file);
+      standby.play().catch(() => {});
+    }
+
+    function loadUserArchiveVideos(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        streamArchiveItems.unshift({
+          title: file.name.replace(/\.[^/.]+$/, ""),
+          meta: "Local Archive • Video",
+          src: URL.createObjectURL(file)
+        });
+      });
+      renderStreamArchive();
+    }
+
+    function renderStreamArchive() {
+      const container = document.getElementById("stream-archive-container");
+      if (!container) return;
+      container.innerHTML = "";
+      streamArchiveItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "archive-item-card";
+        card.onclick = () => playArchiveVideo(item.src, item.title);
+        card.innerHTML = `
+          <div class="archive-item-title">${item.title}</div>
+          <div class="archive-item-meta"><span>${item.meta}</span><span>Play</span></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chat-input-field");
+      const container = document.getElementById("chat-messages-container");
+      if (!input || !container) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      bubble.innerHTML = `
+        <span class="chat-author">Guest</span>
+        <span class="chat-text"></span>
+      `;
+      bubble.querySelector(".chat-text").textContent = text;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+      input.value = "";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (isEditModeActive()) document.body.classList.add("admin-mode");
+      updateTopHolidayAndStrikeCountdowns();
+      setInterval(updateTopHolidayAndStrikeCountdowns, 1000);
+      renderStreamArchive();
+      renderManifestoButtons();
+      displayManifestoItem(0);
+    });
+  </script>
+
+</body>
+</html>
