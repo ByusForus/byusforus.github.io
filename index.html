@@ -360,6 +360,32 @@
       border-radius: 3px;
     }
 
+    .manifesto-above-banner {
+      background: linear-gradient(135deg, rgba(8, 28, 18, 0.95) 0%, rgba(14, 17, 15, 0.96) 50%, rgba(36, 28, 8, 0.95) 100%);
+      border: 2px solid var(--gold-accent);
+      border-left: 6px solid var(--emerald-accent);
+      border-radius: var(--radius-md);
+      padding: 20px 26px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 20px var(--gold-glow);
+    }
+
+    .manifesto-above-text {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.55;
+      color: var(--gold-bright);
+      text-shadow: 0 0 14px var(--gold-glow);
+    }
+
+    .manifesto-above-text span.imani-word {
+      color: var(--emerald-accent);
+      font-weight: 900;
+      text-shadow: 0 0 14px var(--emerald-glow);
+    }
+
     .stage-column-layout {
       display: flex;
       flex-direction: column;
@@ -1233,6 +1259,11 @@
 
     <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
     <section id="imani-manifesto-section">
+      <div class="manifesto-above-banner">
+        <p class="manifesto-above-text">
+          <span class="imani-word">ImanI</span> is faith and faith is the substance of things hoped for, the evidence of things not seen.
+        </p>
+      </div>
       <h2 class="section-title">The ImanI Manifesto &amp; Sovereign Doctrine</h2>
       <div class="doctrine-card">
         <p class="manifesto-lead">
