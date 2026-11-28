@@ -16,8 +16,8 @@
   <style>
     :root {
       --onyx-deep: #050706;
-      --onyx-surface: rgba(10, 13, 11, 0.96);
-      --onyx-card: rgba(18, 22, 20, 0.95);
+      --onyx-surface: rgba(10, 13, 11, 0.94);
+      --onyx-card: rgba(18, 22, 20, 0.93);
       --onyx-border: #24302A;
       --emerald-accent: #00D06C;
       --emerald-glow: rgba(0, 208, 108, 0.25);
@@ -25,7 +25,7 @@
       --gold-bright: #FFD15C;
       --gold-glow: rgba(212, 175, 55, 0.28);
       --text-main: #F4F6F5;
-      --text-muted: #9BA8A1;
+      --text-muted: #A7B5AE;
       --radius-sm: 8px;
       --radius-md: 14px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -33,7 +33,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* CRISP FACETED EMERALD, ONYX & GOLD (#D4AF37) MINERAL BACKGROUND */
+    /* EMERALD, ONYX & GOLD STONE TEXTURE BACKGROUND */
     body {
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -42,15 +42,14 @@
       min-height: 100vh;
       background-color: #050706;
       background-image:
-        linear-gradient(122deg, transparent 48.9%, rgba(212, 175, 55, 0.42) 49.4%, rgba(255, 209, 92, 0.55) 50%, rgba(212, 175, 55, 0.42) 50.6%, transparent 51.1%),
-        linear-gradient(34deg, transparent 63.8%, rgba(212, 175, 55, 0.34) 64.3%, rgba(255, 209, 92, 0.44) 64.8%, transparent 65.3%),
-        linear-gradient(152deg, transparent 21.8%, rgba(212, 175, 55, 0.28) 22.2%, transparent 22.6%),
-        radial-gradient(circle, rgba(212, 175, 55, 0.45) 1.2px, transparent 1.6px),
-        radial-gradient(circle, rgba(255, 209, 92, 0.32) 1px, transparent 1.5px),
-        linear-gradient(135deg, #040605 0%, #040605 24%, #092919 24.2%, #061C12 48%, #050706 48.2%, #050706 72%, #0B301E 72.2%, #050706 100%),
-        linear-gradient(45deg, rgba(0, 208, 108, 0.1) 0%, rgba(0, 208, 108, 0.1) 33%, rgba(5, 7, 6, 0.9) 33.2%, rgba(5, 7, 6, 0.9) 66%, rgba(212, 175, 55, 0.12) 66.2%, rgba(5, 7, 6, 1) 100%);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 92px 92px, 420px 420px, 320px 320px;
-      background-position: 0 0, 0 0, 0 0, 0 0, 28px 36px, 0 0, 0 0;
+        linear-gradient(180deg, rgba(5, 8, 6, 0.68) 0%, rgba(5, 8, 6, 0.56) 50%, rgba(5, 8, 6, 0.72) 100%),
+        url("media/images/minerals/raw-gold-nuggets.jpg"),
+        url("media/images/minerals/raw-emerald-crystals.jpg"),
+        url("media/images/minerals/raw-black-onyx.avif");
+      background-size: cover, 520px 520px, 640px 640px, cover;
+      background-position: center center, top left, bottom right, center center;
+      background-repeat: no-repeat, repeat, repeat, no-repeat;
+      background-blend-mode: normal, screen, overlay, normal;
       background-attachment: fixed;
     }
 
@@ -73,12 +72,13 @@
 
     /* TOP BANNER */
     .pause-banner {
-      background: #060908;
+      background: rgba(6, 9, 8, 0.95);
       border-bottom: 2px solid var(--gold-accent);
       padding: 16px 24px;
       position: relative;
       z-index: 101;
       box-shadow: 0 4px 25px var(--gold-glow);
+      backdrop-filter: blur(8px);
     }
 
     .pause-content {
@@ -181,7 +181,7 @@
     .fast-guidance-bar {
       max-width: 1200px;
       margin: 16px auto 4px auto;
-      background: #0B100D;
+      background: rgba(11, 16, 13, 0.95);
       border: 2px solid var(--emerald-accent);
       border-radius: var(--radius-md);
       padding: 16px 22px;
@@ -265,8 +265,9 @@
     /* HEADER */
     header {
       border-bottom: 1.5px solid rgba(212, 175, 55, 0.5);
-      background: #060908;
+      background: rgba(6, 9, 8, 0.94);
       width: 100%;
+      backdrop-filter: blur(8px);
     }
 
     .header-layout {
@@ -348,7 +349,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     .section-title::before {
@@ -478,6 +479,7 @@
       flex-direction: column;
       width: 100%;
       overflow: hidden;
+      backdrop-filter: blur(8px);
     }
 
     .chat-header {
@@ -565,6 +567,7 @@
       border-radius: var(--radius-md);
       padding: 18px 22px;
       box-shadow: 0 0 15px var(--emerald-glow);
+      backdrop-filter: blur(8px);
     }
 
     .archive-header-row {
@@ -620,11 +623,12 @@
 
     /* MANIFESTO & DOCTRINE CARDS */
     .doctrine-card {
-      background: #0A0D0B;
+      background: rgba(10, 13, 11, 0.94);
       border: 2px solid var(--gold-accent);
       border-radius: var(--radius-md);
       padding: 32px 34px;
       box-shadow: 0 8px 34px rgba(0, 0, 0, 0.9), 0 0 25px var(--gold-glow);
+      backdrop-filter: blur(8px);
     }
 
     .manifesto-lead {
@@ -680,7 +684,7 @@
     }
 
     .revelation-box {
-      background: #0D1410;
+      background: rgba(13, 20, 16, 0.96);
       border: 2.5px solid var(--emerald-accent);
       border-radius: var(--radius-md);
       padding: 28px 32px;
@@ -761,7 +765,7 @@
       max-height: 430px;
       overflow-y: auto;
       padding: 10px;
-      background: #060908;
+      background: rgba(6, 9, 8, 0.95);
       border: 1.5px solid var(--onyx-border);
       border-radius: var(--radius-sm);
     }
@@ -828,6 +832,8 @@
       border-top: 1.5px solid rgba(212, 175, 55, 0.4);
       color: var(--text-muted);
       font-size: 0.85rem;
+      background: rgba(6, 9, 8, 0.9);
+      border-radius: var(--radius-sm);
     }
   </style>
 </head>
@@ -852,7 +858,7 @@
         <div>
           <div class="countdown-group-label" style="color: var(--gold-bright);">Until Next Holiday</div>
           <div class="countdown-display">
-            <div class="countdown-unit"><div class="countdown-val" id="cd-days">26</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-days">27</div><div class="countdown-lbl">Days</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-secs">00</div><div class="countdown-lbl">Secs</div></div>
@@ -955,845 +961,4 @@
           </div>
           <div class="chat-messages-scroll" id="chat-messages-container">
             <div class="chat-bubble council">
-              <span class="chat-author gold">Chatty Wisdom</span>
-              <span class="chat-text">Welcome to the Stage sanctuary. Move with precision and maintain the frequency.</span>
-            </div>
-          </div>
-          <div class="chat-input-row">
-            <input type="text" id="chat-input-field" class="chat-input" placeholder="Transmit thought to the Stage..." onkeydown="if(event.key==='Enter') sendChatMessage()">
-            <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Send</button>
-          </div>
-        </div>
-
-        <div class="stream-archive-card">
-          <div class="archive-header-row">
-            <h3>On-Demand Live Stream Archive</h3>
-            <button type="button" class="btn-load-audio-files admin-only" onclick="triggerFileSelect('archive-video-input')">Add Archive Video</button>
-            <input type="file" id="archive-video-input" accept="video/*" multiple style="display: none;" onchange="loadUserArchiveVideos(event)">
-          </div>
-          <div class="stream-archive-grid" id="stream-archive-container"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
-    <section id="imani-manifesto-section">
-      <h2 class="section-title">The ImanI Manifesto & Sovereign Doctrine</h2>
-      <div class="doctrine-card">
-        <p class="manifesto-lead">
-          <strong>ImanI</strong> is a living manifesto of self-definition, faith in action, and sovereign standing—capitalized at both ends to affirm the beginning and fulfillment of a self-determining people. Select any pillar below, then click each button to read its manifesto statement or listen aloud.
-        </p>
-
-        <div class="manifesto-pillar-tabs" id="manifesto-category-tabs">
-          <button type="button" class="pillar-tab-btn active" onclick="selectManifestoCategory('origin', this)">1. Origin & Identity</button>
-          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('codes', this)">2. Operational Codes</button>
-          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('restitution', this)">3. 9 Pillars of Restitution</button>
-        </div>
-
-        <div class="button-matrix" id="manifesto-item-buttons"></div>
-
-        <div class="revelation-box">
-          <div class="rev-header-wrap">
-            <div>
-              <div class="rev-tag" id="manifesto-rev-tag">Origin & Identity • 01</div>
-              <h3 class="rev-title" id="manifesto-rev-title">Sovereign Ontology</h3>
-            </div>
-            <button type="button" class="btn-audio-narrate" onclick="narrateManifesto()">🔊 Listen</button>
-          </div>
-          <p class="rev-content" id="manifesto-rev-desc">
-            ImanI stands as a proper noun of self-determined existence—not a borrowed label or temporary adjective. We declare our own standing, speak in our own voice, and answer to a higher standard of truth and dignity.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. THE TEN MYSTERIES OF THE NAME -->
-    <section id="ten-mysteries-section">
-      <h2 class="section-title">The Ten Mysteries of the Name</h2>
-      <div class="doctrine-card">
-        <p class="manifesto-lead">
-          Encoded inside the spelling, symmetry, and sound of <strong>ImanI</strong> are ten foundational mysteries governing self-knowledge, spiritual alignment, and strategic execution. Click any of the ten mysteries below to reveal its meaning or listen aloud.
-        </p>
-
-        <div class="button-matrix" id="mysteries-buttons">
-          <button type="button" class="doctrine-btn active" onclick="selectMystery('01')"><span class="badge">01</span> Alpha and Omega</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('02')"><span class="badge">02</span> The Me in the Essence</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('03')"><span class="badge">03</span> Pillars of Solomon</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('04')"><span class="badge">04</span> Sun and Moon Power</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('05')"><span class="badge">05</span> I and I</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('06')"><span class="badge">06</span> I M is I am</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('07')"><span class="badge">07</span> I M ani</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('08')"><span class="badge">08</span> Initiation</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('09')"><span class="badge">09</span> Strategy</button>
-          <button type="button" class="doctrine-btn" onclick="selectMystery('10')"><span class="badge">10</span> 1 0 1 ImanI 3 6 9</button>
-        </div>
-
-        <div class="revelation-box" id="mystery-display">
-          <div class="rev-header-wrap">
-            <div>
-              <div class="rev-tag" id="mystery-tag">Mystery 01</div>
-              <h3 class="rev-title" id="mystery-title">Alpha and Omega</h3>
-            </div>
-            <button type="button" class="btn-audio-narrate" onclick="narrateMystery()">🔊 Listen</button>
-          </div>
-          <p class="rev-content" id="mystery-desc">
-            The two capitalized 'I' bookends of ImanI symbolize the complete, unbroken cycle of creation and sovereignty—initiating every endeavor with clear intention at the beginning and defending its fulfillment to the very end.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. MASTERY ACROSS THE TEN ACTIVITIES OF LIFE -->
-    <section id="ten-activities-section">
-      <h2 class="section-title">Mastery Across the Ten Activities of Life</h2>
-      <div class="doctrine-card">
-        <p class="manifesto-lead">
-          Sovereignty is built across every arena of daily life. Click any of the ten core activities below to explore how <strong>ImanI</strong> applies discipline, ownership, and self-reliance in practice or listen aloud.
-        </p>
-
-        <div class="button-matrix" id="activities-buttons">
-          <button type="button" class="doctrine-btn active" onclick="selectActivity('01')"><span class="badge">01</span> Economics</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('02')"><span class="badge">02</span> Education</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('03')"><span class="badge">03</span> Entertainment</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('04')"><span class="badge">04</span> Health</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('05')"><span class="badge">05</span> Labor</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('06')"><span class="badge">06</span> Law</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('07')"><span class="badge">07</span> Politics</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('08')"><span class="badge">08</span> Religion</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('09')"><span class="badge">09</span> Sex</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('10')"><span class="badge">10</span> War</button>
-        </div>
-
-        <div class="revelation-box" id="activity-display">
-          <div class="rev-header-wrap">
-            <div>
-              <div class="rev-tag" id="activity-tag">Activity 01</div>
-              <h3 class="rev-title" id="activity-title">Economics</h3>
-            </div>
-            <button type="button" class="btn-audio-narrate" onclick="narrateActivity()">🔊 Listen</button>
-          </div>
-          <p class="rev-content" id="activity-desc">
-            Practicing cooperative economics (Ujamaa), guarding household reserves, cutting out wasteful spending, and directing resources toward family security and community-owned strength.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. RUNNING HOLIDAY BOYCOTT & 7-DAY ECONOMIC FAST CALENDAR -->
-    <section id="running-holiday-calendar-section">
-      <h2 class="section-title">Running Holiday Boycott & 7-Day Economic Fast Calendar</h2>
-      <div class="doctrine-card">
-        <p class="manifesto-lead">
-          Each observance follows the <strong>3 + 1 + 3 = 7-Day Economic Fast</strong>: 3 days of preparation before the holiday, 1 day of sovereign reflection on the holiday itself, and 3 days of disciplined non-spending afterward. Select any upcoming holiday in the running calendar below to view its 7-day strike dates, live countdown, and full ImanI reasoning.
-        </p>
-
-        <div class="calendar-grid">
-          <!-- Left: Running Upcoming Holiday List -->
-          <div class="calendar-scroll-list" id="holiday-calendar-container"></div>
-
-          <!-- Right: Selected Holiday Details & Sovereign Reasoning -->
-          <div class="revelation-box" id="holiday-info-box">
-            <div class="rev-header-wrap">
-              <div>
-                <div class="rev-tag" id="info-holiday-date">Next Holiday • December 25, 2026</div>
-                <h3 class="rev-title" id="info-holiday-title">Christmas Day</h3>
-              </div>
-              <button type="button" class="btn-audio-narrate" onclick="narrateHolidayInfo()">🔊 Listen</button>
-            </div>
-            <p style="font-size: 0.96rem; color: var(--emerald-accent); font-weight: 800; margin-bottom: 12px;" id="info-holiday-window">
-              7-Day Economic Fast Window: Dec 22 – Dec 28, 2026
-            </p>
-            <p class="rev-content" id="info-holiday-brief" style="font-size: 1.02rem; color: var(--text-muted); margin-bottom: 14px;"></p>
-            <p class="rev-content" id="info-holiday-desc"></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>ImanI Cultural Movement © 2026. All Rights Reserved.</p>
-    <p style="margin-top: 6px;">
-      <a href="javascript:void(0)" onclick="toggleAdminEditMode()" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem;">Creator Portal</a>
-    </p>
-  </footer>
-
-  <script>
-    const SECRET_ADMIN_KEY = "IMANI2026";
-
-    const runningHolidaysSchedule = [
-      {
-        name: "Christmas Day",
-        date: "2026-12-25T00:00:00",
-        brief: "Commercialized into an annual debt and impulse-shopping cycle designed to drain household reserves.",
-        why: "Christmas has been turned into a heavy retail and debt trap that extracts billions from working households every December. By observing our 7-day economic fast (Dec 22–28), we step outside debt-driven buying and center peace, family unity, and true inner wealth."
-      },
-      {
-        name: "New Year's Day",
-        date: "2027-01-01T00:00:00",
-        brief: "The calendar reset, often marked by costly entertainment and impulse spending.",
-        why: "Initiating the new year with a 7-day economic fast locks in financial discipline from day one—keeping reserves inside our households rather than handing them over to outside commercial ledgers."
-      },
-      {
-        name: "Birthday of Martin Luther King, Jr.",
-        date: "2027-01-18T00:00:00",
-        brief: "Too often reduced by retailers to a clearance-sale weekend instead of economic self-determination.",
-        why: "Dr. King's call for economic justice and collective self-reliance is diluted when turned into retail weekend sales. We honor substantive progress through our 7-day economic fast and cooperative economics (Ujamaa)."
-      },
-      {
-        name: "Washington's Birthday (Presidents' Day)",
-        date: "2027-02-15T00:00:00",
-        brief: "Marketed almost exclusively as a major retail, mattress, and auto clearance event.",
-        why: "Presidents' Day functions as a corporate sales promotion. Observing our 7-day economic fast keeps our focus on building our own household equity rather than financing commercial clearance events."
-      },
-      {
-        name: "Memorial Day",
-        date: "2027-05-31T00:00:00",
-        brief: "Marks the start of summer retail promotions and travel markups.",
-        why: "Memorial Day kicks off seasonal commercial price hikes. A quiet 7-day economic fast protects household budgets and redirects energy toward family rest and resilience."
-      },
-      {
-        name: "Juneteenth National Independence Day",
-        date: "2027-06-18T00:00:00",
-        brief: "Observed Friday, June 18, 2027 (legal date June 19)—susceptible to corporate commercialization.",
-        why: "True freedom requires economic independence. Observing our 7-day economic fast around Juneteenth ensures our remembrance is anchored in self-reliance and family education rather than corporate merchandise."
-      },
-      {
-        name: "Independence Day",
-        date: "2027-07-05T00:00:00",
-        brief: "Observed Monday, July 5, 2027 (legal date July 4)—a major mid-year retail and entertainment spending peak.",
-        why: "We stand in our own sovereign identity and use this 7-day fast to practice financial independence, quiet reflection, and household solidarity."
-      },
-      {
-        name: "Labor Day",
-        date: "2027-09-06T00:00:00",
-        brief: "Marks the end of summer with heavy back-to-school and retail promotions.",
-        why: "Honoring our labor means keeping the fruits of our work inside our own families and enterprises instead of surrendering it to end-of-summer retail sales."
-      },
-      {
-        name: "Columbus Day",
-        date: "2027-10-11T00:00:00",
-        brief: "Observed the second Monday in October alongside autumn retail sales.",
-        why: "We refuse to finance narratives that erase original peoples. Our 7-day economic fast redirects attention toward accurate history, truth, and self-determination."
-      },
-      {
-        name: "Veterans Day",
-        date: "2027-11-11T00:00:00",
-        brief: "Observed November 11 alongside pre-holiday retail promotions.",
-        why: "Rather than participating in commercial pageantry and retail sales, we observe our 7-day economic fast to protect household reserves and support family well-being."
-      },
-      {
-        name: "Thanksgiving Day",
-        date: "2027-11-25T00:00:00",
-        brief: "Paired with Black Friday and Cyber Monday retail stampedes.",
-        why: "Thanksgiving has been fused to the largest consumer shopping frenzy of the year. Our 7-day economic fast breaks the Black Friday reflex and feeds our households from calm, planned preparation."
-      }
-    ];
-
-    const topStrikeBriefs = {
-      why: {
-        badge: "Y WE STRIKE",
-        title: "Y We Strike & Fast",
-        text: "Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance."
-      },
-      prep: {
-        badge: "DAYS 1–3 PREP",
-        title: "What 2 Do Before the Holiday (3 Days Prep)",
-        text: "Audit upcoming expenses, stock up on everyday household essentials and fresh food ahead of time, settle bills early so nothing forces an emergency purchase, and set a firm zero-nonessential-spending rule."
-      },
-      strike: {
-        badge: "STRIKE ACTION",
-        title: "What 2 Do While Striking",
-        text: "Keep commercial spending at zero—skip retail sales, impulse online carts, and restaurant/event markups. Use the quiet time to cook at home, organize household finances, listen to ImanI audio, write or create, and hold real family conversations."
-      },
-      after: {
-        badge: "DAYS 5–7 DISCIPLINE",
-        title: "What 2 Do After the Holiday (3 Days Discipline)",
-        text: "Resist post-holiday clearance and 'end-of-season' traps. Review how much money stayed in your pocket during the 7-day strike, move a portion into savings or family reserves, and lock in that discipline for the week ahead."
-      }
-    };
-
-    const manifestoSections = {
-      origin: {
-        label: "Origin & Identity",
-        items: [
-          { code: "01", title: "Sovereign Ontology", desc: "ImanI stands as a proper noun of self-determined existence—not a borrowed label or temporary adjective. We declare our own standing, speak in our own voice, and answer to a higher standard of truth and dignity." },
-          { code: "02", title: "The People of Faith", desc: "We are a people anchored in living faith—faith that does not wait passively on outside permission, but builds discipline, unity, and resilience inside our own homes and community." },
-          { code: "03", title: "Faith in Action", desc: "Manifesto words mean nothing without daily execution. Faith in action means guarding our time, directing our dollars with purpose, teaching our youth, and showing up consistently for one another." },
-          { code: "04", title: "Proper Noun Identity", desc: "Capitalizing both the first and last 'I' in ImanI marks a conscious stand: we claim authorship over our name, our story, and our destiny rather than accepting secondhand definitions." },
-          { code: "05", title: "I M Very Beautiful", desc: "Spoken with conviction, ImanI carries the affirmation 'I M very beautiful'—honoring inner character, ancestral grace, and unshakable self-respect from the inside out." },
-          { code: "06", title: "Emerald, Onyx & Gold", desc: "Our manifesto colors speak a clear visual language: Emerald for growth and awakening, Onyx for strength and rooted identity, and Gold for enduring value, wisdom, and destiny." }
-        ]
-      },
-      codes: {
-        label: "Operational Codes",
-        items: [
-          { code: "01", title: "The Code of Silence", desc: "Keep internal plans, household numbers, and next moves private until the work is ready. Silence protects momentum and prevents unnecessary interference." },
-          { code: "02", title: "The Code of Ownership", desc: "Build toward owning what matters—our media, our tools, our land, our savings, and our voice—instead of renting our future indefinitely." },
-          { code: "03", title: "Answer Questions with a Question", desc: "Stay composed when questioned or probed. Asking a sharp question in return keeps clarity in your hands and reveals what is really behind the inquiry." }
-        ]
-      },
-      restitution: {
-        label: "9 Pillars of Total Restitution",
-        items: [
-          { code: "01", title: "Specie Cash", desc: "Direct, unconditional capital anchored in real store-of-value standards (gold and silver specie) to repair generational wealth gaps at the root." },
-          { code: "02", title: "Medical", desc: "Accessible, quality healthcare and wellness support to heal long-standing disparities and protect family longevity." },
-          { code: "03", title: "Housing", desc: "Safe, affordable, and secure housing and homeownership pathways that give families stability and roots." },
-          { code: "04", title: "Food", desc: "Reliable access to nourishing food and local agricultural strength so no household is left vulnerable to scarcity or poor nutrition." },
-          { code: "05", title: "Education", desc: "High-standard education and vocational mastery that open real doors to leadership, trade, and innovation." },
-          { code: "06", title: "Land & Wealth", desc: "Meaningful access to land, property, and productive capital that compounds across generations." },
-          { code: "07", title: "Justice", desc: "Fair treatment, equal protection, and true accountability across legal and civic institutions." },
-          { code: "08", title: "Environment", desc: "Clean air, clean water, and healthy neighborhoods free from environmental neglect." },
-          { code: "09", title: "Narrative", desc: "Full right and platform to tell our own history accurately, honor our ancestors, and shape our cultural legacy." }
-        ]
-      }
-    };
-
-    const tenMysteriesData = {
-      "01": {
-        tag: "Mystery 01",
-        title: "Alpha and Omega",
-        desc: "The two capitalized 'I' bookends of ImanI symbolize the complete, unbroken cycle of creation and sovereignty—initiating every endeavor with clear intention at the beginning and defending its fulfillment to the very end."
-      },
-      "02": {
-        tag: "Mystery 02",
-        title: "The Me in the Essence",
-        desc: "Right at the heart of ImanI sits 'man'—reminding every individual that personal accountability, self-mastery, and conscious governance of one's own mind and household form the core essence of the movement."
-      },
-      "03": {
-        tag: "Mystery 03",
-        title: "Pillars of Solomon",
-        desc: "The twin vertical 'I' pillars stand on the left and right like temple columns framing wisdom, strength, and balance—holding up a sovereign standard that cannot be shaken by outside noise or emotion."
-      },
-      "04": {
-        tag: "Mystery 04",
-        title: "Sun and Moon Power",
-        desc: "Harmonizing solar execution (bold daylight building, creation, and leadership) with lunar reflection (quiet night-watch strategy, intuition, and financial discipline) so every action is both powerful and measured."
-      },
-      "05": {
-        tag: "Mystery 05",
-        title: "I and I",
-        desc: "The sacred bond between the individual self and the collective family—recognizing that when each person stands in integrity, discipline, and self-respect, the entire people rises together."
-      },
-      "06": {
-        tag: "Mystery 06",
-        title: "I M is I am",
-        desc: "A direct declaration of present-tense existence and self-authorship: 'I M' affirms that we stand in our own name right now, without waiting for external validation or permission."
-      },
-      "07": {
-        tag: "Mystery 07",
-        title: "I M ani",
-        desc: "Uniting conscious presence ('I M') with beauty, grace, and intentional purpose ('ani')—reflecting inner worth, dignity, and creative excellence in everything we touch."
-      },
-      "08": {
-        tag: "Mystery 08",
-        title: "Initiation",
-        desc: "The conscious crossing from passive routine into purposeful mastery—choosing self-study, the 7-day economic fast, household order, and continuous personal growth."
-      },
-      "09": {
-        tag: "Mystery 09",
-        title: "Strategy",
-        desc: "Looking three steps ahead of every distraction. Instead of reacting emotionally to short-term traps, we move with quiet calculation, stealth discipline, and long-term vision."
-      },
-      "10": {
-        tag: "Mystery 10",
-        title: "1 0 1 ImanI 3 6 9",
-        desc: "The structural symmetry and harmonic rhythm of creation: binary clarity (1 0 1) and universal alignment (3 6 9) guiding thought, word, and disciplined execution."
-      }
-    };
-
-    const tenActivitiesData = {
-      "01": {
-        tag: "Activity 01",
-        title: "Economics",
-        desc: "Practicing cooperative economics (Ujamaa), guarding household reserves, cutting out wasteful spending, and directing resources toward family security and community-owned strength."
-      },
-      "02": {
-        tag: "Activity 02",
-        title: "Education",
-        desc: "Treating every home as a first school—building real literacy, financial discipline, historical clarity, and practical skills that equip the next generation to lead independently."
-      },
-      "03": {
-        tag: "Activity 03",
-        title: "Entertainment",
-        desc: "Crafting music, cinema, visual storyboards, and broadcasts that elevate consciousness, affirm identity, and inspire purposeful action rather than numbing the mind."
-      },
-      "04": {
-        tag: "Activity 04",
-        title: "Health",
-        desc: "Protecting physical vitality, mental steadiness, and daily movement—including fresh vegetables, clean hydration, indoor cycling or NuStep sessions, and steady recovery."
-      },
-      "05": {
-        tag: "Activity 05",
-        title: "Labor",
-        desc: "Honoring disciplined work, craftsmanship, and steady effort while channeling human energy toward lasting ownership and long-term household stability."
-      },
-      "06": {
-        tag: "Activity 06",
-        title: "Law",
-        desc: "Understanding rights, contracts, civic duties, and lawful protections so our family, creative works, and property stand on firm ground."
-      },
-      "07": {
-        tag: "Activity 07",
-        title: "Politics",
-        desc: "Organizing around clear principles, accountability, and real economic leverage rather than getting pulled into empty rhetoric or partisan distractions."
-      },
-      "08": {
-        tag: "Activity 08",
-        title: "Religion",
-        desc: "Living with spiritual reverence, moral honesty, and practical compassion—anchoring faith in disciplined conduct and service to human dignity."
-      },
-      "09": {
-        tag: "Activity 09",
-        title: "Sex",
-        desc: "Protecting intimacy, loyalty, and partnership within a foundation of mutual respect, trust, and care for family harmony."
-      },
-      "10": {
-        tag: "Activity 10",
-        title: "War",
-        desc: "Approaching conflict through strategic self-defense—guarding our peace, our focus, our capital, and our truth while refusing to fight on someone else's distracting terms."
-      }
-    };
-
-    const streamArchiveItems = [
-      { title: "Written in the Law — Official Video", meta: "Music Video • HD", src: "https://archive.org/download/written-in-the-law-video/written-in-the-law-video.mp4" },
-      { title: "Written in the Law Letter — Documentary", meta: "Cinema • Chapter 1", src: "https://archive.org/download/written-in-the-law-letter_202609/written-in-the-law-letter.ia.mp4" }
-    ];
-
-    let activeManifestoCategory = "origin";
-    let activeManifestoIndex = 0;
-
-    function isEditModeActive() {
-      return localStorage.getItem("imani_admin_edit_mode") === "true" || window.location.search.includes("edit=true");
-    }
-
-    function toggleAdminEditMode() {
-      if (isEditModeActive()) {
-        localStorage.setItem("imani_admin_edit_mode", "false");
-        document.body.classList.remove("admin-mode");
-      } else {
-        const pass = prompt("Enter Creator Passphrase:");
-        if (pass && pass.toUpperCase() === SECRET_ADMIN_KEY) {
-          localStorage.setItem("imani_admin_edit_mode", "true");
-          document.body.classList.add("admin-mode");
-        } else if (pass !== null) {
-          alert("Incorrect passphrase.");
-        }
-      }
-    }
-
-    window.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
-        e.preventDefault();
-        toggleAdminEditMode();
-      }
-    });
-
-    function triggerFileSelect(id) {
-      const input = document.getElementById(id);
-      if (input) input.click();
-    }
-
-    function setTopStrikeBrief(key, btnEl) {
-      const info = topStrikeBriefs[key] || topStrikeBriefs.why;
-      const phaseEl = document.getElementById("guidance-phase");
-      const titleEl = document.getElementById("guidance-title");
-      const textEl = document.getElementById("guidance-text");
-      if (phaseEl) phaseEl.textContent = info.badge;
-      if (titleEl) titleEl.textContent = info.title;
-      if (textEl) textEl.textContent = info.text;
-
-      document.querySelectorAll("#top-strike-tabs .doctrine-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-    }
-
-    function getOrderedRunningHolidays() {
-      const now = new Date();
-      return runningHolidaysSchedule
-        .map(item => {
-          const dt = new Date(item.date);
-          const strikeStart = new Date(dt.getTime() - (3 * 24 * 60 * 60 * 1000));
-          const strikeEnd = new Date(dt.getTime() + (3 * 24 * 60 * 60 * 1000));
-          const isUpcoming = strikeEnd.getTime() >= now.getTime();
-          return { ...item, dt, strikeStart, strikeEnd, isUpcoming };
-        })
-        .sort((a, b) => {
-          if (a.isUpcoming !== b.isUpcoming) return a.isUpcoming ? -1 : 1;
-          return a.dt.getTime() - b.dt.getTime();
-        });
-    }
-
-    function updateTopHolidayAndStrikeCountdowns() {
-      const now = new Date();
-      const ordered = getOrderedRunningHolidays();
-      const nextTarget = ordered.find(item => item.dt.getTime() > now.getTime()) || ordered[0];
-      const diffMs = Math.max(0, nextTarget.dt.getTime() - now.getTime());
-
-      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-      const secs = Math.floor((diffMs % (1000 * 60)) / 1000);
-
-      const setTxt = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = String(val).padStart(2, "0");
-      };
-
-      setTxt("cd-days", days);
-      setTxt("cd-hours", hours);
-      setTxt("cd-mins", mins);
-      setTxt("cd-secs", secs);
-
-      const strikeStart = new Date(nextTarget.dt.getTime() - (3 * 24 * 60 * 60 * 1000));
-      const strikeEnd = new Date(nextTarget.dt.getTime() + (4 * 24 * 60 * 60 * 1000));
-      const strikeLabelEl = document.getElementById("strike-window-label");
-      const subEl = document.getElementById("banner-holiday-name");
-
-      const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-      if (subEl) {
-        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(nextTarget.strikeEnd)}`;
-      }
-
-      let strikeRemainingMs;
-      if (now.getTime() >= strikeStart.getTime() && now.getTime() <= strikeEnd.getTime()) {
-        strikeRemainingMs = Math.max(0, strikeEnd.getTime() - now.getTime());
-        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Active (Time Left)";
-      } else {
-        strikeRemainingMs = 7 * 24 * 60 * 60 * 1000;
-        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Length";
-      }
-
-      const sDays = Math.floor(strikeRemainingMs / (1000 * 60 * 60 * 24));
-      const sHours = Math.floor((strikeRemainingMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const sMins = Math.floor((strikeRemainingMs % (1000 * 60 * 60)) / (1000 * 60));
-
-      setTxt("strike-cd-days", sDays);
-      setTxt("strike-cd-hours", sHours);
-      setTxt("strike-cd-mins", sMins);
-    }
-
-    function renderRunningHolidayCalendar() {
-      const container = document.getElementById("holiday-calendar-container");
-      if (!container) return;
-      container.innerHTML = "";
-
-      const now = new Date();
-      const ordered = getOrderedRunningHolidays();
-
-      ordered.forEach((holiday, idx) => {
-        const diffDays = Math.ceil((holiday.dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-        const fmtDate = holiday.dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
-        const fmtWinStart = holiday.strikeStart.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-        const fmtWinEnd = holiday.strikeEnd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-
-        const row = document.createElement("div");
-        row.className = `holiday-row-card ${idx === 0 ? "active next-up" : ""}`;
-
-        let badgeText = `${diffDays} days away`;
-        if (diffDays === 0) badgeText = "Today";
-        else if (diffDays < 0) badgeText = "Completed";
-
-        row.innerHTML = `
-          <div>
-            <div class="holiday-row-title">${idx === 0 ? "NEXT • " : ""}${holiday.name}</div>
-            <div class="holiday-row-meta">${fmtDate}</div>
-            <div class="holiday-row-strike">7-Day Fast: ${fmtWinStart} – ${fmtWinEnd}</div>
-          </div>
-          <span class="holiday-days-badge">${badgeText}</span>
-        `;
-
-        row.onclick = () => {
-          document.querySelectorAll("#holiday-calendar-container .holiday-row-card").forEach(el => el.classList.remove("active"));
-          row.classList.add("active");
-          selectHolidayDetail(holiday, diffDays, fmtDate, `${fmtWinStart} – ${fmtWinEnd}`, idx === 0);
-        };
-
-        container.appendChild(row);
-      });
-
-      if (ordered.length > 0) {
-        const first = ordered[0];
-        const diffDays = Math.ceil((first.dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-        const fmtDate = first.dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
-        const fmtWinStart = first.strikeStart.toLocaleDateString("en-US", { month: "short", day: "numeric" });
-        const fmtWinEnd = first.strikeEnd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-        selectHolidayDetail(first, diffDays, fmtDate, `${fmtWinStart} – ${fmtWinEnd}`, true);
-      }
-    }
-
-    function selectHolidayDetail(holiday, diffDays, fmtDate, windowText, isNext) {
-      const dateEl = document.getElementById("info-holiday-date");
-      const titleEl = document.getElementById("info-holiday-title");
-      const winEl = document.getElementById("info-holiday-window");
-      const briefEl = document.getElementById("info-holiday-brief");
-      const descEl = document.getElementById("info-holiday-desc");
-
-      const statusLabel = diffDays > 0 ? `${diffDays} days away` : (diffDays === 0 ? "Today" : "Observance passed");
-      if (dateEl) dateEl.textContent = `${isNext ? "Next Holiday • " : ""}${fmtDate} (${statusLabel})`;
-      if (titleEl) titleEl.textContent = holiday.name;
-      if (winEl) winEl.textContent = `7-Day Economic Fast Window: ${windowText}`;
-      if (briefEl) briefEl.textContent = holiday.brief;
-      if (descEl) descEl.textContent = holiday.why;
-    }
-
-    function narrateHolidayInfo() {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const title = document.getElementById("info-holiday-title")?.textContent || "";
-      const win = document.getElementById("info-holiday-window")?.textContent || "";
-      const desc = document.getElementById("info-holiday-desc")?.textContent || "";
-      const utterance = new SpeechSynthesisUtterance(`${title}. ${win}. ${desc}`);
-      utterance.rate = 0.96;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function selectManifestoCategory(categoryKey, btnEl) {
-      if (!manifestoSections[categoryKey]) return;
-      activeManifestoCategory = categoryKey;
-      activeManifestoIndex = 0;
-
-      document.querySelectorAll("#manifesto-category-tabs .pillar-tab-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-
-      renderManifestoButtons();
-      displayManifestoItem(0);
-    }
-
-    function renderManifestoButtons() {
-      const container = document.getElementById("manifesto-item-buttons");
-      if (!container) return;
-      container.innerHTML = "";
-
-      const section = manifestoSections[activeManifestoCategory];
-      section.items.forEach((item, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `doctrine-btn ${idx === activeManifestoIndex ? "active" : ""}`;
-        btn.innerHTML = `<span class="badge">${item.code}</span> ${item.title}`;
-        btn.onclick = () => {
-          activeManifestoIndex = idx;
-          renderManifestoButtons();
-          displayManifestoItem(idx);
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    function displayManifestoItem(idx) {
-      const section = manifestoSections[activeManifestoCategory];
-      const item = section.items[idx] || section.items[0];
-      const tagEl = document.getElementById("manifesto-rev-tag");
-      const titleEl = document.getElementById("manifesto-rev-title");
-      const descEl = document.getElementById("manifesto-rev-desc");
-
-      if (tagEl) tagEl.textContent = `${section.label} • ${item.code}`;
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
-    }
-
-    function narrateManifesto() {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const title = document.getElementById("manifesto-rev-title")?.textContent || "";
-      const desc = document.getElementById("manifesto-rev-desc")?.textContent || "";
-      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
-      utterance.rate = 0.96;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function selectMystery(code) {
-      const mystery = tenMysteriesData[code];
-      if (!mystery) return;
-
-      document.querySelectorAll("#mysteries-buttons .doctrine-btn").forEach(btn => {
-        const badge = btn.querySelector(".badge");
-        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
-      });
-
-      const tagEl = document.getElementById("mystery-tag");
-      const titleEl = document.getElementById("mystery-title");
-      const descEl = document.getElementById("mystery-desc");
-
-      if (tagEl) tagEl.textContent = mystery.tag;
-      if (titleEl) titleEl.textContent = mystery.title;
-      if (descEl) descEl.textContent = mystery.desc;
-    }
-
-    function narrateMystery() {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const title = document.getElementById("mystery-title")?.textContent || "";
-      const desc = document.getElementById("mystery-desc")?.textContent || "";
-      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
-      utterance.rate = 0.96;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function selectActivity(code) {
-      const activity = tenActivitiesData[code];
-      if (!activity) return;
-
-      document.querySelectorAll("#activities-buttons .doctrine-btn").forEach(btn => {
-        const badge = btn.querySelector(".badge");
-        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
-      });
-
-      const tagEl = document.getElementById("activity-tag");
-      const titleEl = document.getElementById("activity-title");
-      const descEl = document.getElementById("activity-desc");
-
-      if (tagEl) tagEl.textContent = activity.tag;
-      if (titleEl) titleEl.textContent = activity.title;
-      if (descEl) descEl.textContent = activity.desc;
-    }
-
-    function narrateActivity() {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const title = document.getElementById("activity-title")?.textContent || "";
-      const desc = document.getElementById("activity-desc")?.textContent || "";
-      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
-      utterance.rate = 0.96;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function toggleStandbyAudio() {
-      const video = document.getElementById("standby-motion-player");
-      const muteText = document.getElementById("standby-mute-text");
-      if (!video) return;
-      if (video.muted || video.volume === 0) {
-        video.defaultMuted = false;
-        video.muted = false;
-        video.volume = 1.0;
-        video.play().then(() => {
-          if (muteText) muteText.textContent = "Mute Music";
-        }).catch(() => {});
-      } else {
-        video.muted = true;
-        if (muteText) muteText.textContent = "Unmute Music";
-      }
-    }
-
-    function playArchiveVideo(src, title) {
-      const standby = document.getElementById("standby-motion-player");
-      const livePlayer = document.getElementById("live-video-player");
-      const badge = document.getElementById("live-indicator");
-      if (!livePlayer) return;
-      if (standby) standby.pause();
-      livePlayer.style.display = "block";
-      livePlayer.src = src;
-      livePlayer.play().catch(() => {});
-      if (badge) badge.textContent = `ARCHIVE • ${title}`;
-    }
-
-    function connectLiveStream() {
-      const urlInput = document.getElementById("stream-source-url");
-      const livePlayer = document.getElementById("live-video-player");
-      const badge = document.getElementById("live-indicator");
-      if (!urlInput || !livePlayer) return;
-      const url = urlInput.value.trim();
-      if (!url) return;
-
-      livePlayer.style.display = "block";
-      if (window.Hls && Hls.isSupported() && url.endsWith(".m3u8")) {
-        const hls = new Hls();
-        hls.loadSource(url);
-        hls.attachMedia(livePlayer);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => livePlayer.play().catch(() => {}));
-      } else {
-        livePlayer.src = url;
-        livePlayer.play().catch(() => {});
-      }
-      if (badge) badge.textContent = "LIVE STREAM • ON AIR";
-    }
-
-    function loadLocalVideoFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const livePlayer = document.getElementById("live-video-player");
-      const badge = document.getElementById("live-indicator");
-      if (!livePlayer) return;
-      livePlayer.style.display = "block";
-      livePlayer.src = URL.createObjectURL(file);
-      livePlayer.play().catch(() => {});
-      if (badge) badge.textContent = `LOCAL LIVE • ${file.name}`;
-    }
-
-    function loadStandbyVideoFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const standby = document.getElementById("standby-motion-player");
-      if (!standby) return;
-      standby.src = URL.createObjectURL(file);
-      standby.play().catch(() => {});
-    }
-
-    function loadUserArchiveVideos(event) {
-      const files = Array.from(event.target.files || []);
-      files.forEach(file => {
-        streamArchiveItems.unshift({
-          title: file.name.replace(/\.[^/.]+$/, ""),
-          meta: "Local Archive • Video",
-          src: URL.createObjectURL(file)
-        });
-      });
-      renderStreamArchive();
-    }
-
-    function renderStreamArchive() {
-      const container = document.getElementById("stream-archive-container");
-      if (!container) return;
-      container.innerHTML = "";
-      streamArchiveItems.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "archive-item-card";
-        card.onclick = () => playArchiveVideo(item.src, item.title);
-        card.innerHTML = `
-          <div class="archive-item-title">${item.title}</div>
-          <div class="archive-item-meta"><span>${item.meta}</span><span>Play</span></div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function sendChatMessage() {
-      const input = document.getElementById("chat-input-field");
-      const container = document.getElementById("chat-messages-container");
-      if (!input || !container) return;
-      const text = input.value.trim();
-      if (!text) return;
-
-      const bubble = document.createElement("div");
-      bubble.className = "chat-bubble";
-      bubble.innerHTML = `
-        <span class="chat-author">Guest</span>
-        <span class="chat-text"></span>
-      `;
-      bubble.querySelector(".chat-text").textContent = text;
-      container.appendChild(bubble);
-      container.scrollTop = container.scrollHeight;
-      input.value = "";
-    }
-
-    function initImaniPage() {
-      if (isEditModeActive()) document.body.classList.add("admin-mode");
-      updateTopHolidayAndStrikeCountdowns();
-      setInterval(updateTopHolidayAndStrikeCountdowns, 1000);
-      renderStreamArchive();
-      renderManifestoButtons();
-      displayManifestoItem(0);
-      selectMystery("01");
-      selectActivity("01");
-      renderRunningHolidayCalendar();
-    }
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initImaniPage);
-    } else {
-      initImaniPage();
-    }
-  </script>
-
-</body>
-</html>
+              <span
