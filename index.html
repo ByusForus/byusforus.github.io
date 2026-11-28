@@ -360,31 +360,59 @@
       border-radius: 3px;
     }
 
-    /* BORDERLESS FAITH PROCLAMATION BANNER ABOVE MANIFESTO */
-    .imani-faith-statement {
-      text-align: center;
-      padding: 18px 12px 6px 12px;
+    /* BORDERLESS 3D PROCLAMATION ABOVE MANIFESTO */
+    .manifesto-popout-proclamation {
       border: none;
       background: transparent;
       box-shadow: none;
+      padding: 12px 8px 4px 8px;
+      margin-bottom: -18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .imani-faith-statement p {
-      font-size: clamp(1.85rem, 3.6vw, 2.95rem);
+    .popout-line-1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
       font-weight: 900;
-      line-height: 1.25;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
+      line-height: 1.12;
       color: var(--gold-bright);
       text-shadow:
-        0 4px 18px rgba(0, 0, 0, 0.98),
-        0 0 26px rgba(212, 175, 55, 0.38);
+        0 2px 0 #8a6914,
+        0 4px 0 #57410a,
+        0 6px 0 #2b2004,
+        0 14px 28px rgba(0, 0, 0, 0.98),
+        0 0 24px rgba(212, 175, 55, 0.45);
     }
 
-    .imani-faith-statement .imani-word {
+    .popout-line-2 {
+      font-size: clamp(1.85rem, 4vw, 2.95rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.16;
+      color: #ffffff;
+      text-shadow:
+        0 2px 0 #008c48,
+        0 4px 0 #00592d,
+        0 6px 0 #052616,
+        0 14px 28px rgba(0, 0, 0, 0.98),
+        0 0 22px rgba(0, 208, 108, 0.35);
+    }
+
+    .popout-line-3 {
+      font-size: clamp(1.9rem, 4.1vw, 3.05rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.16;
       color: var(--emerald-accent);
       text-shadow:
-        0 4px 18px rgba(0, 0, 0, 0.98),
-        0 0 26px rgba(0, 208, 108, 0.45);
+        0 2px 0 #00733b,
+        0 4px 0 #004523,
+        0 6px 0 #031f10,
+        0 16px 32px rgba(0, 0, 0, 0.99),
+        0 0 26px rgba(0, 208, 108, 0.42);
     }
 
     .stage-column-layout {
@@ -1110,8 +1138,6 @@
       border-top: 1.5px solid rgba(212, 175, 55, 0.4);
       color: var(--text-muted);
       font-size: 0.85rem;
-      background: rgba(6, 9, 8, 0.92);
-      border-radius: var(--radius-sm);
     }
   </style>
 </head>
@@ -1260,9 +1286,11 @@
       </div>
     </section>
 
-    <!-- BORDERLESS PROCLAMATION DIRECTLY ABOVE THE MANIFESTO -->
-    <div class="imani-faith-statement">
-      <p><span class="imani-word">ImanI</span> is faith and faith is the substance of things hoped for, the evidence of things not seen.”</p>
+    <!-- BORDERLESS 3D PROCLAMATION RIGHT ABOVE MANIFESTO -->
+    <div class="manifesto-popout-proclamation" aria-label="ImanI Faith Proclamation">
+      <div class="popout-line-1">ImanI is faith,</div>
+      <div class="popout-line-2">faith is the substance of things hoped for,</div>
+      <div class="popout-line-3">the evidence of things not seen.”</div>
     </div>
 
     <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
