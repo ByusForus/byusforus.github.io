@@ -48,11 +48,15 @@
       padding-bottom: 64px;
       background-color: #050706;
       background-image:
-        linear-gradient(122deg, transparent 48.9%, rgba(212, 175, 55, 0.34) 49.4%, rgba(255, 209, 92, 0.45) 50%, rgba(212, 175, 55, 0.34) 50.6%, transparent 51.1%),
-        linear-gradient(34deg, transparent 63.8%, rgba(212, 175, 55, 0.28) 64.3%, rgba(255, 209, 92, 0.38) 64.8%, transparent 65.3%),
-        radial-gradient(circle, rgba(212, 175, 55, 0.38) 1.2px, transparent 1.6px),
-        linear-gradient(135deg, #040605 0%, #040605 24%, #092919 24.2%, #061C12 48%, #050706 48.2%, #050706 72%, #0B301E 72.2%, #050706 100%);
-      background-size: 100% 100%, 100% 100%, 68px 68px, 420px 420px;
+        linear-gradient(180deg, rgba(5, 8, 6, 0.68) 0%, rgba(5, 8, 6, 0.56) 50%, rgba(5, 8, 6, 0.72) 100%),
+        url("media/images/minerals/raw-gold-nuggets.jpg"),
+        url("media/images/minerals/raw-emerald-crystals.jpg"),
+        url("media/images/minerals/raw-black-onyx.avif");
+      background-size: cover, 520px 520px, 640px 640px, cover;
+      background-position: center center, top left, bottom right, center center;
+      background-repeat: no-repeat, repeat, repeat, no-repeat;
+      background-blend-mode: normal, screen, overlay, normal;
+      background-attachment: fixed;
     }
 
     .admin-only { display: none !important; }
@@ -965,7 +969,7 @@
         <div>
           <div class="countdown-group-label" style="color: var(--gold-bright);">Until Next Holiday</div>
           <div class="countdown-display">
-            <div class="countdown-unit"><div class="countdown-val" id="cd-days">27</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-days">26</div><div class="countdown-lbl">Days</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-secs">00</div><div class="countdown-lbl">Secs</div></div>
@@ -1192,7 +1196,37 @@
       </div>
     </section>
 
-    <!-- 5. RUNNING HOLIDAY BOYCOTT & 7-DAY ECONOMIC FAST CALENDAR -->
+    <!-- 5. WHAT IS THE IMANI AMERICAN HOLIDAY BOYCOTT CELEBRATION? -->
+    <section id="what-is-boycott-section">
+      <h2 class="section-title">What Is the ImanI American Holiday Boycott Celebration?</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          The <strong>ImanI American Holiday Boycott Celebration (IAHBC)</strong> is a conscious, peaceful <strong>7-day economic fast</strong> observed around federal holidays. Instead of pouring hard-earned household capital into commercialized retail sales and seasonal debt cycles, we step back in unity—turning holiday periods into sacred windows of self-reliance, family bonding, remembrance, and sovereign independence. Click each button below to reveal the purpose of each pillar of the boycott.
+        </p>
+
+        <div class="button-matrix" id="boycott-purpose-buttons">
+          <button type="button" class="doctrine-btn active" onclick="selectBoycottPurpose('01')"><span class="badge">01</span> What the Boycott Represents</button>
+          <button type="button" class="doctrine-btn" onclick="selectBoycottPurpose('02')"><span class="badge">02</span> The 3 + 1 + 3 Formula</button>
+          <button type="button" class="doctrine-btn" onclick="selectBoycottPurpose('03')"><span class="badge">03</span> Silent Stealth Solution</button>
+          <button type="button" class="doctrine-btn" onclick="selectBoycottPurpose('04')"><span class="badge">04</span> Unity in Motion</button>
+        </div>
+
+        <div class="revelation-box" id="boycott-purpose-display">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="boycott-purpose-tag">Purpose & Representation • 01</div>
+              <h3 class="rev-title" id="boycott-purpose-title">What the Boycott Represents</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateBoycottPurpose()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="boycott-purpose-desc">
+            The boycott represents economic self-respect, financial sovereignty, and collective discipline. Commercialized holidays were designed to extract wealth from working households through impulse shopping and debt while leaving our families no stronger afterward. By saying NO to commercial holiday spending, we keep our capital inside our own homes, honor our own dignity, and celebrate true independence on our own terms.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RUNNING HOLIDAY BOYCOTT & 7-DAY ECONOMIC FAST CALENDAR -->
     <section id="running-holiday-calendar-section">
       <h2 class="section-title">Running Holiday Boycott & 7-Day Economic Fast Calendar</h2>
       <div class="doctrine-card">
@@ -1221,7 +1255,7 @@
       </div>
     </section>
 
-    <!-- 6. HOLIDAY BOYCOTT CELEBRATION PICTURE GALLERY -->
+    <!-- 7. HOLIDAY BOYCOTT CELEBRATION PICTURE GALLERY -->
     <section id="boycott-gallery-section">
       <h2 class="section-title">Holiday Boycott Celebration Picture Gallery</h2>
       <div class="doctrine-card">
@@ -1242,7 +1276,7 @@
       </div>
     </section>
 
-    <!-- 7. IMANI STILL ART & LORE GALLERY -->
+    <!-- 8. IMANI STILL ART & LORE GALLERY -->
     <section id="still-gallery-section">
       <h2 class="section-title">ImanI Still Art & Lore Gallery</h2>
       <div class="doctrine-card">
@@ -1300,72 +1334,101 @@
   <script>
     const SECRET_ADMIN_KEY = "IMANI2026";
 
+    const boycottPurposeData = {
+      "01": {
+        tag: "Purpose & Representation • 01",
+        title: "What the Boycott Represents",
+        desc: "The boycott represents economic self-respect, financial sovereignty, and collective discipline. Commercialized holidays were designed to extract wealth from working households through impulse shopping and debt while leaving our families no stronger afterward. By saying NO to commercial holiday spending, we keep our capital inside our own homes, honor our own dignity, and celebrate true independence on our own terms."
+      },
+      "02": {
+        tag: "Purpose & Representation • 02",
+        title: "The 3 + 1 + 3 Formula (7-Day Economic Fast)",
+        desc: "Observed around every federal holiday: three days of strategic preparation and household stocking before the holiday, one sacred day of sovereign reflection and zero spending on the holiday itself, and three days of continued economic discipline afterward. Seven full days of keeping our money in our own pockets."
+      },
+      "03": {
+        tag: "Purpose & Representation • 03",
+        title: "Silent Stealth Solution",
+        desc: "The purpose of the Silent Stealth Solution is quiet, undeniable economic leverage—no loud arguments, no wasted energy, just disciplined non-participation in outside retail traps while steadily building household savings and community enterprise behind the scenes."
+      },
+      "04": {
+        tag: "Purpose & Representation • 04",
+        title: "Unity in Motion",
+        desc: "When thousands of households fast together on the exact same 7-day calendar window, individual restraint becomes collective strength—turning isolated budgets into a unified cultural celebration of family, self-determination, and peace."
+      }
+    };
+
     const runningHolidaysSchedule = [
       {
         name: "Christmas Day",
         date: "2026-12-25T00:00:00",
-        brief: "Commercialized into an annual debt and impulse-shopping cycle designed to drain household reserves.",
+        brief: "Observed Friday, December 25, 2026 — commercialized into an annual debt and impulse-shopping cycle.",
         why: "Christmas has been turned into a heavy retail and debt trap that extracts billions from working households every December. By observing our 7-day economic fast (Dec 22–28), we step outside debt-driven buying and center peace, family unity, and true inner wealth."
       },
       {
         name: "New Year's Day",
         date: "2027-01-01T00:00:00",
-        brief: "The calendar reset, often marked by costly entertainment and impulse spending.",
+        brief: "Observed Friday, January 1, 2027 — the calendar reset, often marked by costly entertainment and impulse spending.",
         why: "Initiating the new year with a 7-day economic fast locks in financial discipline from day one—keeping reserves inside our households rather than handing them over to outside commercial ledgers."
       },
       {
         name: "Birthday of Martin Luther King, Jr.",
         date: "2027-01-18T00:00:00",
-        brief: "Too often reduced by retailers to a clearance-sale weekend instead of economic self-determination.",
+        brief: "Observed Monday, January 18, 2027 — too often reduced by retailers to a clearance-sale weekend.",
         why: "Dr. King's call for economic justice and collective self-reliance is diluted when turned into retail weekend sales. We honor substantive progress through our 7-day economic fast and cooperative economics (Ujamaa)."
       },
       {
         name: "Washington's Birthday (Presidents' Day)",
         date: "2027-02-15T00:00:00",
-        brief: "Marketed almost exclusively as a major retail, mattress, and auto clearance event.",
+        brief: "Observed Monday, February 15, 2027 — marketed almost exclusively as a retail, mattress, and auto clearance event.",
         why: "Presidents' Day functions as a corporate sales promotion. Observing our 7-day economic fast keeps our focus on building our own household equity rather than financing commercial clearance events."
       },
       {
         name: "Memorial Day",
         date: "2027-05-31T00:00:00",
-        brief: "Marks the start of summer retail promotions and travel markups.",
+        brief: "Observed Monday, May 31, 2027 — marks the start of summer retail promotions and travel markups.",
         why: "Memorial Day kicks off seasonal commercial price hikes. A quiet 7-day economic fast protects household budgets and redirects energy toward family rest and resilience."
       },
       {
         name: "Juneteenth National Independence Day",
         date: "2027-06-18T00:00:00",
-        brief: "Observed Friday, June 18, 2027 (legal date June 19)—susceptible to corporate commercialization.",
+        brief: "Observed Friday, June 18, 2027 (legal date June 19) — susceptible to corporate commercialization.",
         why: "True freedom requires economic independence. Observing our 7-day economic fast around Juneteenth ensures our remembrance is anchored in self-reliance and family education rather than corporate merchandise."
       },
       {
         name: "Independence Day",
         date: "2027-07-05T00:00:00",
-        brief: "Observed Monday, July 5, 2027 (legal date July 4)—a major mid-year retail and entertainment spending peak.",
+        brief: "Observed Monday, July 5, 2027 (legal date July 4) — a major mid-year retail and entertainment spending peak.",
         why: "We stand in our own sovereign identity and use this 7-day fast to practice financial independence, quiet reflection, and household solidarity."
       },
       {
         name: "Labor Day",
         date: "2027-09-06T00:00:00",
-        brief: "Marks the end of summer with heavy back-to-school and retail promotions.",
+        brief: "Observed Monday, September 6, 2027 — marks the end of summer with heavy back-to-school and retail promotions.",
         why: "Honoring our labor means keeping the fruits of our work inside our own families and enterprises instead of surrendering it to end-of-summer retail sales."
       },
       {
         name: "Columbus Day",
         date: "2027-10-11T00:00:00",
-        brief: "Observed the second Monday in October alongside autumn retail sales.",
+        brief: "Observed Monday, October 11, 2027 — paired with autumn retail sales.",
         why: "We refuse to finance narratives that erase original peoples. Our 7-day economic fast redirects attention toward accurate history, truth, and self-determination."
       },
       {
         name: "Veterans Day",
         date: "2027-11-11T00:00:00",
-        brief: "Observed November 11 alongside pre-holiday retail promotions.",
+        brief: "Observed Thursday, November 11, 2027 — paired with pre-holiday retail promotions.",
         why: "Rather than participating in commercial pageantry and retail sales, we observe our 7-day economic fast to protect household reserves and support family well-being."
       },
       {
         name: "Thanksgiving Day",
         date: "2027-11-25T00:00:00",
-        brief: "Paired with Black Friday and Cyber Monday retail stampedes.",
+        brief: "Observed Thursday, November 25, 2027 — paired with Black Friday and Cyber Monday retail stampedes.",
         why: "Thanksgiving has been fused to the largest consumer shopping frenzy of the year. Our 7-day economic fast breaks the Black Friday reflex and feeds our households from calm, planned preparation."
+      },
+      {
+        name: "Christmas Day (2027 Observed)",
+        date: "2027-12-24T00:00:00",
+        brief: "Observed Friday, December 24, 2027 (legal date Dec 25) — annual year-end retail spending peak.",
+        why: "Closing the year with a 7-day economic fast preserves family savings and keeps our households free of year-end consumer debt."
       }
     ];
 
@@ -1659,6 +1722,34 @@
 
       document.querySelectorAll("#top-strike-tabs .doctrine-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
+    }
+
+    function selectBoycottPurpose(code) {
+      const item = boycottPurposeData[code];
+      if (!item) return;
+
+      document.querySelectorAll("#boycott-purpose-buttons .doctrine-btn").forEach(btn => {
+        const badge = btn.querySelector(".badge");
+        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
+      });
+
+      const tagEl = document.getElementById("boycott-purpose-tag");
+      const titleEl = document.getElementById("boycott-purpose-title");
+      const descEl = document.getElementById("boycott-purpose-desc");
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    function narrateBoycottPurpose() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("boycott-purpose-title")?.textContent || "";
+      const desc = document.getElementById("boycott-purpose-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
     }
 
     function getOrderedRunningHolidays() {
@@ -2090,6 +2181,7 @@
       displayManifestoItem(0);
       selectMystery("01");
       selectActivity("01");
+      selectBoycottPurpose("01");
       renderRunningHolidayCalendar();
       renderPictureList("boycott-list-container", boycottPictureLibrary, activeBoycottIndex, selectBoycottPicture);
       renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
