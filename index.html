@@ -23,7 +23,7 @@
       --emerald-glow: rgba(0, 208, 108, 0.25);
       --gold-accent: #D4AF37;
       --gold-bright: #FFD15C;
-      --gold-glow: rgba(212, 175, 55, 0.25);
+      --gold-glow: rgba(212, 175, 55, 0.28);
       --text-main: #F4F6F5;
       --text-muted: #9BA8A1;
       --radius-sm: 8px;
@@ -42,13 +42,18 @@
       min-height: 100vh;
       background-color: #050706;
       background-image:
-        /* Sharp Gold (#D4AF37) mineral veins */
-        linear-gradient(115deg, transparent 49.6%, rgba(212, 175, 55, 0.24) 49.8%, rgba(212, 175, 55, 0.24) 50.1%, transparent 50.3%),
-        linear-gradient(28deg, transparent 64.7%, rgba(212, 175, 55, 0.18) 64.9%, rgba(212, 175, 55, 0.18) 65.1%, transparent 65.3%),
+        /* Prominent Gold (#D4AF37) mineral veins & metallic seams */
+        linear-gradient(122deg, transparent 48.9%, rgba(212, 175, 55, 0.42) 49.4%, rgba(255, 209, 92, 0.55) 50%, rgba(212, 175, 55, 0.42) 50.6%, transparent 51.1%),
+        linear-gradient(34deg, transparent 63.8%, rgba(212, 175, 55, 0.34) 64.3%, rgba(255, 209, 92, 0.44) 64.8%, transparent 65.3%),
+        linear-gradient(152deg, transparent 21.8%, rgba(212, 175, 55, 0.28) 22.2%, transparent 22.6%),
+        /* Gold mineral grain & crystalline flecks */
+        radial-gradient(circle, rgba(212, 175, 55, 0.45) 1.2px, transparent 1.6px),
+        radial-gradient(circle, rgba(255, 209, 92, 0.32) 1px, transparent 1.5px),
         /* Crisp Emerald & Onyx cut-mineral geometric facets */
-        linear-gradient(135deg, #040605 0%, #040605 24%, #082316 24.2%, #061A11 48%, #050706 48.2%, #050706 72%, #0A2B1B 72.2%, #050706 100%),
-        linear-gradient(45deg, rgba(0, 208, 108, 0.08) 0%, rgba(0, 208, 108, 0.08) 33%, rgba(5, 7, 6, 0.9) 33.2%, rgba(5, 7, 6, 0.9) 66%, rgba(212, 175, 55, 0.07) 66.2%, rgba(5, 7, 6, 1) 100%);
-      background-size: 100% 100%, 100% 100%, 420px 420px, 320px 320px;
+        linear-gradient(135deg, #040605 0%, #040605 24%, #092919 24.2%, #061C12 48%, #050706 48.2%, #050706 72%, #0B301E 72.2%, #050706 100%),
+        linear-gradient(45deg, rgba(0, 208, 108, 0.1) 0%, rgba(0, 208, 108, 0.1) 33%, rgba(5, 7, 6, 0.9) 33.2%, rgba(5, 7, 6, 0.9) 66%, rgba(212, 175, 55, 0.12) 66.2%, rgba(5, 7, 6, 1) 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 92px 92px, 420px 420px, 320px 320px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 28px 36px, 0 0, 0 0;
       background-attachment: fixed;
     }
 
@@ -904,9 +909,8 @@
 
         <div class="manifesto-pillar-tabs" id="manifesto-category-tabs">
           <button type="button" class="pillar-tab-btn active" onclick="selectManifestoCategory('origin', this)">1. Origin & Identity</button>
-          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('activities', this)">2. Ten Activities of Life</button>
-          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('codes', this)">3. Operational Codes</button>
-          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('restitution', this)">4. 9 Pillars of Restitution</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('codes', this)">2. Operational Codes</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('restitution', this)">3. 9 Pillars of Restitution</button>
         </div>
 
         <div class="button-matrix" id="manifesto-item-buttons"></div>
@@ -957,6 +961,42 @@
           </div>
           <p class="rev-content" id="mystery-desc">
             The two capitalized 'I' bookends of ImanI symbolize the complete, unbroken cycle of creation and sovereignty—initiating every endeavor with clear intention at the beginning and defending its fulfillment to the very end.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MASTERY ACROSS THE TEN ACTIVITIES OF LIFE -->
+    <section id="ten-activities-section">
+      <h2 class="section-title">Mastery Across the Ten Activities of Life</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          Sovereignty is built across every arena of daily life. Click any of the ten core activities below to explore how <strong>ImanI</strong> applies discipline, ownership, and self-reliance in practice or listen aloud.
+        </p>
+
+        <div class="button-matrix" id="activities-buttons">
+          <button type="button" class="doctrine-btn active" onclick="selectActivity('01')"><span class="badge">01</span> Economics</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('02')"><span class="badge">02</span> Education</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('03')"><span class="badge">03</span> Entertainment</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('04')"><span class="badge">04</span> Health</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('05')"><span class="badge">05</span> Labor</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('06')"><span class="badge">06</span> Law</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('07')"><span class="badge">07</span> Politics</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('08')"><span class="badge">08</span> Religion</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('09')"><span class="badge">09</span> Sex</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('10')"><span class="badge">10</span> War</button>
+        </div>
+
+        <div class="revelation-box" id="activity-display">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="activity-tag">Activity 01</div>
+              <h3 class="rev-title" id="activity-title">Economics</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateActivity()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="activity-desc">
+            Practicing cooperative economics (Ujamaa), guarding household reserves, cutting out wasteful spending, and directing resources toward family security and community-owned strength.
           </p>
         </div>
       </div>
@@ -1021,21 +1061,6 @@
           { code: "04", title: "Proper Noun Identity", desc: "Capitalizing both the first and last 'I' in ImanI marks a conscious stand: we claim authorship over our name, our story, and our destiny rather than accepting secondhand definitions." },
           { code: "05", title: "I M Very Beautiful", desc: "Spoken with conviction, ImanI carries the affirmation 'I M very beautiful'—honoring inner character, ancestral grace, and unshakable self-respect from the inside out." },
           { code: "06", title: "Emerald, Onyx & Gold", desc: "Our manifesto colors speak a clear visual language: Emerald for growth and awakening, Onyx for strength and rooted identity, and Gold for enduring value, wisdom, and destiny." }
-        ]
-      },
-      activities: {
-        label: "Ten Activities of Life",
-        items: [
-          { code: "01", title: "Economics", desc: "Our manifesto calls us to practice Ujamaa—cooperative economics, smart budgeting, zero wasteful spending, and keeping wealth circulating inside our own households and enterprises." },
-          { code: "02", title: "Education", desc: "Every household is a school. We commit to lifelong learning, financial literacy, historical truth, and practical skills that prepare the next generation to lead." },
-          { code: "03", title: "Entertainment", desc: "Music, film, comics, and broadcasts are tools of consciousness. We create stories and soundtracks that strengthen mind, spirit, and self-determination." },
-          { code: "04", title: "Health", desc: "Health is civilization maintenance. Caring for our bodies with real food, movement, rest, and emotional balance keeps our mission strong for the long haul." },
-          { code: "05", title: "Labor", desc: "Our labor carries value. We honor honest work and aim to direct our skill and effort toward lasting ownership rather than endless debt." },
-          { code: "06", title: "Law", desc: "Knowing our rights, responsibilities, and agreements protects what we build and keeps us from moving blindly through complex systems." },
-          { code: "07", title: "Politics", desc: "Real political power starts with organized people, clear principles, and economic leverage—never trading substance for hollow promises." },
-          { code: "08", title: "Religion", desc: "Spiritual life in the ImanI manifesto is grounded in reverence, truth, humility, and deeds that uplift human dignity." },
-          { code: "09", title: "Sex", desc: "Intimacy and partnership belong to a foundation of trust, respect, loyalty, and care for family stability." },
-          { code: "10", title: "War", desc: "In the ImanI manifesto, warfare is strategic self-defense—protecting our focus, our reserves, our family peace, and our truth against division and distraction." }
         ]
       },
       codes: {
@@ -1112,6 +1137,59 @@
         tag: "Mystery 10",
         title: "1 0 1 ImanI 3 6 9",
         desc: "The structural symmetry and harmonic rhythm of creation: binary clarity (1 0 1) and universal alignment (3 6 9) guiding thought, word, and disciplined execution."
+      }
+    };
+
+    const tenActivitiesData = {
+      "01": {
+        tag: "Activity 01",
+        title: "Economics",
+        desc: "Practicing cooperative economics (Ujamaa), guarding household reserves, cutting out wasteful spending, and directing resources toward family security and community-owned strength."
+      },
+      "02": {
+        tag: "Activity 02",
+        title: "Education",
+        desc: "Treating every home as a first school—building real literacy, financial discipline, historical clarity, and practical skills that equip the next generation to lead independently."
+      },
+      "03": {
+        tag: "Activity 03",
+        title: "Entertainment",
+        desc: "Crafting music, cinema, visual storyboards, and broadcasts that elevate consciousness, affirm identity, and inspire purposeful action rather than numbing the mind."
+      },
+      "04": {
+        tag: "Activity 04",
+        title: "Health",
+        desc: "Protecting physical vitality, mental steadiness, and daily movement—including fresh vegetables, clean hydration, indoor cycling or NuStep sessions, and steady recovery."
+      },
+      "05": {
+        tag: "Activity 05",
+        title: "Labor",
+        desc: "Honoring disciplined work, craftsmanship, and steady effort while channeling human energy toward lasting ownership and long-term household stability."
+      },
+      "06": {
+        tag: "Activity 06",
+        title: "Law",
+        desc: "Understanding rights, contracts, civic duties, and lawful protections so our family, creative works, and property stand on firm ground."
+      },
+      "07": {
+        tag: "Activity 07",
+        title: "Politics",
+        desc: "Organizing around clear principles, accountability, and real economic leverage rather than getting pulled into empty rhetoric or partisan distractions."
+      },
+      "08": {
+        tag: "Activity 08",
+        title: "Religion",
+        desc: "Living with spiritual reverence, moral honesty, and practical compassion—anchoring faith in disciplined conduct and service to human dignity."
+      },
+      "09": {
+        tag: "Activity 09",
+        title: "Sex",
+        desc: "Protecting intimacy, loyalty, and partnership within a foundation of mutual respect, trust, and care for family harmony."
+      },
+      "10": {
+        tag: "Activity 10",
+        title: "War",
+        desc: "Approaching conflict through strategic self-defense—guarding our peace, our focus, our capital, and our truth while refusing to fight on someone else's distracting terms."
       }
     };
 
@@ -1302,6 +1380,34 @@
       window.speechSynthesis.speak(utterance);
     }
 
+    function selectActivity(code) {
+      const activity = tenActivitiesData[code];
+      if (!activity) return;
+
+      document.querySelectorAll("#activities-buttons .doctrine-btn").forEach(btn => {
+        const badge = btn.querySelector(".badge");
+        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
+      });
+
+      const tagEl = document.getElementById("activity-tag");
+      const titleEl = document.getElementById("activity-title");
+      const descEl = document.getElementById("activity-desc");
+
+      if (tagEl) tagEl.textContent = activity.tag;
+      if (titleEl) titleEl.textContent = activity.title;
+      if (descEl) descEl.textContent = activity.desc;
+    }
+
+    function narrateActivity() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("activity-title")?.textContent || "";
+      const desc = document.getElementById("activity-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
     function toggleStandbyAudio() {
       const video = document.getElementById("standby-motion-player");
       const muteText = document.getElementById("standby-mute-text");
@@ -1428,6 +1534,7 @@
       renderManifestoButtons();
       displayManifestoItem(0);
       selectMystery("01");
+      selectActivity("01");
     }
 
     if (document.readyState === "loading") {
