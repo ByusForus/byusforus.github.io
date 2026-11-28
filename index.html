@@ -6,7 +6,7 @@
   <title>ImanI — Live Stage, Cultural Vault & Doctrine</title>
 
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#050806">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ImanI">
@@ -15,14 +15,16 @@
 
   <style>
     :root {
-      --onyx-deep: #000000;
-      --onyx-surface: rgba(14, 14, 14, 0.94);
-      --onyx-card: rgba(22, 22, 22, 0.92);
-      --onyx-border: #222624;
+      --onyx-deep: #050706;
+      --onyx-surface: rgba(10, 13, 11, 0.94);
+      --onyx-card: rgba(18, 22, 20, 0.92);
+      --onyx-border: #222B26;
       --emerald-accent: #00D06C;
-      --emerald-glow: rgba(0, 208, 108, 0.25);
-      --gold-accent: #FFD15C;
-      --gold-glow: rgba(255, 209, 92, 0.2);
+      --emerald-deep: #043922;
+      --emerald-glow: rgba(0, 208, 108, 0.28);
+      --gold-accent: #D4AF37;
+      --gold-bright: #FFD15C;
+      --gold-glow: rgba(212, 175, 55, 0.25);
       --purple-accent: #A855F7;
       --purple-glow: rgba(168, 85, 247, 0.3);
       --text-main: #F4F6F5;
@@ -34,13 +36,39 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* EMERALD, ONYX & GOLD MINERAL BACKGROUND */
     body {
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.6;
       padding-bottom: 60px;
       min-height: 100vh;
-      background: #000000;
+      background-color: #050706;
+      background-image:
+        /* Shimmering Gold (#D4AF37) mineral veins & crystalline flecks */
+        radial-gradient(circle at 14% 18%, rgba(212, 175, 55, 0.16) 0%, transparent 24%),
+        radial-gradient(circle at 86% 28%, rgba(255, 209, 92, 0.13) 0%, transparent 26%),
+        radial-gradient(circle at 74% 78%, rgba(212, 175, 55, 0.15) 0%, transparent 28%),
+        radial-gradient(circle at 22% 84%, rgba(212, 175, 55, 0.12) 0%, transparent 22%),
+        /* Deep Emerald crystal glow pockets */
+        radial-gradient(ellipse at 32% 12%, rgba(0, 145, 76, 0.32) 0%, transparent 45%),
+        radial-gradient(ellipse at 82% 52%, rgba(4, 78, 46, 0.42) 0%, transparent 50%),
+        radial-gradient(ellipse at 18% 62%, rgba(0, 120, 62, 0.28) 0%, transparent 48%),
+        /* Diagonal Gold & Emerald mineral strata lines */
+        repeating-linear-gradient(
+          128deg,
+          rgba(212, 175, 55, 0.045) 0px,
+          rgba(212, 175, 55, 0.045) 1px,
+          transparent 1px,
+          transparent 44px,
+          rgba(0, 208, 108, 0.04) 44px,
+          rgba(0, 208, 108, 0.04) 46px,
+          transparent 46px,
+          transparent 96px
+        ),
+        /* Polished Onyx obsidian base facets */
+        linear-gradient(155deg, #040605 0%, #09140E 32%, #050706 64%, #0C1711 88%, #040605 100%);
+      background-attachment: fixed;
     }
 
     .admin-only { display: none !important; }
@@ -62,12 +90,13 @@
 
     /* TOP BANNER */
     .pause-banner {
-      background: #000000;
+      background: linear-gradient(180deg, rgba(6, 11, 8, 0.96) 0%, rgba(9, 16, 12, 0.94) 100%);
       border-bottom: 2px solid var(--gold-accent);
       padding: 16px 24px;
       position: relative;
       z-index: 101;
       box-shadow: 0 4px 25px var(--gold-glow);
+      backdrop-filter: blur(12px);
     }
 
     .pause-content {
@@ -90,7 +119,7 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: var(--gold-accent);
+      background: var(--gold-bright);
       box-shadow: 0 0 12px var(--gold-accent);
       animation: pulse 2s infinite ease-in-out;
       flex-shrink: 0;
@@ -104,7 +133,7 @@
     .pause-title {
       font-weight: 800;
       font-size: 1.15rem;
-      color: var(--gold-accent);
+      color: var(--gold-bright);
       text-transform: uppercase;
     }
 
@@ -157,7 +186,7 @@
     }
 
     .countdown-unit.strike-unit .countdown-val {
-      color: var(--gold-accent);
+      color: var(--gold-bright);
     }
 
     .countdown-lbl {
@@ -170,7 +199,7 @@
     .fast-guidance-bar {
       max-width: 1200px;
       margin: 16px auto 4px auto;
-      background: rgba(18, 18, 18, 0.98);
+      background: rgba(11, 16, 13, 0.96);
       border: 2px solid var(--emerald-accent);
       border-radius: var(--radius-md);
       padding: 16px 22px;
@@ -210,7 +239,7 @@
     }
 
     .doctrine-btn span.badge {
-      color: var(--gold-accent);
+      color: var(--gold-bright);
       font-size: 0.8rem;
       font-weight: 900;
     }
@@ -223,15 +252,15 @@
 
     .doctrine-btn.active {
       border-color: var(--gold-accent);
-      background: rgba(255, 209, 92, 0.18);
-      color: var(--gold-accent);
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-bright);
       box-shadow: 0 0 14px var(--gold-glow);
     }
 
     .guidance-phase-badge {
-      background: #000000;
+      background: #050706;
       border: 1.5px solid var(--gold-accent);
-      color: var(--gold-accent);
+      color: var(--gold-bright);
       font-size: 0.85rem;
       font-weight: 900;
       padding: 7px 14px;
@@ -253,9 +282,10 @@
 
     /* HEADER */
     header {
-      border-bottom: 1px solid var(--onyx-border);
-      background: rgba(0, 0, 0, 0.98);
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(180deg, rgba(6, 10, 8, 0.95) 0%, rgba(8, 15, 11, 0.92) 100%);
       width: 100%;
+      backdrop-filter: blur(10px);
     }
 
     .header-layout {
@@ -289,7 +319,7 @@
     }
 
     .header-proclamation.gold {
-      color: var(--gold-accent);
+      color: var(--gold-bright);
       text-shadow: 0 0 14px var(--gold-glow);
     }
 
@@ -337,6 +367,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
     .section-title::before {
@@ -344,7 +375,7 @@
       display: inline-block;
       width: 6px;
       height: 26px;
-      background: var(--emerald-accent);
+      background: linear-gradient(180deg, var(--emerald-accent), var(--gold-accent));
       border-radius: 3px;
     }
 
@@ -356,7 +387,7 @@
     }
 
     .stream-viewport {
-      background: #000;
+      background: #040605;
       border: 2px solid var(--gold-accent);
       border-radius: var(--radius-md);
       aspect-ratio: 16/9;
@@ -372,14 +403,14 @@
       height: 100%;
       object-fit: contain;
       display: block;
-      background: #000;
+      background: #040605;
     }
 
     .stream-badge {
       position: absolute;
       top: 16px;
       left: 16px;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(5, 8, 6, 0.85);
       border: 1px solid var(--emerald-accent);
       color: var(--emerald-accent);
       font-size: 0.75rem;
@@ -394,9 +425,9 @@
       position: absolute;
       top: 16px;
       right: 16px;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(5, 8, 6, 0.85);
       border: 1.5px solid var(--gold-accent);
-      color: var(--gold-accent);
+      color: var(--gold-bright);
       font-size: 0.82rem;
       font-weight: 800;
       padding: 6px 14px;
@@ -413,7 +444,7 @@
       bottom: 14px;
       left: 14px;
       right: 14px;
-      background: rgba(10, 10, 10, 0.92);
+      background: rgba(10, 14, 12, 0.94);
       border: 1px solid var(--gold-accent);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
@@ -450,3 +481,523 @@
       padding: 7px 12px;
       border-radius: 6px;
       cursor: pointer;
+    }
+
+    .stage-chat-card {
+      background: var(--onyx-surface);
+      border: 1.5px solid var(--onyx-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .chat-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--onyx-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 8, 6, 0.75);
+    }
+
+    .chat-header h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .chat-messages-scroll {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      min-height: 110px;
+    }
+
+    .chat-bubble {
+      background: var(--onyx-card);
+      border: 1px solid var(--onyx-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chat-bubble.council {
+      border-color: var(--emerald-accent);
+      background: rgba(0, 208, 108, 0.08);
+    }
+
+    .chat-author {
+      font-weight: 800;
+      color: var(--emerald-accent);
+      font-size: 0.78rem;
+    }
+
+    .chat-author.gold { color: var(--gold-bright); }
+    .chat-text { color: var(--text-main); font-size: 0.92rem; line-height: 1.4; }
+
+    .chat-input-row {
+      padding: 10px 14px;
+      border-top: 1px solid var(--onyx-border);
+      display: flex;
+      gap: 10px;
+      background: rgba(5, 8, 6, 0.55);
+    }
+
+    .chat-input {
+      flex: 1;
+      background: var(--onyx-card);
+      border: 1px solid var(--onyx-border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .chat-send-btn {
+      background: var(--gold-bright);
+      color: #000;
+      border: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .stream-archive-card {
+      background: var(--onyx-surface);
+      border: 1.5px solid var(--emerald-accent);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: 0 0 15px var(--emerald-glow);
+      backdrop-filter: blur(10px);
+    }
+
+    .archive-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .archive-header-row h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald-accent);
+    }
+
+    .stream-archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .archive-item-card {
+      background: var(--onyx-card);
+      border: 1px solid var(--onyx-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .archive-item-card:hover {
+      border-color: var(--gold-accent);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .archive-item-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .archive-item-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* MANIFESTO & DOCTRINE CARDS */
+    .doctrine-card {
+      background: linear-gradient(155deg, rgba(10, 14, 12, 0.95) 0%, rgba(15, 22, 18, 0.93) 100%);
+      border: 2px solid var(--gold-accent);
+      border-radius: var(--radius-md);
+      padding: 32px 34px;
+      box-shadow: 0 8px 34px rgba(0, 0, 0, 0.85), 0 0 25px var(--gold-glow);
+      backdrop-filter: blur(12px);
+    }
+
+    .manifesto-lead {
+      font-size: 1.12rem;
+      color: var(--text-main);
+      line-height: 1.75;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--onyx-border);
+    }
+
+    .manifesto-lead strong {
+      color: var(--gold-bright);
+    }
+
+    .manifesto-pillar-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pillar-tab-btn {
+      background: linear-gradient(135deg, #3d2f00 0%, #b8860b 25%, #ffd700 50%, #daa520 75%, #2a2000 100%);
+      border: 2px solid #ffea85;
+      color: #000000;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.2s ease;
+    }
+
+    .pillar-tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(255, 215, 0, 0.45);
+    }
+
+    .pillar-tab-btn.active {
+      background: linear-gradient(135deg, #ffffff 0%, #ffd700 35%, #ffa500 75%, #b8860b 100%);
+      border-color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+    }
+
+    .button-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .revelation-box {
+      background: linear-gradient(145deg, rgba(10, 14, 12, 0.98), rgba(16, 26, 20, 0.96));
+      border: 2.5px solid var(--emerald-accent);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.85), 0 0 30px var(--emerald-glow);
+    }
+
+    .rev-header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .rev-tag {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--emerald-accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .rev-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 0 15px var(--gold-glow);
+      line-height: 1.25;
+    }
+
+    .rev-content {
+      font-size: 1.18rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    .btn-audio-narrate {
+      background: var(--onyx-card);
+      border: 1.5px solid var(--gold-accent);
+      color: var(--gold-bright);
+      padding: 9px 18px;
+      border-radius: 24px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 0 10px var(--gold-glow);
+    }
+
+    .btn-audio-narrate:hover {
+      background: var(--gold-bright);
+      color: #000;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+      padding: 20px;
+      text-align: center;
+      border-top: 1.5px solid rgba(212, 175, 55, 0.35);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-indicator-bar">
+    CREATOR EDIT MODE ACTIVE — Click any image or use select buttons to update files. (Press Ctrl+Shift+E to exit)
+  </div>
+
+  <!-- TOP BANNER: HOLIDAY COUNTDOWN + 7-DAY STRIKE COUNTDOWN + GUIDANCE -->
+  <div class="pause-banner" id="imani-top-boycott-banner">
+    <div class="pause-content">
+      <div class="pause-text-wrap">
+        <div class="pause-indicator"></div>
+        <div>
+          <div class="pause-title">ImanI American Holiday Boycott Celebration — 7-Day Economic Fast</div>
+          <div class="pause-subtitle" id="banner-holiday-name">Next Holiday: Christmas Day (Dec 25, 2026) • 7-Day Strike Window: Dec 22–28, 2026</div>
+        </div>
+      </div>
+
+      <div class="countdown-groups">
+        <div>
+          <div class="countdown-group-label" style="color: var(--gold-bright);">Until Next Holiday</div>
+          <div class="countdown-display">
+            <div class="countdown-unit"><div class="countdown-val" id="cd-days">00</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-secs">00</div><div class="countdown-lbl">Secs</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="countdown-group-label" style="color: var(--emerald-accent);" id="strike-window-label">7-Day Strike Countdown</div>
+          <div class="countdown-display">
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-days">07</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fast-guidance-bar" id="fast-guidance-container">
+      <div class="guidance-top-row">
+        <div class="strike-tabs-row" id="top-strike-tabs">
+          <button type="button" class="doctrine-btn active" onclick="setTopStrikeBrief('why', this)"><span class="badge">01</span> Y We Strike</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('prep', this)"><span class="badge">02</span> Days 1–3 Prep</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('strike', this)"><span class="badge">03</span> What 2 Do On Strike</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('after', this)"><span class="badge">04</span> Days 5–7 Discipline</button>
+        </div>
+        <div class="guidance-phase-badge" id="guidance-phase">Y WE STRIKE</div>
+      </div>
+
+      <div class="guidance-body">
+        <strong id="guidance-title">Y We Strike & Fast</strong>:
+        <span id="guidance-text">Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-layout">
+      <div class="header-left">
+        <div class="header-proclamation emerald">ImanI R a new people</div>
+      </div>
+      <div class="header-center">
+        <img
+          id="header-emblem-view"
+          src="media/images/websitepix/header-emblem.png"
+          alt="ImanI Emblem"
+          class="header-emblem-large"
+        >
+      </div>
+      <div class="header-right">
+        <div class="header-proclamation gold">Onyx is the new black</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. LIVE BROADCAST STAGE & SANCTUARY -->
+    <section>
+      <h2 class="section-title">Live Broadcast Stage & Sanctuary</h2>
+      <div class="stage-column-layout">
+        <div class="stream-viewport" id="stream-viewport-container">
+          <span class="stream-badge" id="live-indicator">STANDBY • WE R IMANI</span>
+          <button type="button" class="stream-audio-overlay-btn" id="standby-mute-btn" onclick="toggleStandbyAudio()">
+            🔊 <span id="standby-mute-text">Unmute Music</span>
+          </button>
+
+          <video
+            id="standby-motion-player"
+            class="stream-video-element"
+            src="media/videos/unity-in-motion.mp4"
+            poster="media/images/we-r-imani-poster.png"
+            autoplay loop playsinline muted
+            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;"
+          ></video>
+
+          <video
+            id="live-video-player"
+            class="stream-video-element"
+            controls playsinline
+            style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: none; background: #040605;"
+          >Your browser does not support HTML5 video.</video>
+
+          <div class="stream-controls-bar admin-only">
+            <input type="text" id="stream-source-url" class="stream-url-input" placeholder="HLS Stream URL (.m3u8) or video file path (.mp4)..." value="http://localhost:8888/live/stage/index.m3u8">
+            <div class="stream-actions-group">
+              <button type="button" class="btn-stream-action" onclick="connectLiveStream()">Connect Stream</button>
+              <button type="button" class="btn-stream-action" style="background: var(--gold-bright);" onclick="triggerFileSelect('local-video-input')">Load Live</button>
+              <button type="button" class="standby-file-btn" onclick="triggerFileSelect('standby-file-input')">Set Standby</button>
+              <input type="file" id="local-video-input" accept="video/*" style="display: none;" onchange="loadLocalVideoFile(event)">
+              <input type="file" id="standby-file-input" accept="video/*" style="display: none;" onchange="loadStandbyVideoFile(event)">
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-chat-card">
+          <div class="chat-header">
+            <h4>Stage Chat & Live Feed</h4>
+            <span style="font-size: 0.72rem; color: var(--emerald-accent); font-weight: 800;">LIVE SYNC</span>
+          </div>
+          <div class="chat-messages-scroll" id="chat-messages-container">
+            <div class="chat-bubble council">
+              <span class="chat-author gold">Chatty Wisdom</span>
+              <span class="chat-text">Welcome to the Stage sanctuary. Move with precision and maintain the frequency.</span>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input-field" class="chat-input" placeholder="Transmit thought to the Stage..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Send</button>
+          </div>
+        </div>
+
+        <div class="stream-archive-card">
+          <div class="archive-header-row">
+            <h3>On-Demand Live Stream Archive</h3>
+            <button type="button" class="btn-load-audio-files admin-only" onclick="triggerFileSelect('archive-video-input')">Add Archive Video</button>
+            <input type="file" id="archive-video-input" accept="video/*" multiple style="display: none;" onchange="loadUserArchiveVideos(event)">
+          </div>
+          <div class="stream-archive-grid" id="stream-archive-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
+    <section id="imani-manifesto-section">
+      <h2 class="section-title">The ImanI Manifesto & Sovereign Doctrine</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          <strong>ImanI</strong> is a living manifesto of self-definition, faith in action, and sovereign standing—capitalized at both ends to affirm the beginning and fulfillment of a self-determining people. Select any pillar below, then click each button to read its manifesto statement or listen aloud.
+        </p>
+
+        <div class="manifesto-pillar-tabs" id="manifesto-category-tabs">
+          <button type="button" class="pillar-tab-btn active" onclick="selectManifestoCategory('origin', this)">1. Origin & Identity</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('activities', this)">2. Ten Activities of Life</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('codes', this)">3. Operational Codes</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('restitution', this)">4. 9 Pillars of Restitution</button>
+        </div>
+
+        <div class="button-matrix" id="manifesto-item-buttons"></div>
+
+        <div class="revelation-box">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="manifesto-rev-tag">Origin & Identity • 01</div>
+              <h3 class="rev-title" id="manifesto-rev-title">Sovereign Ontology</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateManifesto()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="manifesto-rev-desc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE TEN MYSTERIES OF THE NAME -->
+    <section id="ten-mysteries-section">
+      <h2 class="section-title">The Ten Mysteries of the Name</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          Encoded inside the spelling, symmetry, and sound of <strong>ImanI</strong> are ten foundational mysteries governing self-knowledge, spiritual alignment, and strategic execution. Click any of the ten mysteries below to reveal its meaning or listen aloud.
+        </p>
+
+        <div class="button-matrix" id="mysteries-buttons">
+          <button type="button" class="doctrine-btn active" onclick="selectMystery('01')"><span class="badge">01</span> Alpha and Omega</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('02')"><span class="badge">02</span> The Me in the Essence</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('03')"><span class="badge">03</span> Pillars of Solomon</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('04')"><span class="badge">04</span> Sun and Moon Power</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('05')"><span class="badge">05</span> I and I</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('06')"><span class="badge">06</span> I M is I am</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('07')"><span class="badge">07</span> I M ani</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('08')"><span class="badge">08</span> Initiation</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('09')"><span class="badge">09</span> Strategy</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('10')"><span class="badge">10</span> 1 0 1 ImanI 3 6 9</button>
+        </div>
+
+        <div class="revelation-box" id="mystery-display">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="mystery-tag">Mystery 01</div>
+              <h3 class="rev-title" id="mystery-title">Alpha and Omega</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateMystery()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="mystery-desc">
+            The two capitalized 'I' bookends of ImanI symbolize the complete, unbroken cycle of creation and sovereignty—initiating every endeavor with clear intention at the beginning and defending its fulfillment to the very end.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ImanI Cultural Movement © 2026. All Rights Reserved.</p>
+    <p style="margin-top: 6px;">
+      <a href="javascript:void(0)" onclick="toggleAdminEditMode()" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem;">Creator Portal</a>
+    </p>
+  </footer>
+
+  <script>
+    const SECRET_ADMIN_KEY = "IMANI2026";
+
+    const topBoycottSchedule = [
+      { name: "Christmas Day", date: "2026-12-25T00:00:00" },
+      { name: "New Year's Day", date: "2027-01-01T00:00:00" },
+      { name: "Birthday of Martin Luther King, Jr.", date: "2027-01-18T00:00:00" },
+      { name: "Washington's Birthday", date: "2027-02-15T00:00:00" },
+      { name: "Memorial Day", date: "2027-05-31T00:00:00" },
+      { name: "Juneteenth National Independence Day", date: "2027-06-18T00:00:00" },
+      { name: "Independence Day", date: "2027-07-05T00:00:00" },
+      { name: "Labor Day", date: "2027-09-06T00:00:00" },
+      { name: "Columbus Day", date: "2027-10-11T00:00:00" },
+      { name: "Veterans Day", date: "2027-11-11T00:00:00" },
