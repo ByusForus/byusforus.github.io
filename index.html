@@ -6,7 +6,7 @@
   <title>ImanI — Live Stage, Cultural Vault & Doctrine</title>
 
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#050806">
+  <meta name="theme-color" content="#050706">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="ImanI">
@@ -16,17 +16,14 @@
   <style>
     :root {
       --onyx-deep: #050706;
-      --onyx-surface: rgba(10, 13, 11, 0.94);
-      --onyx-card: rgba(18, 22, 20, 0.92);
-      --onyx-border: #222B26;
+      --onyx-surface: rgba(10, 13, 11, 0.96);
+      --onyx-card: rgba(18, 22, 20, 0.95);
+      --onyx-border: #24302A;
       --emerald-accent: #00D06C;
-      --emerald-deep: #043922;
-      --emerald-glow: rgba(0, 208, 108, 0.28);
+      --emerald-glow: rgba(0, 208, 108, 0.25);
       --gold-accent: #D4AF37;
       --gold-bright: #FFD15C;
       --gold-glow: rgba(212, 175, 55, 0.25);
-      --purple-accent: #A855F7;
-      --purple-glow: rgba(168, 85, 247, 0.3);
       --text-main: #F4F6F5;
       --text-muted: #9BA8A1;
       --radius-sm: 8px;
@@ -36,7 +33,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* EMERALD, ONYX & GOLD MINERAL BACKGROUND */
+    /* CRISP FACETED EMERALD, ONYX & GOLD (#D4AF37) MINERAL BACKGROUND */
     body {
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -45,29 +42,13 @@
       min-height: 100vh;
       background-color: #050706;
       background-image:
-        /* Shimmering Gold (#D4AF37) mineral veins & crystalline flecks */
-        radial-gradient(circle at 14% 18%, rgba(212, 175, 55, 0.16) 0%, transparent 24%),
-        radial-gradient(circle at 86% 28%, rgba(255, 209, 92, 0.13) 0%, transparent 26%),
-        radial-gradient(circle at 74% 78%, rgba(212, 175, 55, 0.15) 0%, transparent 28%),
-        radial-gradient(circle at 22% 84%, rgba(212, 175, 55, 0.12) 0%, transparent 22%),
-        /* Deep Emerald crystal glow pockets */
-        radial-gradient(ellipse at 32% 12%, rgba(0, 145, 76, 0.32) 0%, transparent 45%),
-        radial-gradient(ellipse at 82% 52%, rgba(4, 78, 46, 0.42) 0%, transparent 50%),
-        radial-gradient(ellipse at 18% 62%, rgba(0, 120, 62, 0.28) 0%, transparent 48%),
-        /* Diagonal Gold & Emerald mineral strata lines */
-        repeating-linear-gradient(
-          128deg,
-          rgba(212, 175, 55, 0.045) 0px,
-          rgba(212, 175, 55, 0.045) 1px,
-          transparent 1px,
-          transparent 44px,
-          rgba(0, 208, 108, 0.04) 44px,
-          rgba(0, 208, 108, 0.04) 46px,
-          transparent 46px,
-          transparent 96px
-        ),
-        /* Polished Onyx obsidian base facets */
-        linear-gradient(155deg, #040605 0%, #09140E 32%, #050706 64%, #0C1711 88%, #040605 100%);
+        /* Sharp Gold (#D4AF37) mineral veins */
+        linear-gradient(115deg, transparent 49.6%, rgba(212, 175, 55, 0.24) 49.8%, rgba(212, 175, 55, 0.24) 50.1%, transparent 50.3%),
+        linear-gradient(28deg, transparent 64.7%, rgba(212, 175, 55, 0.18) 64.9%, rgba(212, 175, 55, 0.18) 65.1%, transparent 65.3%),
+        /* Crisp Emerald & Onyx cut-mineral geometric facets */
+        linear-gradient(135deg, #040605 0%, #040605 24%, #082316 24.2%, #061A11 48%, #050706 48.2%, #050706 72%, #0A2B1B 72.2%, #050706 100%),
+        linear-gradient(45deg, rgba(0, 208, 108, 0.08) 0%, rgba(0, 208, 108, 0.08) 33%, rgba(5, 7, 6, 0.9) 33.2%, rgba(5, 7, 6, 0.9) 66%, rgba(212, 175, 55, 0.07) 66.2%, rgba(5, 7, 6, 1) 100%);
+      background-size: 100% 100%, 100% 100%, 420px 420px, 320px 320px;
       background-attachment: fixed;
     }
 
@@ -90,13 +71,12 @@
 
     /* TOP BANNER */
     .pause-banner {
-      background: linear-gradient(180deg, rgba(6, 11, 8, 0.96) 0%, rgba(9, 16, 12, 0.94) 100%);
+      background: #060908;
       border-bottom: 2px solid var(--gold-accent);
       padding: 16px 24px;
       position: relative;
       z-index: 101;
       box-shadow: 0 4px 25px var(--gold-glow);
-      backdrop-filter: blur(12px);
     }
 
     .pause-content {
@@ -199,7 +179,7 @@
     .fast-guidance-bar {
       max-width: 1200px;
       margin: 16px auto 4px auto;
-      background: rgba(11, 16, 13, 0.96);
+      background: #0B100D;
       border: 2px solid var(--emerald-accent);
       border-radius: var(--radius-md);
       padding: 16px 22px;
@@ -252,7 +232,7 @@
 
     .doctrine-btn.active {
       border-color: var(--gold-accent);
-      background: rgba(212, 175, 55, 0.2);
+      background: rgba(212, 175, 55, 0.22);
       color: var(--gold-bright);
       box-shadow: 0 0 14px var(--gold-glow);
     }
@@ -282,10 +262,9 @@
 
     /* HEADER */
     header {
-      border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
-      background: linear-gradient(180deg, rgba(6, 10, 8, 0.95) 0%, rgba(8, 15, 11, 0.92) 100%);
+      border-bottom: 1.5px solid rgba(212, 175, 55, 0.5);
+      background: #060908;
       width: 100%;
-      backdrop-filter: blur(10px);
     }
 
     .header-layout {
@@ -367,7 +346,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
     }
 
     .section-title::before {
@@ -410,7 +389,7 @@
       position: absolute;
       top: 16px;
       left: 16px;
-      background: rgba(5, 8, 6, 0.85);
+      background: rgba(5, 8, 6, 0.88);
       border: 1px solid var(--emerald-accent);
       color: var(--emerald-accent);
       font-size: 0.75rem;
@@ -418,25 +397,31 @@
       padding: 5px 12px;
       border-radius: 4px;
       text-transform: uppercase;
-      z-index: 10;
+      z-index: 20;
     }
 
     .stream-audio-overlay-btn {
       position: absolute;
       top: 16px;
       right: 16px;
-      background: rgba(5, 8, 6, 0.85);
-      border: 1.5px solid var(--gold-accent);
+      background: rgba(5, 8, 6, 0.92);
+      border: 2px solid var(--gold-accent);
       color: var(--gold-bright);
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 20px;
+      padding: 8px 16px;
+      border-radius: 22px;
       cursor: pointer;
-      z-index: 10;
+      z-index: 25;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    .stream-audio-overlay-btn:hover {
+      background: var(--gold-bright);
+      color: #000;
     }
 
     .stream-controls-bar {
@@ -444,11 +429,11 @@
       bottom: 14px;
       left: 14px;
       right: 14px;
-      background: rgba(10, 14, 12, 0.94);
+      background: rgba(10, 14, 12, 0.95);
       border: 1px solid var(--gold-accent);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      z-index: 15;
+      z-index: 25;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -491,7 +476,6 @@
       flex-direction: column;
       width: 100%;
       overflow: hidden;
-      backdrop-filter: blur(10px);
     }
 
     .chat-header {
@@ -500,7 +484,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(5, 8, 6, 0.75);
+      background: #060908;
     }
 
     .chat-header h4 {
@@ -548,7 +532,7 @@
       border-top: 1px solid var(--onyx-border);
       display: flex;
       gap: 10px;
-      background: rgba(5, 8, 6, 0.55);
+      background: #060908;
     }
 
     .chat-input {
@@ -579,7 +563,6 @@
       border-radius: var(--radius-md);
       padding: 18px 22px;
       box-shadow: 0 0 15px var(--emerald-glow);
-      backdrop-filter: blur(10px);
     }
 
     .archive-header-row {
@@ -617,7 +600,7 @@
 
     .archive-item-card:hover {
       border-color: var(--gold-accent);
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(212, 175, 55, 0.12);
     }
 
     .archive-item-title {
@@ -635,12 +618,11 @@
 
     /* MANIFESTO & DOCTRINE CARDS */
     .doctrine-card {
-      background: linear-gradient(155deg, rgba(10, 14, 12, 0.95) 0%, rgba(15, 22, 18, 0.93) 100%);
+      background: #0A0D0B;
       border: 2px solid var(--gold-accent);
       border-radius: var(--radius-md);
       padding: 32px 34px;
-      box-shadow: 0 8px 34px rgba(0, 0, 0, 0.85), 0 0 25px var(--gold-glow);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 34px rgba(0, 0, 0, 0.9), 0 0 25px var(--gold-glow);
     }
 
     .manifesto-lead {
@@ -696,11 +678,11 @@
     }
 
     .revelation-box {
-      background: linear-gradient(145deg, rgba(10, 14, 12, 0.98), rgba(16, 26, 20, 0.96));
+      background: #0D1410;
       border: 2.5px solid var(--emerald-accent);
       border-radius: var(--radius-md);
       padding: 28px 32px;
-      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.85), 0 0 30px var(--emerald-glow);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.9), 0 0 30px var(--emerald-glow);
     }
 
     .rev-header-wrap {
@@ -761,7 +743,7 @@
       margin: 40px auto 0 auto;
       padding: 20px;
       text-align: center;
-      border-top: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-top: 1.5px solid rgba(212, 175, 55, 0.4);
       color: var(--text-muted);
       font-size: 0.85rem;
     }
@@ -788,7 +770,7 @@
         <div>
           <div class="countdown-group-label" style="color: var(--gold-bright);">Until Next Holiday</div>
           <div class="countdown-display">
-            <div class="countdown-unit"><div class="countdown-val" id="cd-days">00</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-days">26</div><div class="countdown-lbl">Days</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-secs">00</div><div class="countdown-lbl">Secs</div></div>
@@ -937,7 +919,9 @@
             </div>
             <button type="button" class="btn-audio-narrate" onclick="narrateManifesto()">🔊 Listen</button>
           </div>
-          <p class="rev-content" id="manifesto-rev-desc"></p>
+          <p class="rev-content" id="manifesto-rev-desc">
+            ImanI stands as a proper noun of self-determined existence—not a borrowed label or temporary adjective. We declare our own standing, speak in our own voice, and answer to a higher standard of truth and dignity.
+          </p>
         </div>
       </div>
     </section>
@@ -1001,3 +985,457 @@
       { name: "Labor Day", date: "2027-09-06T00:00:00" },
       { name: "Columbus Day", date: "2027-10-11T00:00:00" },
       { name: "Veterans Day", date: "2027-11-11T00:00:00" },
+      { name: "Thanksgiving Day", date: "2027-11-25T00:00:00" }
+    ];
+
+    const topStrikeBriefs = {
+      why: {
+        badge: "Y WE STRIKE",
+        title: "Y We Strike & Fast",
+        text: "Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance."
+      },
+      prep: {
+        badge: "DAYS 1–3 PREP",
+        title: "What 2 Do Before the Holiday (3 Days Prep)",
+        text: "Audit upcoming expenses, stock up on everyday household essentials and fresh food ahead of time, settle bills early so nothing forces an emergency purchase, and set a firm zero-nonessential-spending rule."
+      },
+      strike: {
+        badge: "STRIKE ACTION",
+        title: "What 2 Do While Striking",
+        text: "Keep commercial spending at zero—skip retail sales, impulse online carts, and restaurant/event markups. Use the quiet time to cook at home, organize household finances, listen to ImanI audio, write or create, and hold real family conversations."
+      },
+      after: {
+        badge: "DAYS 5–7 DISCIPLINE",
+        title: "What 2 Do After the Holiday (3 Days Discipline)",
+        text: "Resist post-holiday clearance and 'end-of-season' traps. Review how much money stayed in your pocket during the 7-day strike, move a portion into savings or family reserves, and lock in that discipline for the week ahead."
+      }
+    };
+
+    const manifestoSections = {
+      origin: {
+        label: "Origin & Identity",
+        items: [
+          { code: "01", title: "Sovereign Ontology", desc: "ImanI stands as a proper noun of self-determined existence—not a borrowed label or temporary adjective. We declare our own standing, speak in our own voice, and answer to a higher standard of truth and dignity." },
+          { code: "02", title: "The People of Faith", desc: "We are a people anchored in living faith—faith that does not wait passively on outside permission, but builds discipline, unity, and resilience inside our own homes and community." },
+          { code: "03", title: "Faith in Action", desc: "Manifesto words mean nothing without daily execution. Faith in action means guarding our time, directing our dollars with purpose, teaching our youth, and showing up consistently for one another." },
+          { code: "04", title: "Proper Noun Identity", desc: "Capitalizing both the first and last 'I' in ImanI marks a conscious stand: we claim authorship over our name, our story, and our destiny rather than accepting secondhand definitions." },
+          { code: "05", title: "I M Very Beautiful", desc: "Spoken with conviction, ImanI carries the affirmation 'I M very beautiful'—honoring inner character, ancestral grace, and unshakable self-respect from the inside out." },
+          { code: "06", title: "Emerald, Onyx & Gold", desc: "Our manifesto colors speak a clear visual language: Emerald for growth and awakening, Onyx for strength and rooted identity, and Gold for enduring value, wisdom, and destiny." }
+        ]
+      },
+      activities: {
+        label: "Ten Activities of Life",
+        items: [
+          { code: "01", title: "Economics", desc: "Our manifesto calls us to practice Ujamaa—cooperative economics, smart budgeting, zero wasteful spending, and keeping wealth circulating inside our own households and enterprises." },
+          { code: "02", title: "Education", desc: "Every household is a school. We commit to lifelong learning, financial literacy, historical truth, and practical skills that prepare the next generation to lead." },
+          { code: "03", title: "Entertainment", desc: "Music, film, comics, and broadcasts are tools of consciousness. We create stories and soundtracks that strengthen mind, spirit, and self-determination." },
+          { code: "04", title: "Health", desc: "Health is civilization maintenance. Caring for our bodies with real food, movement, rest, and emotional balance keeps our mission strong for the long haul." },
+          { code: "05", title: "Labor", desc: "Our labor carries value. We honor honest work and aim to direct our skill and effort toward lasting ownership rather than endless debt." },
+          { code: "06", title: "Law", desc: "Knowing our rights, responsibilities, and agreements protects what we build and keeps us from moving blindly through complex systems." },
+          { code: "07", title: "Politics", desc: "Real political power starts with organized people, clear principles, and economic leverage—never trading substance for hollow promises." },
+          { code: "08", title: "Religion", desc: "Spiritual life in the ImanI manifesto is grounded in reverence, truth, humility, and deeds that uplift human dignity." },
+          { code: "09", title: "Sex", desc: "Intimacy and partnership belong to a foundation of trust, respect, loyalty, and care for family stability." },
+          { code: "10", title: "War", desc: "In the ImanI manifesto, warfare is strategic self-defense—protecting our focus, our reserves, our family peace, and our truth against division and distraction." }
+        ]
+      },
+      codes: {
+        label: "Operational Codes",
+        items: [
+          { code: "01", title: "The Code of Silence", desc: "Keep internal plans, household numbers, and next moves private until the work is ready. Silence protects momentum and prevents unnecessary interference." },
+          { code: "02", title: "The Code of Ownership", desc: "Build toward owning what matters—our media, our tools, our land, our savings, and our voice—instead of renting our future indefinitely." },
+          { code: "03", title: "Answer Questions with a Question", desc: "Stay composed when questioned or probed. Asking a sharp question in return keeps clarity in your hands and reveals what is really behind the inquiry." }
+        ]
+      },
+      restitution: {
+        label: "9 Pillars of Total Restitution",
+        items: [
+          { code: "01", title: "Specie Cash", desc: "Direct, unconditional capital anchored in real store-of-value standards (gold and silver specie) to repair generational wealth gaps at the root." },
+          { code: "02", title: "Medical", desc: "Accessible, quality healthcare and wellness support to heal long-standing disparities and protect family longevity." },
+          { code: "03", title: "Housing", desc: "Safe, affordable, and secure housing and homeownership pathways that give families stability and roots." },
+          { code: "04", title: "Food", desc: "Reliable access to nourishing food and local agricultural strength so no household is left vulnerable to scarcity or poor nutrition." },
+          { code: "05", title: "Education", desc: "High-standard education and vocational mastery that open real doors to leadership, trade, and innovation." },
+          { code: "06", title: "Land & Wealth", desc: "Meaningful access to land, property, and productive capital that compounds across generations." },
+          { code: "07", title: "Justice", desc: "Fair treatment, equal protection, and true accountability across legal and civic institutions." },
+          { code: "08", title: "Environment", desc: "Clean air, clean water, and healthy neighborhoods free from environmental neglect." },
+          { code: "09", title: "Narrative", desc: "Full right and platform to tell our own history accurately, honor our ancestors, and shape our cultural legacy." }
+        ]
+      }
+    };
+
+    const tenMysteriesData = {
+      "01": {
+        tag: "Mystery 01",
+        title: "Alpha and Omega",
+        desc: "The two capitalized 'I' bookends of ImanI symbolize the complete, unbroken cycle of creation and sovereignty—initiating every endeavor with clear intention at the beginning and defending its fulfillment to the very end."
+      },
+      "02": {
+        tag: "Mystery 02",
+        title: "The Me in the Essence",
+        desc: "Right at the heart of ImanI sits 'man'—reminding every individual that personal accountability, self-mastery, and conscious governance of one's own mind and household form the core essence of the movement."
+      },
+      "03": {
+        tag: "Mystery 03",
+        title: "Pillars of Solomon",
+        desc: "The twin vertical 'I' pillars stand on the left and right like temple columns framing wisdom, strength, and balance—holding up a sovereign standard that cannot be shaken by outside noise or emotion."
+      },
+      "04": {
+        tag: "Mystery 04",
+        title: "Sun and Moon Power",
+        desc: "Harmonizing solar execution (bold daylight building, creation, and leadership) with lunar reflection (quiet night-watch strategy, intuition, and financial discipline) so every action is both powerful and measured."
+      },
+      "05": {
+        tag: "Mystery 05",
+        title: "I and I",
+        desc: "The sacred bond between the individual self and the collective family—recognizing that when each person stands in integrity, discipline, and self-respect, the entire people rises together."
+      },
+      "06": {
+        tag: "Mystery 06",
+        title: "I M is I am",
+        desc: "A direct declaration of present-tense existence and self-authorship: 'I M' affirms that we stand in our own name right now, without waiting for external validation or permission."
+      },
+      "07": {
+        tag: "Mystery 07",
+        title: "I M ani",
+        desc: "Uniting conscious presence ('I M') with beauty, grace, and intentional purpose ('ani')—reflecting inner worth, dignity, and creative excellence in everything we touch."
+      },
+      "08": {
+        tag: "Mystery 08",
+        title: "Initiation",
+        desc: "The conscious crossing from passive routine into purposeful mastery—choosing self-study, the 7-day economic fast, household order, and continuous personal growth."
+      },
+      "09": {
+        tag: "Mystery 09",
+        title: "Strategy",
+        desc: "Looking three steps ahead of every distraction. Instead of reacting emotionally to short-term traps, we move with quiet calculation, stealth discipline, and long-term vision."
+      },
+      "10": {
+        tag: "Mystery 10",
+        title: "1 0 1 ImanI 3 6 9",
+        desc: "The structural symmetry and harmonic rhythm of creation: binary clarity (1 0 1) and universal alignment (3 6 9) guiding thought, word, and disciplined execution."
+      }
+    };
+
+    const streamArchiveItems = [
+      { title: "Written in the Law — Official Video", meta: "Music Video • HD", src: "https://archive.org/download/written-in-the-law-video/written-in-the-law-video.mp4" },
+      { title: "Written in the Law Letter — Documentary", meta: "Cinema • Chapter 1", src: "https://archive.org/download/written-in-the-law-letter_202609/written-in-the-law-letter.ia.mp4" }
+    ];
+
+    let activeManifestoCategory = "origin";
+    let activeManifestoIndex = 0;
+
+    function isEditModeActive() {
+      return localStorage.getItem("imani_admin_edit_mode") === "true" || window.location.search.includes("edit=true");
+    }
+
+    function toggleAdminEditMode() {
+      if (isEditModeActive()) {
+        localStorage.setItem("imani_admin_edit_mode", "false");
+        document.body.classList.remove("admin-mode");
+      } else {
+        const pass = prompt("Enter Creator Passphrase:");
+        if (pass && pass.toUpperCase() === SECRET_ADMIN_KEY) {
+          localStorage.setItem("imani_admin_edit_mode", "true");
+          document.body.classList.add("admin-mode");
+        } else if (pass !== null) {
+          alert("Incorrect passphrase.");
+        }
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
+        e.preventDefault();
+        toggleAdminEditMode();
+      }
+    });
+
+    function triggerFileSelect(id) {
+      const input = document.getElementById(id);
+      if (input) input.click();
+    }
+
+    function setTopStrikeBrief(key, btnEl) {
+      const info = topStrikeBriefs[key] || topStrikeBriefs.why;
+      const phaseEl = document.getElementById("guidance-phase");
+      const titleEl = document.getElementById("guidance-title");
+      const textEl = document.getElementById("guidance-text");
+      if (phaseEl) phaseEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (textEl) textEl.textContent = info.text;
+
+      document.querySelectorAll("#top-strike-tabs .doctrine-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function updateTopHolidayAndStrikeCountdowns() {
+      const now = new Date();
+      const upcoming = topBoycottSchedule
+        .map(item => ({ ...item, dt: new Date(item.date) }))
+        .filter(item => item.dt.getTime() > now.getTime())
+        .sort((a, b) => a.dt.getTime() - b.dt.getTime());
+
+      const nextTarget = upcoming[0] || { name: "Christmas Day", dt: new Date("2026-12-25T00:00:00") };
+      const diffMs = Math.max(0, nextTarget.dt.getTime() - now.getTime());
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val).padStart(2, "0");
+      };
+
+      setTxt("cd-days", days);
+      setTxt("cd-hours", hours);
+      setTxt("cd-mins", mins);
+      setTxt("cd-secs", secs);
+
+      const strikeStart = new Date(nextTarget.dt.getTime() - (3 * 24 * 60 * 60 * 1000));
+      const strikeEnd = new Date(nextTarget.dt.getTime() + (4 * 24 * 60 * 60 * 1000));
+      const strikeLabelEl = document.getElementById("strike-window-label");
+      const subEl = document.getElementById("banner-holiday-name");
+
+      const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      if (subEl) {
+        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(strikeEnd)}`;
+      }
+
+      let strikeRemainingMs;
+      if (now.getTime() >= strikeStart.getTime() && now.getTime() <= strikeEnd.getTime()) {
+        strikeRemainingMs = Math.max(0, strikeEnd.getTime() - now.getTime());
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Active (Time Left)";
+      } else {
+        strikeRemainingMs = 7 * 24 * 60 * 60 * 1000;
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Length";
+      }
+
+      const sDays = Math.floor(strikeRemainingMs / (1000 * 60 * 60 * 24));
+      const sHours = Math.floor((strikeRemainingMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const sMins = Math.floor((strikeRemainingMs % (1000 * 60 * 60)) / (1000 * 60));
+
+      setTxt("strike-cd-days", sDays);
+      setTxt("strike-cd-hours", sHours);
+      setTxt("strike-cd-mins", sMins);
+    }
+
+    function selectManifestoCategory(categoryKey, btnEl) {
+      if (!manifestoSections[categoryKey]) return;
+      activeManifestoCategory = categoryKey;
+      activeManifestoIndex = 0;
+
+      document.querySelectorAll("#manifesto-category-tabs .pillar-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      renderManifestoButtons();
+      displayManifestoItem(0);
+    }
+
+    function renderManifestoButtons() {
+      const container = document.getElementById("manifesto-item-buttons");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const section = manifestoSections[activeManifestoCategory];
+      section.items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `doctrine-btn ${idx === activeManifestoIndex ? "active" : ""}`;
+        btn.innerHTML = `<span class="badge">${item.code}</span> ${item.title}`;
+        btn.onclick = () => {
+          activeManifestoIndex = idx;
+          renderManifestoButtons();
+          displayManifestoItem(idx);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function displayManifestoItem(idx) {
+      const section = manifestoSections[activeManifestoCategory];
+      const item = section.items[idx] || section.items[0];
+      const tagEl = document.getElementById("manifesto-rev-tag");
+      const titleEl = document.getElementById("manifesto-rev-title");
+      const descEl = document.getElementById("manifesto-rev-desc");
+
+      if (tagEl) tagEl.textContent = `${section.label} • ${item.code}`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    function narrateManifesto() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("manifesto-rev-title")?.textContent || "";
+      const desc = document.getElementById("manifesto-rev-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function selectMystery(code) {
+      const mystery = tenMysteriesData[code];
+      if (!mystery) return;
+
+      document.querySelectorAll("#mysteries-buttons .doctrine-btn").forEach(btn => {
+        const badge = btn.querySelector(".badge");
+        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
+      });
+
+      const tagEl = document.getElementById("mystery-tag");
+      const titleEl = document.getElementById("mystery-title");
+      const descEl = document.getElementById("mystery-desc");
+
+      if (tagEl) tagEl.textContent = mystery.tag;
+      if (titleEl) titleEl.textContent = mystery.title;
+      if (descEl) descEl.textContent = mystery.desc;
+    }
+
+    function narrateMystery() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("mystery-title")?.textContent || "";
+      const desc = document.getElementById("mystery-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleStandbyAudio() {
+      const video = document.getElementById("standby-motion-player");
+      const muteText = document.getElementById("standby-mute-text");
+      if (!video) return;
+      if (video.muted || video.volume === 0) {
+        video.defaultMuted = false;
+        video.muted = false;
+        video.volume = 1.0;
+        video.play().then(() => {
+          if (muteText) muteText.textContent = "Mute Music";
+        }).catch(() => {});
+      } else {
+        video.muted = true;
+        if (muteText) muteText.textContent = "Unmute Music";
+      }
+    }
+
+    function playArchiveVideo(src, title) {
+      const standby = document.getElementById("standby-motion-player");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      if (standby) standby.pause();
+      livePlayer.style.display = "block";
+      livePlayer.src = src;
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `ARCHIVE • ${title}`;
+    }
+
+    function connectLiveStream() {
+      const urlInput = document.getElementById("stream-source-url");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!urlInput || !livePlayer) return;
+      const url = urlInput.value.trim();
+      if (!url) return;
+
+      livePlayer.style.display = "block";
+      if (window.Hls && Hls.isSupported() && url.endsWith(".m3u8")) {
+        const hls = new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(livePlayer);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => livePlayer.play().catch(() => {}));
+      } else {
+        livePlayer.src = url;
+        livePlayer.play().catch(() => {});
+      }
+      if (badge) badge.textContent = "LIVE STREAM • ON AIR";
+    }
+
+    function loadLocalVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      livePlayer.style.display = "block";
+      livePlayer.src = URL.createObjectURL(file);
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `LOCAL LIVE • ${file.name}`;
+    }
+
+    function loadStandbyVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const standby = document.getElementById("standby-motion-player");
+      if (!standby) return;
+      standby.src = URL.createObjectURL(file);
+      standby.play().catch(() => {});
+    }
+
+    function loadUserArchiveVideos(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        streamArchiveItems.unshift({
+          title: file.name.replace(/\.[^/.]+$/, ""),
+          meta: "Local Archive • Video",
+          src: URL.createObjectURL(file)
+        });
+      });
+      renderStreamArchive();
+    }
+
+    function renderStreamArchive() {
+      const container = document.getElementById("stream-archive-container");
+      if (!container) return;
+      container.innerHTML = "";
+      streamArchiveItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "archive-item-card";
+        card.onclick = () => playArchiveVideo(item.src, item.title);
+        card.innerHTML = `
+          <div class="archive-item-title">${item.title}</div>
+          <div class="archive-item-meta"><span>${item.meta}</span><span>Play</span></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chat-input-field");
+      const container = document.getElementById("chat-messages-container");
+      if (!input || !container) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      bubble.innerHTML = `
+        <span class="chat-author">Guest</span>
+        <span class="chat-text"></span>
+      `;
+      bubble.querySelector(".chat-text").textContent = text;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+      input.value = "";
+    }
+
+    function initImaniPage() {
+      if (isEditModeActive()) document.body.classList.add("admin-mode");
+      updateTopHolidayAndStrikeCountdowns();
+      setInterval(updateTopHolidayAndStrikeCountdowns, 1000);
+      renderStreamArchive();
+      renderManifestoButtons();
+      displayManifestoItem(0);
+      selectMystery("01");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initImaniPage);
+    } else {
+      initImaniPage();
+    }
+  </script>
+
+</body>
+</html>
