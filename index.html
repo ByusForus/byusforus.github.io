@@ -1086,6 +1086,72 @@
       white-space: nowrap;
     }
 
+    /* CHATTY'S WISDOM DAILY CARD */
+    .wisdom-card-deck-box {
+      background: linear-gradient(145deg, rgba(10, 15, 12, 0.96) 0%, rgba(16, 26, 20, 0.95) 55%, rgba(28, 22, 8, 0.94) 100%);
+      border: 2.5px solid var(--gold-accent);
+      border-radius: var(--radius-md);
+      padding: 34px 36px;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.92), 0 0 28px var(--gold-glow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .wisdom-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--onyx-border);
+    }
+
+    .wisdom-day-pill {
+      background: rgba(0, 208, 108, 0.15);
+      border: 1.5px solid var(--emerald-accent);
+      color: var(--emerald-accent);
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .wisdom-card-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 0 16px var(--gold-glow);
+      line-height: 1.25;
+    }
+
+    .wisdom-affirmation {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--emerald-accent);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .wisdom-reflection {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    .wisdom-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--onyx-border);
+    }
+
     .lightbox-backdrop {
       display: none;
       position: fixed;
@@ -1142,6 +1208,8 @@
       border-top: 1.5px solid rgba(212, 175, 55, 0.4);
       color: var(--text-muted);
       font-size: 0.85rem;
+      background: rgba(6, 9, 8, 0.92);
+      border-radius: var(--radius-sm);
     }
   </style>
 </head>
@@ -1552,6 +1620,37 @@
       </div>
     </section>
 
+    <!-- 10. CHATTY'S WISDOM — DAILY CARD -->
+    <section id="chattys-wisdom-section">
+      <h2 class="section-title">Chatty's Wisdom — Daily Card</h2>
+      <div class="wisdom-card-deck-box">
+        <div class="wisdom-top-meta">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <span class="wisdom-day-pill" id="wisdom-card-badge">Daily Wisdom • Card 01 of 33</span>
+            <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;" id="wisdom-today-date">Today's Reflection</span>
+          </div>
+          <button type="button" class="btn-audio-narrate" onclick="narrateDailyWisdom()">🔊 Listen</button>
+        </div>
+
+        <h3 class="wisdom-card-title" id="wisdom-card-title">Speak Your Name With Authority</h3>
+        <p class="wisdom-affirmation" id="wisdom-card-affirmation">“I M ImanI — I define my standing from within, never by outside permission.”</p>
+        <p class="wisdom-reflection" id="wisdom-card-reflection">
+          Every day begins with the words you allow to govern your mind. When you stand in your own proper name, outside labels lose their power over your focus, your peace, and your decisions.
+        </p>
+
+        <div class="wisdom-nav-row">
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">
+            Automatically updates every day with a fresh card from the 33-Card Chatty's Wisdom Deck
+          </span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn-audio-skip" onclick="stepWisdomCard(-1)">⏮ Previous Card</button>
+            <button type="button" class="playback-toggle-btn active" onclick="resetToTodaysWisdomCard()">Today's Card</button>
+            <button type="button" class="btn-audio-skip" onclick="stepWisdomCard(1)">Next Card ⏭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -1588,6 +1687,42 @@
 
   <script>
     const SECRET_ADMIN_KEY = "IMANI2026";
+
+    const chattysWisdomDeck = [
+      { title: "Speak Your Name With Authority", affirmation: "“I M ImanI — I define my standing from within, never by outside permission.”", reflection: "Every day begins with the words you allow to govern your mind. When you stand in your own proper name, outside labels lose their power over your focus, your peace, and your decisions." },
+      { title: "Guard Your Reserves", affirmation: "“A dollar kept in discipline is ten dollars of future freedom.”", reflection: "Before you spend on impulse, ask whether the purchase strengthens your household or feeds someone else's ledger. Quiet restraint today builds unshakable independence tomorrow." },
+      { title: "Move in Silent Precision", affirmation: "“Let finished work speak louder than unfinished plans.”", reflection: "The Code of Silence protects your momentum. Build quietly, test thoroughly, and reveal your work when the foundation is already locked in place." },
+      { title: "Faith in Daily Action", affirmation: "“Faith is proven by what I build with my hands today.”", reflection: "Hope without execution stays a wish. Pair conviction with steady daily habits—organizing your space, honoring your word, and taking one concrete step forward." },
+      { title: "Alpha and Omega Focus", affirmation: "“What I begin with clarity, I finish with discipline.”", reflection: "Scattered attention drains strength. Choose your priority for today, see it through from start to finish, and close the loop cleanly." },
+      { title: "The Mirror That Doesn't Lie", affirmation: "“Self-mastery starts when I look honestly at my own habits.”", reflection: "External change follows internal order. Check your routines, your health, and your spending honestly—small daily corrections compound into lasting transformation." },
+      { title: "Be Skeptical, Learn to Listen", affirmation: "“I hear every word clearly without swallowing every story.”", reflection: "Discernment is calm observation. Listen closely to what people do rather than what they advertise, and verify truth before you commit your energy." },
+      { title: "Don't Make Assumptions", affirmation: "“I ask clear questions instead of inventing silent stories.”", reflection: "Assumptions create unnecessary friction and wasted emotion. Seek direct clarity, verify facts, and keep your mind free of imagined battles." },
+      { title: "Immunity to Poison", affirmation: "“I refuse to drink negativity offered in any cup.”", reflection: "Other people's anger, gossip, or chaos belongs to them unless you accept it. Maintain your composure and keep your internal frequency clean." },
+      { title: "Always Do Your Best", affirmation: "“Excellence in small tasks prepares me for great assignments.”", reflection: "Your best shifts with your energy and rest, yet showing up with full integrity in every moment leaves zero room for regret." },
+      { title: "Words of Power", affirmation: "“My tongue builds peace, order, and clear direction.”", reflection: "Speak deliberately. Every word you release either reinforces your dignity or scatters your focus—choose speech that uplifts and clarifies." },
+      { title: "Sun and Moon Balance", affirmation: "“I know when to build in the light and when to strategize in the quiet.”", reflection: "Action without reflection leads to burnout; reflection without action leads to stagnation. Balance bold execution with calm evening review." },
+      { title: "The First School of Life", affirmation: "“Wisdom starts at my own table.”", reflection: "Never outsource the core values, financial literacy, or historical memory of your household. Teach by daily example." },
+      { title: "Health Is Civilization Maintenance", affirmation: "“I care for my body as the vessel of my purpose.”", reflection: "Clean food, fresh vegetables, steady hydration, and daily movement keep your mind sharp and your spirit resilient for the long journey." },
+      { title: "Cooperative Economics", affirmation: "“Circulating value among ourselves multiplies our collective strength.”", reflection: "Every deliberate choice to support ethical, community-rooted builders keeps resources working closer to home." },
+      { title: "Answer Questions With a Question", affirmation: "“I hold my leverage by staying calm and inquisitive.”", reflection: "You never have to rush into defending yourself against loaded inquiries. A thoughtful question in return brings clarity to the surface." },
+      { title: "Ownership Over Renting", affirmation: "“I invest my effort into assets, tools, and knowledge I control.”", reflection: "True security grows when you own your creative works, your skills, and your household foundation rather than remaining dependent on temporary rentals." },
+      { title: "I M Very Beautiful", affirmation: "“My worth is inherent, rooted in character, grace, and truth.”", reflection: "When you speak ImanI, remember the affirmation inside the sound: you are worthy of respect, peace, and purposeful joy." },
+      { title: "Pillars of Solomon", affirmation: "“Strength and wisdom stand side by side to uphold my house.”", reflection: "Strength without wisdom turns rigid; wisdom without strength stays fragile. Cultivate both in equal measure." },
+      { title: "Break the Commercial Reflex", affirmation: "“My joy cannot be bought at a holiday clearance sale.”", reflection: "True celebration lives in shared meals, honest conversation, gratitude, and peace—never in seasonal debt." },
+      { title: "Checkmate Mindset", affirmation: "“I think three moves ahead before I make my first step.”", reflection: "Patience is a strategic weapon. Pause, map out the consequences, and move only when the board favors your long-term peace." },
+      { title: "Rewrite Our Story", affirmation: "“I author my own record with accuracy, courage, and pride.”", reflection: "Do not let others summarize your history or potential. Document your lessons, preserve your truth, and pass it forward clearly." },
+      { title: "I and I Unity", affirmation: "“When I elevate my conduct, I lift the entire circle.”", reflection: "Unity is not merely a slogan—it is the daily practice of reliability, respect, and mutual support." },
+      { title: "The Me in the Essence", affirmation: "“Personal accountability is the cornerstone of sovereignty.”", reflection: "Before asking the world to change, govern your own schedule, your own temper, and your own household commitments." },
+      { title: "Sacred Circle of Initiation", affirmation: "“Every new level of purpose requires a higher standard of discipline.”", reflection: "Growth asks you to leave behind old excuses. Step into your next chapter with structure and resolve." },
+      { title: "Rhythm of Return", affirmation: "“What I send out in truth and discipline returns multiplied.”", reflection: "Consistency compounds over time. Stay faithful to your principles even on quiet days when no one is applauding." },
+      { title: "Protect Your Focus", affirmation: "“Distraction is the silent thief of destiny.”", reflection: "Not every noise deserves your attention. Guard your hours for creation, family, health, and meaningful work." },
+      { title: "Emerald Growth", affirmation: "“I stay teachable, adaptable, and alive with curiosity.”", reflection: "Like emerald crystal formed under pressure, steady learning turns life's challenges into clarity and strength." },
+      { title: "Onyx Strength", affirmation: "“I stand grounded and unshaken when storms pass through.”", reflection: "Rooted identity gives you calm endurance. Storms test the surface, yet a solid onyx foundation holds firm." },
+      { title: "Gold Value", affirmation: "“I refine my character until my word carries pure weight.”", reflection: "Gold does not tarnish with time. Keep your promises, honor your commitments, and let reliability be your signature." },
+      { title: "Sovereign Rest", affirmation: "“Rest is strategic recovery, never laziness.”", reflection: "Stepping back to breathe, reflect, and restore your energy keeps your judgment sharp for the days ahead." },
+      { title: "1 0 1 ImanI 3 6 9", affirmation: "“Order in thought creates harmony in action.”", reflection: "Align what you believe, what you speak, and what you practice today so there is no division inside you." },
+      { title: "We R the People of ImanI", affirmation: "“Together in faith, discipline, and self-determination, we build what endures.”", reflection: "Carry today's wisdom into your conversations, your household stewardship, and your creative work—living proof of a new people." }
+    ];
 
     const boycottPurposeData = {
       "01": {
@@ -1929,6 +2064,58 @@
     let activeTrackIndex = 0;
     let isContinuousPlay = true;
     let isRandomPlay = false;
+
+    let activeWisdomIndex = 0;
+
+    function getTodaysWisdomIndex() {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 0);
+      const diff = now - startOfYear;
+      const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+      return (dayOfYear - 1 + chattysWisdomDeck.length) % chattysWisdomDeck.length;
+    }
+
+    function renderWisdomCard(index) {
+      const total = chattysWisdomDeck.length;
+      const safeIndex = ((index % total) + total) % total;
+      activeWisdomIndex = safeIndex;
+
+      const card = chattysWisdomDeck[safeIndex];
+      const todayIdx = getTodaysWisdomIndex();
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+
+      const badgeEl = document.getElementById("wisdom-card-badge");
+      const dateEl = document.getElementById("wisdom-today-date");
+      const titleEl = document.getElementById("wisdom-card-title");
+      const affEl = document.getElementById("wisdom-card-affirmation");
+      const refEl = document.getElementById("wisdom-card-reflection");
+
+      if (badgeEl) badgeEl.textContent = `Chatty's Wisdom • Card ${String(safeIndex + 1).padStart(2, "0")} of ${total}`;
+      if (dateEl) dateEl.textContent = safeIndex === todayIdx ? `Today's Card • ${formattedDate}` : `Deck Preview • ${formattedDate}`;
+      if (titleEl) titleEl.textContent = card.title;
+      if (affEl) affEl.textContent = card.affirmation;
+      if (refEl) refEl.textContent = card.reflection;
+    }
+
+    function stepWisdomCard(delta) {
+      renderWisdomCard(activeWisdomIndex + delta);
+    }
+
+    function resetToTodaysWisdomCard() {
+      renderWisdomCard(getTodaysWisdomIndex());
+    }
+
+    function narrateDailyWisdom() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("wisdom-card-title")?.textContent || "";
+      const aff = document.getElementById("wisdom-card-affirmation")?.textContent || "";
+      const ref = document.getElementById("wisdom-card-reflection")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${aff} ${ref}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
 
     function isMemberUnlocked() {
       return localStorage.getItem("imani_member_active") === "true";
@@ -2604,6 +2791,7 @@
       renderPictureList("boycott-list-container", boycottPictureLibrary, activeBoycottIndex, selectBoycottPicture);
       renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
       renderPlaylistItems();
+      renderWisdomCard(getTodaysWisdomIndex());
     }
 
     if (document.readyState === "loading") {
