@@ -360,30 +360,31 @@
       border-radius: 3px;
     }
 
-    .manifesto-above-banner {
-      background: linear-gradient(135deg, rgba(8, 28, 18, 0.95) 0%, rgba(14, 17, 15, 0.96) 50%, rgba(36, 28, 8, 0.95) 100%);
-      border: 2px solid var(--gold-accent);
-      border-left: 6px solid var(--emerald-accent);
-      border-radius: var(--radius-md);
-      padding: 20px 26px;
-      margin-bottom: 18px;
+    /* BORDERLESS FAITH PROCLAMATION BANNER ABOVE MANIFESTO */
+    .imani-faith-statement {
       text-align: center;
-      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 20px var(--gold-glow);
+      padding: 18px 12px 6px 12px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
     }
 
-    .manifesto-above-text {
-      font-size: 1.38rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      line-height: 1.55;
-      color: var(--gold-bright);
-      text-shadow: 0 0 14px var(--gold-glow);
-    }
-
-    .manifesto-above-text span.imani-word {
-      color: var(--emerald-accent);
+    .imani-faith-statement p {
+      font-size: clamp(1.85rem, 3.6vw, 2.95rem);
       font-weight: 900;
-      text-shadow: 0 0 14px var(--emerald-glow);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      color: var(--gold-bright);
+      text-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.98),
+        0 0 26px rgba(212, 175, 55, 0.38);
+    }
+
+    .imani-faith-statement .imani-word {
+      color: var(--emerald-accent);
+      text-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.98),
+        0 0 26px rgba(0, 208, 108, 0.45);
     }
 
     .stage-column-layout {
@@ -1109,6 +1110,8 @@
       border-top: 1.5px solid rgba(212, 175, 55, 0.4);
       color: var(--text-muted);
       font-size: 0.85rem;
+      background: rgba(6, 9, 8, 0.92);
+      border-radius: var(--radius-sm);
     }
   </style>
 </head>
@@ -1163,7 +1166,7 @@
       </div>
 
       <div class="guidance-body">
-        <strong id="guidance-title">Y We Strike &amp; Fast</strong>:
+        <strong id="guidance-title">Y We Strike & Fast</strong>:
         <span id="guidance-text">Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance.</span>
       </div>
     </div>
@@ -1193,7 +1196,7 @@
 
     <!-- 1. LIVE BROADCAST STAGE & SANCTUARY -->
     <section>
-      <h2 class="section-title">Live Broadcast Stage &amp; Sanctuary</h2>
+      <h2 class="section-title">Live Broadcast Stage & Sanctuary</h2>
       <div class="stage-column-layout">
         <div class="stream-viewport" id="stream-viewport-container">
           <span class="stream-badge" id="live-indicator">STANDBY • WE R IMANI</span>
@@ -1231,7 +1234,7 @@
 
         <div class="stage-chat-card">
           <div class="chat-header">
-            <h4>Stage Chat &amp; Live Feed</h4>
+            <h4>Stage Chat & Live Feed</h4>
             <span style="font-size: 0.72rem; color: var(--emerald-accent); font-weight: 800;">LIVE SYNC</span>
           </div>
           <div class="chat-messages-scroll" id="chat-messages-container">
@@ -1257,21 +1260,21 @@
       </div>
     </section>
 
+    <!-- BORDERLESS PROCLAMATION DIRECTLY ABOVE THE MANIFESTO -->
+    <div class="imani-faith-statement">
+      <p><span class="imani-word">ImanI</span> is faith and faith is the substance of things hoped for, the evidence of things not seen.”</p>
+    </div>
+
     <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
     <section id="imani-manifesto-section">
-      <div class="manifesto-above-banner">
-        <p class="manifesto-above-text">
-          <span class="imani-word">ImanI</span> is faith and faith is the substance of things hoped for, the evidence of things not seen.
-        </p>
-      </div>
-      <h2 class="section-title">The ImanI Manifesto &amp; Sovereign Doctrine</h2>
+      <h2 class="section-title">The ImanI Manifesto & Sovereign Doctrine</h2>
       <div class="doctrine-card">
         <p class="manifesto-lead">
           <strong>ImanI</strong> is a living manifesto of self-definition, faith in action, and sovereign standing—capitalized at both ends to affirm the beginning and fulfillment of a self-determining people. Select any pillar below, then click each button to read its manifesto statement or listen aloud.
         </p>
 
         <div class="manifesto-pillar-tabs" id="manifesto-category-tabs">
-          <button type="button" class="pillar-tab-btn active" onclick="selectManifestoCategory('origin', this)">1. Origin &amp; Identity</button>
+          <button type="button" class="pillar-tab-btn active" onclick="selectManifestoCategory('origin', this)">1. Origin & Identity</button>
           <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('codes', this)">2. Operational Codes</button>
           <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('restitution', this)">3. 9 Pillars of Restitution</button>
         </div>
@@ -1281,7 +1284,7 @@
         <div class="revelation-box">
           <div class="rev-header-wrap">
             <div>
-              <div class="rev-tag" id="manifesto-rev-tag">Origin &amp; Identity • 01</div>
+              <div class="rev-tag" id="manifesto-rev-tag">Origin & Identity • 01</div>
               <h3 class="rev-title" id="manifesto-rev-title">Sovereign Ontology</h3>
             </div>
             <button type="button" class="btn-audio-narrate" onclick="narrateManifesto()">🔊 Listen</button>
@@ -1383,7 +1386,7 @@
         <div class="revelation-box" id="boycott-purpose-display">
           <div class="rev-header-wrap">
             <div>
-              <div class="rev-tag" id="boycott-purpose-tag">Purpose &amp; Representation • 01</div>
+              <div class="rev-tag" id="boycott-purpose-tag">Purpose & Representation • 01</div>
               <h3 class="rev-title" id="boycott-purpose-title">What the Boycott Represents</h3>
             </div>
             <button type="button" class="btn-audio-narrate" onclick="narrateBoycottPurpose()">🔊 Listen</button>
@@ -1397,7 +1400,7 @@
 
     <!-- 6. RUNNING HOLIDAY BOYCOTT & 7-DAY ECONOMIC FAST CALENDAR -->
     <section id="running-holiday-calendar-section">
-      <h2 class="section-title">Running Holiday Boycott &amp; 7-Day Economic Fast Calendar</h2>
+      <h2 class="section-title">Running Holiday Boycott & 7-Day Economic Fast Calendar</h2>
       <div class="doctrine-card">
         <p class="manifesto-lead">
           Each observance follows the <strong>3 + 1 + 3 = 7-Day Economic Fast</strong>: 3 days of preparation before the holiday, 1 day of sovereign reflection on the holiday itself, and 3 days of disciplined non-spending afterward. Select any upcoming holiday in the running calendar below to view its 7-day strike dates, live countdown, and full ImanI reasoning.
@@ -1447,7 +1450,7 @@
 
     <!-- 8. IMANI STILL ART & LORE GALLERY -->
     <section id="still-gallery-section">
-      <h2 class="section-title">ImanI Still Art &amp; Lore Gallery</h2>
+      <h2 class="section-title">ImanI Still Art & Lore Gallery</h2>
       <div class="doctrine-card">
         <div class="vault-grid">
           <div class="picture-viewer-card">
@@ -1459,7 +1462,7 @@
           </div>
 
           <div class="playlist-card">
-            <div style="font-size: 0.95rem; font-weight: 800; color: var(--gold-bright);">Still Art &amp; Lore Archive</div>
+            <div style="font-size: 0.95rem; font-weight: 800; color: var(--gold-bright);">Still Art & Lore Archive</div>
             <div class="playlist-items-scroll" id="still-list-container"></div>
           </div>
         </div>
@@ -1468,7 +1471,7 @@
 
     <!-- 9. IMANI AUDIO PLAYER & AUDIO VAULT -->
     <section id="imani-audio-vault-section">
-      <h2 class="section-title">ImanI Audio Player &amp; Audio Vault</h2>
+      <h2 class="section-title">ImanI Audio Player & Audio Vault</h2>
       <div class="doctrine-card">
         <div class="vault-grid">
           <div class="audio-player-card">
@@ -1519,7 +1522,7 @@
   </main>
 
   <footer>
-    <p>ImanI Cultural Movement &copy; 2026. All Rights Reserved.</p>
+    <p>ImanI Cultural Movement © 2026. All Rights Reserved.</p>
     <p style="margin-top: 6px;">
       <a href="javascript:void(0)" onclick="toggleAdminEditMode()" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem;">Creator Portal</a>
     </p>
@@ -1528,7 +1531,7 @@
   <!-- LIGHTBOX -->
   <div id="lightbox-modal" class="lightbox-backdrop" onclick="closeMediaLightbox()">
     <div class="lightbox-content" onclick="event.stopPropagation()">
-      <button type="button" class="lightbox-close-btn" onclick="closeMediaLightbox()">&times;</button>
+      <button type="button" class="lightbox-close-btn" onclick="closeMediaLightbox()">×</button>
       <div id="lightbox-media-container" class="lightbox-media-holder"></div>
       <div id="lightbox-caption-text" class="lightbox-caption"></div>
     </div>
@@ -1537,7 +1540,7 @@
   <!-- MEMBERSHIP GATE MODAL -->
   <div id="membership-modal" class="lightbox-backdrop" onclick="closeMembershipModal()">
     <div class="lightbox-content" onclick="event.stopPropagation()" style="max-width: 440px; background: var(--onyx-surface); border: 2px solid var(--gold-accent); border-radius: var(--radius-md); padding: 28px; text-align: center; box-shadow: 0 0 35px var(--gold-glow);">
-      <button type="button" class="lightbox-close-btn" onclick="closeMembershipModal()">&times;</button>
+      <button type="button" class="lightbox-close-btn" onclick="closeMembershipModal()">×</button>
       <h3 style="color: var(--gold-bright); font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">ImanI Sovereign Pass</h3>
       <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 18px;">
         This archive item is locked for Sovereign Membership holders. Enter your member passphrase below to unlock.
