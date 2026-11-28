@@ -745,7 +745,7 @@
     }
 
     /* RUNNING HOLIDAY CALENDAR GRID */
-    .calendar-grid {
+    .calendar-grid, .vault-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 24px;
@@ -753,12 +753,12 @@
     }
 
     @media (max-width: 860px) {
-      .calendar-grid {
+      .calendar-grid, .vault-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .calendar-scroll-list {
+    .calendar-scroll-list, .playlist-items-scroll {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -770,12 +770,12 @@
       border-radius: var(--radius-sm);
     }
 
-    .holiday-row-card {
+    .holiday-row-card, .pic-queue-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--onyx-card);
       border: 1.5px solid var(--onyx-border);
@@ -784,7 +784,9 @@
     }
 
     .holiday-row-card:hover,
-    .holiday-row-card.active {
+    .holiday-row-card.active,
+    .pic-queue-item:hover,
+    .pic-queue-item.active {
       border-color: var(--gold-accent);
       background: rgba(212, 175, 55, 0.16);
     }
@@ -793,14 +795,14 @@
       border-left: 4px solid var(--emerald-accent);
     }
 
-    .holiday-row-title {
-      font-size: 1rem;
+    .holiday-row-title, .pic-queue-title {
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--text-main);
     }
 
-    .holiday-row-meta {
-      font-size: 0.8rem;
+    .holiday-row-meta, .pic-queue-tag {
+      font-size: 0.78rem;
       color: var(--gold-bright);
       font-weight: 700;
       margin-top: 2px;
@@ -822,6 +824,122 @@
       padding: 5px 10px;
       border-radius: 6px;
       white-space: nowrap;
+    }
+
+    .picture-viewer-card {
+      background: var(--onyx-surface);
+      border: 1.5px solid var(--onyx-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .picture-viewer-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: contain;
+      background: #040605;
+      cursor: pointer;
+      display: block;
+      border-bottom: 1.5px solid var(--onyx-border);
+    }
+
+    .picture-viewer-details {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .picture-viewer-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .picture-viewer-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-accent);
+      text-transform: uppercase;
+    }
+
+    .playlist-card {
+      background: var(--onyx-surface);
+      border: 1.5px solid var(--onyx-border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pic-queue-thumb {
+      width: 66px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #040605;
+      flex-shrink: 0;
+      border: 1px solid var(--onyx-border);
+    }
+
+    .pic-queue-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    /* LIGHTBOX & MEMBERSHIP MODAL */
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-media-holder img {
+      max-width: 85vw;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--gold-accent);
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 2.2rem;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .lightbox-caption {
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 12px;
+      text-align: center;
     }
 
     footer {
@@ -860,105 +978,4 @@
           <div class="countdown-display">
             <div class="countdown-unit"><div class="countdown-val" id="cd-days">27</div><div class="countdown-lbl">Days</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
-            <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
-            <div class="countdown-unit"><div class="countdown-val" id="cd-secs">00</div><div class="countdown-lbl">Secs</div></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="countdown-group-label" style="color: var(--emerald-accent);" id="strike-window-label">7-Day Strike Countdown</div>
-          <div class="countdown-display">
-            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-days">07</div><div class="countdown-lbl">Days</div></div>
-            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
-            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="fast-guidance-bar" id="fast-guidance-container">
-      <div class="guidance-top-row">
-        <div class="strike-tabs-row" id="top-strike-tabs">
-          <button type="button" class="doctrine-btn active" onclick="setTopStrikeBrief('why', this)"><span class="badge">01</span> Y We Strike</button>
-          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('prep', this)"><span class="badge">02</span> Days 1–3 Prep</button>
-          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('strike', this)"><span class="badge">03</span> What 2 Do On Strike</button>
-          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('after', this)"><span class="badge">04</span> Days 5–7 Discipline</button>
-        </div>
-        <div class="guidance-phase-badge" id="guidance-phase">Y WE STRIKE</div>
-      </div>
-
-      <div class="guidance-body">
-        <strong id="guidance-title">Y We Strike & Fast</strong>:
-        <span id="guidance-text">Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance.</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <div class="header-layout">
-      <div class="header-left">
-        <div class="header-proclamation emerald">ImanI R a new people</div>
-      </div>
-      <div class="header-center">
-        <img
-          id="header-emblem-view"
-          src="media/images/websitepix/header-emblem.png"
-          alt="ImanI Emblem"
-          class="header-emblem-large"
-        >
-      </div>
-      <div class="header-right">
-        <div class="header-proclamation gold">Onyx is the new black</div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- 1. LIVE BROADCAST STAGE & SANCTUARY -->
-    <section>
-      <h2 class="section-title">Live Broadcast Stage & Sanctuary</h2>
-      <div class="stage-column-layout">
-        <div class="stream-viewport" id="stream-viewport-container">
-          <span class="stream-badge" id="live-indicator">STANDBY • WE R IMANI</span>
-          <button type="button" class="stream-audio-overlay-btn" id="standby-mute-btn" onclick="toggleStandbyAudio()">
-            🔊 <span id="standby-mute-text">Unmute Music</span>
-          </button>
-
-          <video
-            id="standby-motion-player"
-            class="stream-video-element"
-            src="media/videos/unity-in-motion.mp4"
-            poster="media/images/we-r-imani-poster.png"
-            autoplay loop playsinline muted
-            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;"
-          ></video>
-
-          <video
-            id="live-video-player"
-            class="stream-video-element"
-            controls playsinline
-            style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: none; background: #040605;"
-          >Your browser does not support HTML5 video.</video>
-
-          <div class="stream-controls-bar admin-only">
-            <input type="text" id="stream-source-url" class="stream-url-input" placeholder="HLS Stream URL (.m3u8) or video file path (.mp4)..." value="http://localhost:8888/live/stage/index.m3u8">
-            <div class="stream-actions-group">
-              <button type="button" class="btn-stream-action" onclick="connectLiveStream()">Connect Stream</button>
-              <button type="button" class="btn-stream-action" style="background: var(--gold-bright);" onclick="triggerFileSelect('local-video-input')">Load Live</button>
-              <button type="button" class="standby-file-btn" onclick="triggerFileSelect('standby-file-input')">Set Standby</button>
-              <input type="file" id="local-video-input" accept="video/*" style="display: none;" onchange="loadLocalVideoFile(event)">
-              <input type="file" id="standby-file-input" accept="video/*" style="display: none;" onchange="loadStandbyVideoFile(event)">
-            </div>
-          </div>
-        </div>
-
-        <div class="stage-chat-card">
-          <div class="chat-header">
-            <h4>Stage Chat & Live Feed</h4>
-            <span style="font-size: 0.72rem; color: var(--emerald-accent); font-weight: 800;">LIVE SYNC</span>
-          </div>
-          <div class="chat-messages-scroll" id="chat-messages-container">
-            <div class="chat-bubble council">
-              <span
+            <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-
