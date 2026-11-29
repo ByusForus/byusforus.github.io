@@ -1174,6 +1174,37 @@
       border-top: 1px solid var(--onyx-border);
     }
 
+    /* SHARE QR CARD */
+    .share-qr-box {
+      background: rgba(10, 14, 12, 0.92);
+      border: 2px solid var(--gold-accent);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 22px var(--gold-glow);
+    }
+
+    .share-qr-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .share-qr-img {
+      width: 132px;
+      height: 132px;
+      border-radius: 10px;
+      border: 2px solid var(--emerald-accent);
+      background: var(--gold-bright);
+      display: block;
+      flex-shrink: 0;
+    }
+
     .lightbox-backdrop {
       display: none;
       position: fixed;
@@ -1694,6 +1725,38 @@
             <button type="button" class="playback-toggle-btn active" onclick="resetToTodaysWisdomCard()">Today's Card</button>
             <button type="button" class="btn-audio-skip" onclick="stepWisdomCard(1)">Next Card ⏭</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. SHARE THE MOVEMENT — QR CODE -->
+    <section id="share-movement-qr-section">
+      <div class="share-qr-box">
+        <div class="share-qr-left">
+          <img
+            id="imani-site-qr"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&color=050706&bgcolor=FFD15C&margin=8&data=https%3A%2F%2Fbyusforus.github.io"
+            alt="Scan to open byusforus.github.io"
+            class="share-qr-img"
+            onclick="openMediaLightbox(this.src, 'Scan QR Code to Open https://byusforus.github.io')"
+            style="cursor: pointer;"
+          >
+          <div>
+            <div style="font-size: 0.8rem; font-weight: 900; color: var(--emerald-accent); letter-spacing: 0.12em; text-transform: uppercase;">Share the Movement</div>
+            <h3 style="font-size: 1.4rem; font-weight: 900; color: var(--gold-bright); margin: 4px 0;">Scan to Visit byusforus.github.io</h3>
+            <p style="font-size: 0.96rem; color: var(--text-muted); max-width: 540px;">
+              Point any smartphone camera at this QR code to open the ImanI portal immediately, or click the QR code to enlarge it for easy scanning.
+            </p>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button
+            type="button"
+            class="btn-audio-skip"
+            onclick="if(navigator.clipboard){navigator.clipboard.writeText('https://byusforus.github.io');} this.textContent='Link Copied!';"
+          >
+            Copy Site Link
+          </button>
         </div>
       </div>
     </section>
