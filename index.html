@@ -23,7 +23,7 @@
       --emerald-glow: rgba(0, 208, 108, 0.25);
       --gold-accent: #D4AF37;
       --gold-bright: #FFD15C;
-      --gold-glow: rgba(212, 175, 55, 0.32);
+      --gold-glow: rgba(212, 175, 55, 0.28);
       --text-main: #F4F6F5;
       --text-muted: #A7B5AE;
       --radius-sm: 8px;
@@ -40,7 +40,7 @@
       overflow-y: auto;
     }
 
-    /* ROUNDED EMERALD, ONYX & RICH GOLD (#D4AF37) MINERAL BACKGROUND */
+    /* FACETED EMERALD, ONYX & GOLD (#D4AF37) MINERAL BACKGROUND */
     body {
       color: var(--text-main);
       font-family: var(--font-sans);
@@ -48,41 +48,15 @@
       padding-bottom: 64px;
       background-color: #060908;
       background-image:
-        /* Rounded gold mineral rings & curved arcs */
-        radial-gradient(circle at 18% 22%, transparent 0 46px, rgba(212, 175, 55, 0.28) 47px, rgba(255, 209, 92, 0.36) 48.5px, transparent 50px),
-        radial-gradient(circle at 82% 30%, transparent 0 64px, rgba(212, 175, 55, 0.24) 65px, rgba(255, 209, 92, 0.32) 66.5px, transparent 68px),
-        radial-gradient(ellipse 260px 150px at 72% 72%, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0.08) 58%, transparent 72%),
-        radial-gradient(ellipse 240px 140px at 26% 68%, rgba(255, 209, 92, 0.22) 0%, rgba(212, 175, 55, 0.07) 56%, transparent 72%),
-        /* Gold crystalline speckles */
-        radial-gradient(circle, rgba(255, 209, 92, 0.42) 1.25px, transparent 1.7px),
-        radial-gradient(circle, rgba(212, 175, 55, 0.32) 1.1px, transparent 1.6px),
-        /* Rounded Emerald & Onyx curved mineral lobes */
-        radial-gradient(ellipse 460px 270px at 14% 12%, rgba(0, 180, 96, 0.26) 0%, rgba(8, 38, 24, 0.16) 55%, transparent 76%),
-        radial-gradient(ellipse 520px 310px at 88% 54%, rgba(0, 155, 82, 0.24) 0%, rgba(7, 32, 20, 0.16) 58%, transparent 78%),
-        radial-gradient(ellipse 480px 280px at 38% 88%, rgba(212, 175, 55, 0.19) 0%, rgba(0, 130, 68, 0.14) 55%, transparent 76%),
-        linear-gradient(180deg, #060A08 0%, #09150F 48%, #060908 100%);
-      background-size:
-        480px 480px,
-        560px 560px,
-        100% 100%,
-        100% 100%,
-        76px 76px,
-        108px 108px,
-        100% 100%,
-        100% 100%,
-        100% 100%,
-        100% 100%;
-      background-position:
-        0 0,
-        0 0,
-        center center,
-        center center,
-        0 0,
-        34px 42px,
-        center center,
-        center center,
-        center center,
-        center center;
+        linear-gradient(122deg, transparent 48.8%, rgba(212, 175, 55, 0.42) 49.4%, rgba(255, 209, 92, 0.56) 50%, rgba(212, 175, 55, 0.42) 50.6%, transparent 51.2%),
+        linear-gradient(34deg, transparent 63.7%, rgba(212, 175, 55, 0.34) 64.3%, rgba(255, 209, 92, 0.44) 64.8%, transparent 65.4%),
+        linear-gradient(152deg, transparent 21.6%, rgba(212, 175, 55, 0.28) 22.1%, transparent 22.6%),
+        radial-gradient(circle, rgba(212, 175, 55, 0.48) 1.3px, transparent 1.7px),
+        radial-gradient(circle, rgba(255, 209, 92, 0.34) 1px, transparent 1.5px),
+        linear-gradient(135deg, #050807 0%, #050807 24%, #0C3622 24.2%, #082316 48%, #060908 48.2%, #060908 72%, #0E3E27 72.2%, #060908 100%),
+        linear-gradient(45deg, rgba(0, 208, 108, 0.14) 0%, rgba(0, 208, 108, 0.14) 33%, rgba(6, 9, 8, 0.86) 33.2%, rgba(6, 9, 8, 0.86) 66%, rgba(212, 175, 55, 0.16) 66.2%, rgba(6, 9, 8, 0.96) 100%);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 92px 92px, 420px 420px, 320px 320px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 28px 36px, 0 0, 0 0;
     }
 
     .admin-only { display: none !important; }
