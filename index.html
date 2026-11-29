@@ -1063,4 +1063,1818 @@
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--onyx-card);
-      border:
+      border: 1.5px solid var(--onyx-border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .playlist-item:hover, .playlist-item.active {
+      border-color: var(--gold-accent);
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .playlist-item .track-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .track-duration {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--emerald-accent);
+      white-space: nowrap;
+    }
+
+    /* CHATTY'S WISDOM DAILY CARD WITH UNCLIPPED PORTRAIT */
+    .wisdom-card-deck-box {
+      background: linear-gradient(145deg, rgba(10, 15, 12, 0.94) 0%, rgba(16, 26, 20, 0.93) 55%, rgba(28, 22, 8, 0.92) 100%);
+      border: 2.5px solid var(--gold-accent);
+      border-radius: var(--radius-md);
+      padding: 28px 30px;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.92), 0 0 28px var(--gold-glow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .wisdom-card-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .wisdom-card-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wisdom-portrait-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wisdom-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--onyx-border);
+    }
+
+    .wisdom-day-pill {
+      background: rgba(0, 208, 108, 0.15);
+      border: 1.5px solid var(--emerald-accent);
+      color: var(--emerald-accent);
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .wisdom-card-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      text-shadow: 0 0 16px var(--gold-glow);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .wisdom-affirmation {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--emerald-accent);
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .wisdom-reflection {
+      font-size: 1.1rem;
+      color: var(--text-main);
+      line-height: 1.8;
+    }
+
+    .wisdom-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--onyx-border);
+    }
+
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-media-holder img {
+      max-width: 85vw;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--gold-accent);
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-size: 2.2rem;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .lightbox-caption {
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+      padding: 20px;
+      text-align: center;
+      border-top: 1.5px solid rgba(212, 175, 55, 0.4);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      background: rgba(6, 9, 8, 0.9);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-indicator-bar">
+    CREATOR EDIT MODE ACTIVE — Click any image or use select buttons to update files. (Press Ctrl+Shift+E to exit)
+  </div>
+
+  <!-- TOP BANNER: HOLIDAY COUNTDOWN + 7-DAY STRIKE COUNTDOWN + GUIDANCE -->
+  <div class="pause-banner" id="imani-top-boycott-banner">
+    <div class="pause-content">
+      <div class="pause-text-wrap">
+        <div class="pause-indicator"></div>
+        <div>
+          <div class="pause-title">ImanI American Holiday Boycott Celebration — 7-Day Economic Fast</div>
+          <div class="pause-subtitle" id="banner-holiday-name">Next Holiday: Christmas Day (Dec 25, 2026) • 7-Day Strike Window: Dec 22–28, 2026</div>
+        </div>
+      </div>
+
+      <div class="countdown-groups">
+        <div>
+          <div class="countdown-group-label" style="color: var(--gold-bright);">Until Next Holiday</div>
+          <div class="countdown-display">
+            <div class="countdown-unit"><div class="countdown-val" id="cd-days">26</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-secs">00</div><div class="countdown-lbl">Secs</div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="countdown-group-label" style="color: var(--emerald-accent);" id="strike-window-label">7-Day Strike Countdown</div>
+          <div class="countdown-display">
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-days">07</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
+            <div class="countdown-unit strike-unit"><div class="countdown-val" id="strike-cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fast-guidance-bar" id="fast-guidance-container">
+      <div class="guidance-top-row">
+        <div class="strike-tabs-row" id="top-strike-tabs">
+          <button type="button" class="doctrine-btn active" onclick="setTopStrikeBrief('why', this)"><span class="badge">01</span> Y We Strike</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('prep', this)"><span class="badge">02</span> Days 1–3 Prep</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('strike', this)"><span class="badge">03</span> What 2 Do On Strike</button>
+          <button type="button" class="doctrine-btn" onclick="setTopStrikeBrief('after', this)"><span class="badge">04</span> Days 5–7 Discipline</button>
+        </div>
+        <div class="guidance-phase-badge" id="guidance-phase">Y WE STRIKE</div>
+      </div>
+
+      <div class="guidance-body">
+        <strong id="guidance-title">Y We Strike & Fast</strong>:
+        <span id="guidance-text">Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-layout">
+      <div class="header-left">
+        <div class="header-proclamation emerald">ImanI R a new people</div>
+      </div>
+      <div class="header-center">
+        <img
+          id="header-emblem-view"
+          src="media/images/websitepix/header-emblem.png"
+          alt="ImanI Emblem"
+          class="header-emblem-large"
+        >
+      </div>
+      <div class="header-right">
+        <div class="header-proclamation gold">Onyx is the new black</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. LIVE BROADCAST STAGE & SANCTUARY -->
+    <section>
+      <h2 class="section-title">Live Broadcast Stage & Sanctuary</h2>
+      <div class="stage-column-layout">
+        <div class="stream-viewport" id="stream-viewport-container">
+          <span class="stream-badge" id="live-indicator">STANDBY • WE R IMANI</span>
+          <button type="button" class="stream-audio-overlay-btn" id="standby-mute-btn" onclick="toggleStandbyAudio()">
+            🔊 <span id="standby-mute-text">Unmute Music</span>
+          </button>
+
+          <video
+            id="standby-motion-player"
+            class="stream-video-element"
+            src="media/videos/unity-in-motion.mp4"
+            poster="media/images/we-r-imani-poster.png"
+            autoplay loop playsinline muted
+            style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;"
+          ></video>
+
+          <video
+            id="live-video-player"
+            class="stream-video-element"
+            controls playsinline
+            style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; display: none; background: #040605;"
+          >Your browser does not support HTML5 video.</video>
+
+          <div class="stream-controls-bar admin-only">
+            <input type="text" id="stream-source-url" class="stream-url-input" placeholder="HLS Stream URL (.m3u8) or video file path (.mp4)..." value="http://localhost:8888/live/stage/index.m3u8">
+            <div class="stream-actions-group">
+              <button type="button" class="btn-stream-action" onclick="connectLiveStream()">Connect Stream</button>
+              <button type="button" class="btn-stream-action" style="background: var(--gold-bright);" onclick="triggerFileSelect('local-video-input')">Load Live</button>
+              <button type="button" class="standby-file-btn" onclick="triggerFileSelect('standby-file-input')">Set Standby</button>
+              <input type="file" id="local-video-input" accept="video/*" style="display: none;" onchange="loadLocalVideoFile(event)">
+              <input type="file" id="standby-file-input" accept="video/*" style="display: none;" onchange="loadStandbyVideoFile(event)">
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-chat-card">
+          <div class="chat-header">
+            <h4>Stage Chat & Live Feed</h4>
+            <span style="font-size: 0.72rem; color: var(--emerald-accent); font-weight: 800;">LIVE SYNC</span>
+          </div>
+          <div class="chat-messages-scroll" id="chat-messages-container">
+            <div class="chat-bubble council">
+              <span class="chat-author gold">Chatty Wisdom</span>
+              <span class="chat-text">Welcome to the Stage sanctuary. Move with precision and maintain the frequency.</span>
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input-field" class="chat-input" placeholder="Transmit thought to the Stage..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+            <button type="button" class="chat-send-btn" onclick="sendChatMessage()">Send</button>
+          </div>
+        </div>
+
+        <div class="stream-archive-card">
+          <div class="archive-header-row">
+            <h3>On-Demand Live Stream Archive</h3>
+            <button type="button" class="btn-load-audio-files admin-only" onclick="triggerFileSelect('archive-video-input')">Add Archive Video</button>
+            <input type="file" id="archive-video-input" accept="video/*" multiple style="display: none;" onchange="loadUserArchiveVideos(event)">
+          </div>
+          <div class="stream-archive-grid" id="stream-archive-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE IMANI MANIFESTO & INTERACTIVE DOCTRINE HUB -->
+    <section id="imani-manifesto-section">
+      <!-- BORDERLESS 3D PROCLAMATION RIGHT ABOVE THE MANIFESTO -->
+      <div class="manifesto-hero-proclamation" aria-label="ImanI Faith Proclamation">
+        <div class="manifesto-hero-line emerald-pop">ImanI is faith,</div>
+        <div class="manifesto-hero-line gold-pop">faith is the substance of things hoped for,</div>
+        <div class="manifesto-hero-line emerald-pop">the evidence of things not seen.”</div>
+        <div class="manifesto-hero-line sovereign-pop">We R the people of ImanI.</div>
+      </div>
+
+      <h2 class="section-title">The ImanI Manifesto & Sovereign Doctrine</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          <strong>ImanI</strong> is a living manifesto of self-definition, faith in action, and sovereign standing—capitalized at both ends to affirm the beginning and fulfillment of a self-determining people. Select any pillar below, then click each button to read its manifesto statement or listen aloud.
+        </p>
+
+        <div class="manifesto-pillar-tabs" id="manifesto-category-tabs">
+          <button type="button" class="pillar-tab-btn active" onclick="selectManifestoCategory('origin', this)">1. Origin & Identity</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('codes', this)">2. Operational Codes</button>
+          <button type="button" class="pillar-tab-btn" onclick="selectManifestoCategory('restitution', this)">3. 9 Pillars of Restitution</button>
+        </div>
+
+        <div class="button-matrix" id="manifesto-item-buttons"></div>
+
+        <div class="revelation-box">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="manifesto-rev-tag">Origin & Identity • 01</div>
+              <h3 class="rev-title" id="manifesto-rev-title">Sovereign Ontology</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateManifesto()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="manifesto-rev-desc">
+            ImanI stands as a proper noun of self-determined existence—not a borrowed label or temporary adjective. We declare our own standing, speak in our own voice, and answer to a higher standard of truth and dignity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THE TEN MYSTERIES OF THE NAME -->
+    <section id="ten-mysteries-section">
+      <h2 class="section-title">The Ten Mysteries of the Name</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          Encoded inside the spelling, symmetry, and sound of <strong>ImanI</strong> are ten foundational mysteries governing self-knowledge, spiritual alignment, and strategic execution. Click any of the ten mysteries below to reveal its meaning or listen aloud.
+        </p>
+
+        <div class="button-matrix" id="mysteries-buttons">
+          <button type="button" class="doctrine-btn active" onclick="selectMystery('01')"><span class="badge">01</span> Alpha and Omega</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('02')"><span class="badge">02</span> The Me in the Essence</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('03')"><span class="badge">03</span> Pillars of Solomon</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('04')"><span class="badge">04</span> Sun and Moon Power</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('05')"><span class="badge">05</span> I and I</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('06')"><span class="badge">06</span> I M is I am</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('07')"><span class="badge">07</span> I M ani</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('08')"><span class="badge">08</span> Initiation</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('09')"><span class="badge">09</span> Strategy</button>
+          <button type="button" class="doctrine-btn" onclick="selectMystery('10')"><span class="badge">10</span> 1 0 1 ImanI 3 6 9</button>
+        </div>
+
+        <div class="revelation-box" id="mystery-display">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="mystery-tag">Mystery 01</div>
+              <h3 class="rev-title" id="mystery-title">Alpha and Omega</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateMystery()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="mystery-desc">
+            The two capitalized 'I' bookends of ImanI symbolize the complete, unbroken cycle of creation and sovereignty—initiating every endeavor with clear intention at the beginning and defending its fulfillment to the very end.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MASTERY ACROSS THE TEN ACTIVITIES OF LIFE -->
+    <section id="ten-activities-section">
+      <h2 class="section-title">Mastery Across the Ten Activities of Life</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          Sovereignty is built across every arena of daily life. Click any of the ten core activities below to explore how <strong>ImanI</strong> applies discipline, ownership, and self-reliance in practice or listen aloud.
+        </p>
+
+        <div class="button-matrix" id="activities-buttons">
+          <button type="button" class="doctrine-btn active" onclick="selectActivity('01')"><span class="badge">01</span> Economics</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('02')"><span class="badge">02</span> Education</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('03')"><span class="badge">03</span> Entertainment</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('04')"><span class="badge">04</span> Health</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('05')"><span class="badge">05</span> Labor</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('06')"><span class="badge">06</span> Law</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('07')"><span class="badge">07</span> Politics</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('08')"><span class="badge">08</span> Religion</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('09')"><span class="badge">09</span> Sex</button>
+          <button type="button" class="doctrine-btn" onclick="selectActivity('10')"><span class="badge">10</span> War</button>
+        </div>
+
+        <div class="revelation-box" id="activity-display">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="activity-tag">Activity 01</div>
+              <h3 class="rev-title" id="activity-title">Economics</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateActivity()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="activity-desc">
+            Practicing cooperative economics (Ujamaa), guarding household reserves, cutting out wasteful spending, and directing resources toward family security and community-owned strength.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. IMANI AMERICAN HOLIDAY BOYCOTT CELEBRATION -->
+    <section id="what-is-boycott-section">
+      <h2 class="section-title">ImanI American Holiday Boycott Celebration</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          The <strong>ImanI American Holiday Boycott Celebration (IAHBC)</strong> is a conscious, peaceful <strong>7-day economic fast</strong> observed around federal holidays. Instead of pouring hard-earned household capital into commercialized retail sales and seasonal debt cycles, we step back in unity—turning holiday periods into sacred windows of self-reliance, family bonding, remembrance, and sovereign independence. Click each button below to reveal the purpose of each pillar of the boycott.
+        </p>
+
+        <div class="button-matrix" id="boycott-purpose-buttons">
+          <button type="button" class="doctrine-btn active" onclick="selectBoycottPurpose('01')"><span class="badge">01</span> What the Boycott Represents</button>
+          <button type="button" class="doctrine-btn" onclick="selectBoycottPurpose('02')"><span class="badge">02</span> The 3 + 1 + 3 Formula</button>
+          <button type="button" class="doctrine-btn" onclick="selectBoycottPurpose('03')"><span class="badge">03</span> Silent Stealth Solution</button>
+          <button type="button" class="doctrine-btn" onclick="selectBoycottPurpose('04')"><span class="badge">04</span> Unity in Motion</button>
+        </div>
+
+        <div class="revelation-box" id="boycott-purpose-display">
+          <div class="rev-header-wrap">
+            <div>
+              <div class="rev-tag" id="boycott-purpose-tag">Purpose & Representation • 01</div>
+              <h3 class="rev-title" id="boycott-purpose-title">What the Boycott Represents</h3>
+            </div>
+            <button type="button" class="btn-audio-narrate" onclick="narrateBoycottPurpose()">🔊 Listen</button>
+          </div>
+          <p class="rev-content" id="boycott-purpose-desc">
+            The boycott represents economic self-respect, financial sovereignty, and collective discipline. Commercialized holidays were designed to extract wealth from working households through impulse shopping and debt while leaving our families no stronger afterward. By saying NO to commercial holiday spending, we keep our capital inside our own homes, honor our own dignity, and celebrate true independence on our own terms.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RUNNING HOLIDAY BOYCOTT & 7-DAY ECONOMIC FAST CALENDAR -->
+    <section id="running-holiday-calendar-section">
+      <h2 class="section-title">Running Holiday Boycott & 7-Day Economic Fast Calendar</h2>
+      <div class="doctrine-card">
+        <p class="manifesto-lead">
+          Each observance follows the <strong>3 + 1 + 3 = 7-Day Economic Fast</strong>: 3 days of preparation before the holiday, 1 day of sovereign reflection on the holiday itself, and 3 days of disciplined non-spending afterward. Select any upcoming holiday in the running calendar below to view its 7-day strike dates, live countdown, and full ImanI reasoning.
+        </p>
+
+        <div class="calendar-grid">
+          <div class="calendar-scroll-list" id="holiday-calendar-container"></div>
+
+          <div class="revelation-box" id="holiday-info-box">
+            <div class="rev-header-wrap">
+              <div>
+                <div class="rev-tag" id="info-holiday-date">Next Holiday • December 25, 2026</div>
+                <h3 class="rev-title" id="info-holiday-title">Christmas Day</h3>
+              </div>
+              <button type="button" class="btn-audio-narrate" onclick="narrateHolidayInfo()">🔊 Listen</button>
+            </div>
+            <p style="font-size: 0.96rem; color: var(--emerald-accent); font-weight: 800; margin-bottom: 12px;" id="info-holiday-window">
+              7-Day Economic Fast Window: Dec 22 – Dec 28, 2026
+            </p>
+            <p class="rev-content" id="info-holiday-brief" style="font-size: 1.02rem; color: var(--text-muted); margin-bottom: 14px;"></p>
+            <p class="rev-content" id="info-holiday-desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOLIDAY BOYCOTT CELEBRATION PICTURE GALLERY -->
+    <section id="boycott-gallery-section">
+      <h2 class="section-title">Holiday Boycott Celebration Picture Gallery</h2>
+      <div class="doctrine-card">
+        <div class="vault-grid">
+          <div class="picture-viewer-card">
+            <img id="boycott-active-img" src="media/boycott/economic-sovereignty.png" alt="Featured Boycott Art" class="picture-viewer-img" onclick="openMediaLightbox(this.src, document.getElementById('boycott-active-title').innerText)">
+            <div class="picture-viewer-details">
+              <div class="picture-viewer-title" id="boycott-active-title">The Price of Participation: Reclaiming Our Economic Sovereignty</div>
+              <div class="picture-viewer-tag" id="boycott-active-tag">Economic Sovereignty • Active Selection (Click Picture to Enlarge)</div>
+            </div>
+          </div>
+
+          <div class="playlist-card">
+            <div style="font-size: 0.95rem; font-weight: 800; color: var(--gold-bright);">Boycott Pictures Archive</div>
+            <div class="playlist-items-scroll" id="boycott-list-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. IMANI STILL ART & LORE GALLERY -->
+    <section id="still-gallery-section">
+      <h2 class="section-title">ImanI Still Art & Lore Gallery</h2>
+      <div class="doctrine-card">
+        <div class="vault-grid">
+          <div class="picture-viewer-card">
+            <img id="still-active-img" src="media/images/imanipix/chapter-0-manifesto.png" alt="Featured Still Art" class="picture-viewer-img" onclick="openMediaLightbox(this.src, document.getElementById('still-active-title').innerText)">
+            <div class="picture-viewer-details">
+              <div class="picture-viewer-title" id="still-active-title">Chapter 0 — The ImanI Manifesto</div>
+              <div class="picture-viewer-tag" id="still-active-tag">Foundational Blueprint • Active Selection (Click Picture to Enlarge)</div>
+            </div>
+          </div>
+
+          <div class="playlist-card">
+            <div style="font-size: 0.95rem; font-weight: 800; color: var(--gold-bright);">Still Art & Lore Archive</div>
+            <div class="playlist-items-scroll" id="still-list-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. IMANI AUDIO PLAYER & AUDIO VAULT -->
+    <section id="imani-audio-vault-section">
+      <h2 class="section-title">ImanI Audio Player & Audio Vault</h2>
+      <div class="doctrine-card">
+        <div class="vault-grid">
+          <div class="audio-player-card">
+            <div class="track-meta">
+              <div class="track-art">IM</div>
+              <div class="track-details">
+                <h4 id="current-title">I M Imani</h4>
+                <p id="current-category">ImanI story</p>
+              </div>
+            </div>
+
+            <audio id="main-audio" controls preload="metadata" onended="handleTrackEnded()">
+              <source id="main-audio-source" src="media/audio/story/i-m-imani.mp3" type="audio/mpeg">
+              Your browser does not support audio elements.
+            </audio>
+
+            <div class="audio-playback-controls">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button type="button" class="playback-toggle-btn active" id="btn-continuous" onclick="toggleContinuousPlay()">
+                  🔁 <span id="lbl-continuous">Continuous: ON</span>
+                </button>
+                <button type="button" class="playback-toggle-btn" id="btn-random" onclick="toggleRandomPlay()">
+                  🔀 <span id="lbl-random">Random: OFF</span>
+                </button>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn-audio-skip" onclick="playPreviousTrack()" title="Previous Track">⏮ Prev</button>
+                <button type="button" class="btn-audio-skip" onclick="playNextTrack()" title="Next Track">Next ⏭</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="playlist-card">
+            <div class="audio-tabs-bar">
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="audio-tabs-container">
+                <button type="button" class="audio-tab-btn active" onclick="setAudioCategory('ALL', this)">All Audio</button>
+                <button type="button" class="audio-tab-btn" onclick="setAudioCategory('ImanI story', this)">Story (Free)</button>
+                <button type="button" class="audio-tab-btn" onclick="setAudioCategory('The mysteries', this)">🔒 Mysteries</button>
+                <button type="button" class="audio-tab-btn" onclick="setAudioCategory('Audio Agreements', this)">🔒 Agreements</button>
+              </div>
+            </div>
+            <div class="playlist-items-scroll" id="playlist-items-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CHATTY'S WISDOM — DAILY CARD -->
+    <section id="chattys-wisdom-section">
+      <h2 class="section-title">Chatty's Wisdom — Daily Card</h2>
+      <div class="wisdom-card-deck-box">
+        <div class="wisdom-top-meta">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <span class="wisdom-day-pill" id="wisdom-card-badge">Daily Wisdom • Card 01 of 33</span>
+            <span style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;" id="wisdom-today-date">Today's Reflection</span>
+          </div>
+          <button type="button" class="btn-audio-narrate" onclick="narrateDailyWisdom()">🔊 Listen</button>
+        </div>
+
+        <div class="wisdom-card-layout">
+          <div class="wisdom-portrait-wrap">
+            <div id="chatty-portrait-frame" style="position: relative; width: 100%; max-width: 340px; aspect-ratio: 4 / 3; border-radius: 14px; border: 2.5px solid var(--gold-accent); overflow: hidden; background: #050706; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85), 0 0 18px var(--emerald-glow);">
+              <img
+                id="chatty-wisdom-img"
+                src="media/images/websitepix/chatty-wisdom-header.png"
+                data-fallbacks='["media/images/websitepix/chatty-wisdom.png","media/images/websitepix/chatty-wisdom.jpg"]'
+                alt="Chatty Wisdom"
+                style="width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer; position: relative; z-index: 2; background: #050706;"
+                onclick="openMediaLightbox(this.src, 'Chatty Wisdom — ' + document.getElementById('wisdom-card-title').innerText)"
+                onload="this.style.display='block'; document.getElementById('chatty-fallback-badge').style.display='none';"
+                onerror="handleChattyImageError(this)"
+              >
+              <div id="chatty-fallback-badge" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; z-index: 1;">
+                <div style="font-size: 2rem; font-weight: 900; color: var(--gold-bright); letter-spacing: 0.08em;">CW</div>
+                <div style="font-size: 0.95rem; font-weight: 800; color: var(--emerald-accent); margin-top: 4px;">Chatty Wisdom</div>
+              </div>
+            </div>
+            <button type="button" class="btn-load-audio-files admin-only" onclick="triggerFileSelect('chatty-wisdom-file-input')">Change Picture</button>
+            <input type="file" id="chatty-wisdom-file-input" accept="image/*" style="display: none;" onchange="loadChattyWisdomImage(event)">
+          </div>
+
+          <div>
+            <h3 class="wisdom-card-title" id="wisdom-card-title">Speak Your Name With Authority</h3>
+            <p class="wisdom-affirmation" id="wisdom-card-affirmation">“I M ImanI — I define my standing from within, never by outside permission.”</p>
+            <p class="wisdom-reflection" id="wisdom-card-reflection">
+              Every day begins with the words you allow to govern your mind. When you stand in your own proper name, outside labels lose their power over your focus, your peace, and your decisions.
+            </p>
+          </div>
+        </div>
+
+        <div class="wisdom-nav-row">
+          <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">
+            Automatically updates every day with a fresh card from the 33-Card Chatty's Wisdom Deck
+          </span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn-audio-skip" onclick="stepWisdomCard(-1)">⏮ Previous Card</button>
+            <button type="button" class="playback-toggle-btn active" onclick="resetToTodaysWisdomCard()">Today's Card</button>
+            <button type="button" class="btn-audio-skip" onclick="stepWisdomCard(1)">Next Card ⏭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ImanI Cultural Movement © 2026. All Rights Reserved.</p>
+    <p style="margin-top: 6px;">
+      <a href="javascript:void(0)" onclick="toggleAdminEditMode()" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem;">Creator Portal</a>
+    </p>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox-modal" class="lightbox-backdrop" onclick="closeMediaLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button type="button" class="lightbox-close-btn" onclick="closeMediaLightbox()">×</button>
+      <div id="lightbox-media-container" class="lightbox-media-holder"></div>
+      <div id="lightbox-caption-text" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- MEMBERSHIP GATE MODAL -->
+  <div id="membership-modal" class="lightbox-backdrop" onclick="closeMembershipModal()">
+    <div class="lightbox-content" onclick="event.stopPropagation()" style="max-width: 440px; background: var(--onyx-surface); border: 2px solid var(--gold-accent); border-radius: var(--radius-md); padding: 28px; text-align: center; box-shadow: 0 0 35px var(--gold-glow);">
+      <button type="button" class="lightbox-close-btn" onclick="closeMembershipModal()">×</button>
+      <h3 style="color: var(--gold-bright); font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">ImanI Sovereign Pass</h3>
+      <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 18px;">
+        This archive item is locked for Sovereign Membership holders. Enter your member passphrase below to unlock.
+      </p>
+      <div style="display: flex; gap: 8px; justify-content: center;">
+        <input type="password" id="member-pass-input" class="chat-input" placeholder="Passphrase..." style="max-width: 220px;" onkeydown="if(event.key==='Enter') submitMemberPass()">
+        <button type="button" class="chat-send-btn" onclick="submitMemberPass()">Unlock</button>
+      </div>
+      <p id="member-pass-error" style="color: #ff5555; font-size: 0.8rem; margin-top: 8px; display: none;">Invalid passphrase. Please try again.</p>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_ADMIN_KEY = "IMANI2026";
+
+    const chattysWisdomDeck = [
+      { title: "Speak Your Name With Authority", affirmation: "“I M ImanI — I define my standing from within, never by outside permission.”", reflection: "Every day begins with the words you allow to govern your mind. When you stand in your own proper name, outside labels lose their power over your focus, your peace, and your decisions." },
+      { title: "Guard Your Reserves", affirmation: "“A dollar kept in discipline is ten dollars of future freedom.”", reflection: "Before you spend on impulse, ask whether the purchase strengthens your household or feeds someone else's ledger. Quiet restraint today builds unshakable independence tomorrow." },
+      { title: "Move in Silent Precision", affirmation: "“Let finished work speak louder than unfinished plans.”", reflection: "The Code of Silence protects your momentum. Build quietly, test thoroughly, and reveal your work when the foundation is already locked in place." },
+      { title: "Faith in Daily Action", affirmation: "“Faith is proven by what I build with my hands today.”", reflection: "Hope without execution stays a wish. Pair conviction with steady daily habits—organizing your space, honoring your word, and taking one concrete step forward." },
+      { title: "Alpha and Omega Focus", affirmation: "“What I begin with clarity, I finish with discipline.”", reflection: "Scattered attention drains strength. Choose your priority for today, see it through from start to finish, and close the loop cleanly." },
+      { title: "The Mirror That Doesn't Lie", affirmation: "“Self-mastery starts when I look honestly at my own habits.”", reflection: "External change follows internal order. Check your routines, your health, and your spending honestly—small daily corrections compound into lasting transformation." },
+      { title: "Be Skeptical, Learn to Listen", affirmation: "“I hear every word clearly without swallowing every story.”", reflection: "Discernment is calm observation. Listen closely to what people do rather than what they advertise, and verify truth before you commit your energy." },
+      { title: "Don't Make Assumptions", affirmation: "“I ask clear questions instead of inventing silent stories.”", reflection: "Assumptions create unnecessary friction and wasted emotion. Seek direct clarity, verify facts, and keep your mind free of imagined battles." },
+      { title: "Immunity to Poison", affirmation: "“I refuse to drink negativity offered in any cup.”", reflection: "Other people's anger, gossip, or chaos belongs to them unless you accept it. Maintain your composure and keep your internal frequency clean." },
+      { title: "Always Do Your Best", affirmation: "“Excellence in small tasks prepares me for great assignments.”", reflection: "Your best shifts with your energy and rest, yet showing up with full integrity in every moment leaves zero room for regret." },
+      { title: "Words of Power", affirmation: "“My tongue builds peace, order, and clear direction.”", reflection: "Speak deliberately. Every word you release either reinforces your dignity or scatters your focus—choose speech that uplifts and clarifies." },
+      { title: "Sun and Moon Balance", affirmation: "“I know when to build in the light and when to strategize in the quiet.”", reflection: "Action without reflection leads to burnout; reflection without action leads to stagnation. Balance bold execution with calm evening review." },
+      { title: "The First School of Life", affirmation: "“Wisdom starts at my own table.”", reflection: "Never outsource the core values, financial literacy, or historical memory of your household. Teach by daily example." },
+      { title: "Health Is Civilization Maintenance", affirmation: "“I care for my body as the vessel of my purpose.”", reflection: "Clean food, fresh vegetables, steady hydration, and daily movement keep your mind sharp and your spirit resilient for the long journey." },
+      { title: "Cooperative Economics", affirmation: "“Circulating value among ourselves multiplies our collective strength.”", reflection: "Every deliberate choice to support ethical, community-rooted builders keeps resources working closer to home." },
+      { title: "Answer Questions With a Question", affirmation: "“I hold my leverage by staying calm and inquisitive.”", reflection: "You never have to rush into defending yourself against loaded inquiries. A thoughtful question in return brings clarity to the surface." },
+      { title: "Ownership Over Renting", affirmation: "“I invest my effort into assets, tools, and knowledge I control.”", reflection: "True security grows when you own your creative works, your skills, and your household foundation rather than remaining dependent on temporary rentals." },
+      { title: "I M Very Beautiful", affirmation: "“My worth is inherent, rooted in character, grace, and truth.”", reflection: "When you speak ImanI, remember the affirmation inside the sound: you are worthy of respect, peace, and purposeful joy." },
+      { title: "Pillars of Solomon", affirmation: "“Strength and wisdom stand side by side to uphold my house.”", reflection: "Strength without wisdom turns rigid; wisdom without strength stays fragile. Cultivate both in equal measure." },
+      { title: "Break the Commercial Reflex", affirmation: "“My joy cannot be bought at a holiday clearance sale.”", reflection: "True celebration lives in shared meals, honest conversation, gratitude, and peace—never in seasonal debt." },
+      { title: "Checkmate Mindset", affirmation: "“I think three moves ahead before I make my first step.”", reflection: "Patience is a strategic weapon. Pause, map out the consequences, and move only when the board favors your long-term peace." },
+      { title: "Rewrite Our Story", affirmation: "“I author my own record with accuracy, courage, and pride.”", reflection: "Do not let others summarize your history or potential. Document your lessons, preserve your truth, and pass it forward clearly." },
+      { title: "I and I Unity", affirmation: "“When I elevate my conduct, I lift the entire circle.”", reflection: "Unity is not merely a slogan—it is the daily practice of reliability, respect, and mutual support." },
+      { title: "The Me in the Essence", affirmation: "“Personal accountability is the cornerstone of sovereignty.”", reflection: "Before asking the world to change, govern your own schedule, your own temper, and your own household commitments." },
+      { title: "Sacred Circle of Initiation", affirmation: "“Every new level of purpose requires a higher standard of discipline.”", reflection: "Growth asks you to leave behind old excuses. Step into your next chapter with structure and resolve." },
+      { title: "Rhythm of Return", affirmation: "“What I send out in truth and discipline returns multiplied.”", reflection: "Consistency compounds over time. Stay faithful to your principles even on quiet days when no one is applauding." },
+      { title: "Protect Your Focus", affirmation: "“Distraction is the silent thief of destiny.”", reflection: "Not every noise deserves your attention. Guard your hours for creation, family, health, and meaningful work." },
+      { title: "Emerald Growth", affirmation: "“I stay teachable, adaptable, and alive with curiosity.”", reflection: "Like emerald crystal formed under pressure, steady learning turns life's challenges into clarity and strength." },
+      { title: "Onyx Strength", affirmation: "“I stand grounded and unshaken when storms pass through.”", reflection: "Rooted identity gives you calm endurance. Storms test the surface, yet a solid onyx foundation holds firm." },
+      { title: "Gold Value", affirmation: "“I refine my character until my word carries pure weight.”", reflection: "Gold does not tarnish with time. Keep your promises, honor your commitments, and let reliability be your signature." },
+      { title: "Sovereign Rest", affirmation: "“Rest is strategic recovery, never laziness.”", reflection: "Stepping back to breathe, reflect, and restore your energy keeps your judgment sharp for the days ahead." },
+      { title: "1 0 1 ImanI 3 6 9", affirmation: "“Order in thought creates harmony in action.”", reflection: "Align what you believe, what you speak, and what you practice today so there is no division inside you." },
+      { title: "We R the People of ImanI", affirmation: "“Together in faith, discipline, and self-determination, we build what endures.”", reflection: "Carry today's wisdom into your conversations, your household stewardship, and your creative work—living proof of a new people." }
+    ];
+
+    const boycottPurposeData = {
+      "01": {
+        tag: "Purpose & Representation • 01",
+        title: "What the Boycott Represents",
+        desc: "The boycott represents economic self-respect, financial sovereignty, and collective discipline. Commercialized holidays were designed to extract wealth from working households through impulse shopping and debt while leaving our families no stronger afterward. By saying NO to commercial holiday spending, we keep our capital inside our own homes, honor our own dignity, and celebrate true independence on our own terms."
+      },
+      "02": {
+        tag: "Purpose & Representation • 02",
+        title: "The 3 + 1 + 3 Formula (7-Day Economic Fast)",
+        desc: "Observed around every federal holiday: three days of strategic preparation and household stocking before the holiday, one sacred day of sovereign reflection and zero spending on the holiday itself, and three days of continued economic discipline afterward. Seven full days of keeping our money in our own pockets."
+      },
+      "03": {
+        tag: "Purpose & Representation • 03",
+        title: "Silent Stealth Solution",
+        desc: "The purpose of the Silent Stealth Solution is quiet, undeniable economic leverage—no loud arguments, no wasted energy, just disciplined non-participation in outside retail traps while steadily building household savings and community enterprise behind the scenes."
+      },
+      "04": {
+        tag: "Purpose & Representation • 04",
+        title: "Unity in Motion",
+        desc: "When thousands of households fast together on the exact same 7-day calendar window, individual restraint becomes collective strength—turning isolated budgets into a unified cultural celebration of family, self-determination, and peace."
+      }
+    };
+
+    const runningHolidaysSchedule = [
+      {
+        name: "Christmas Day",
+        date: "2026-12-25T00:00:00",
+        brief: "Observed Friday, December 25, 2026 — commercialized into an annual debt and impulse-shopping cycle.",
+        why: "Christmas has been turned into a heavy retail and debt trap that extracts billions from working households every December. By observing our 7-day economic fast (Dec 22–28), we step outside debt-driven buying and center peace, family unity, and true inner wealth."
+      },
+      {
+        name: "New Year's Day",
+        date: "2027-01-01T00:00:00",
+        brief: "Observed Friday, January 1, 2027 — the calendar reset, often marked by costly entertainment and impulse spending.",
+        why: "Initiating the new year with a 7-day economic fast locks in financial discipline from day one—keeping reserves inside our households rather than handing them over to outside commercial ledgers."
+      },
+      {
+        name: "Birthday of Martin Luther King, Jr.",
+        date: "2027-01-18T00:00:00",
+        brief: "Observed Monday, January 18, 2027 — too often reduced by retailers to a clearance-sale weekend.",
+        why: "Dr. King's call for economic justice and collective self-reliance is diluted when turned into retail weekend sales. We honor substantive progress through our 7-day economic fast and cooperative economics (Ujamaa)."
+      },
+      {
+        name: "Washington's Birthday (Presidents' Day)",
+        date: "2027-02-15T00:00:00",
+        brief: "Observed Monday, February 15, 2027 — marketed almost exclusively as a retail, mattress, and auto clearance event.",
+        why: "Presidents' Day functions as a corporate sales promotion. Observing our 7-day economic fast keeps our focus on building our own household equity rather than financing commercial clearance events."
+      },
+      {
+        name: "Memorial Day",
+        date: "2027-05-31T00:00:00",
+        brief: "Observed Monday, May 31, 2027 — marks the start of summer retail promotions and travel markups.",
+        why: "Memorial Day kicks off seasonal commercial price hikes. A quiet 7-day economic fast protects household budgets and redirects energy toward family rest and resilience."
+      },
+      {
+        name: "Juneteenth National Independence Day",
+        date: "2027-06-18T00:00:00",
+        brief: "Observed Friday, June 18, 2027 (legal date June 19) — susceptible to corporate commercialization.",
+        why: "True freedom requires economic independence. Observing our 7-day economic fast around Juneteenth ensures our remembrance is anchored in self-reliance and family education rather than corporate merchandise."
+      },
+      {
+        name: "Independence Day",
+        date: "2027-07-05T00:00:00",
+        brief: "Observed Monday, July 5, 2027 (legal date July 4) — a major mid-year retail and entertainment spending peak.",
+        why: "We stand in our own sovereign identity and use this 7-day fast to practice financial independence, quiet reflection, and household solidarity."
+      },
+      {
+        name: "Labor Day",
+        date: "2027-09-06T00:00:00",
+        brief: "Observed Monday, September 6, 2027 — marks the end of summer with heavy back-to-school and retail promotions.",
+        why: "Honoring our labor means keeping the fruits of our work inside our own families and enterprises instead of surrendering it to end-of-summer retail sales."
+      },
+      {
+        name: "Columbus Day",
+        date: "2027-10-11T00:00:00",
+        brief: "Observed Monday, October 11, 2027 — paired with autumn retail sales.",
+        why: "We refuse to finance narratives that erase original peoples. Our 7-day economic fast redirects attention toward accurate history, truth, and self-determination."
+      },
+      {
+        name: "Veterans Day",
+        date: "2027-11-11T00:00:00",
+        brief: "Observed Thursday, November 11, 2027 — paired with pre-holiday retail promotions.",
+        why: "Rather than participating in commercial pageantry and retail sales, we observe our 7-day economic fast to protect household reserves and support family well-being."
+      },
+      {
+        name: "Thanksgiving Day",
+        date: "2027-11-25T00:00:00",
+        brief: "Observed Thursday, November 25, 2027 — paired with Black Friday and Cyber Monday retail stampedes.",
+        why: "Thanksgiving has been fused to the largest consumer shopping frenzy of the year. Our 7-day economic fast breaks the Black Friday reflex and feeds our households from calm, planned preparation."
+      },
+      {
+        name: "Christmas Day (2027 Observed)",
+        date: "2027-12-24T00:00:00",
+        brief: "Observed Friday, December 24, 2027 (legal date Dec 25) — annual year-end retail spending peak.",
+        why: "Closing the year with a 7-day economic fast preserves family savings and keeps our households free of year-end consumer debt."
+      }
+    ];
+
+    const topStrikeBriefs = {
+      why: {
+        badge: "Y WE STRIKE",
+        title: "Y We Strike & Fast",
+        text: "Commercialized holidays push impulse buying, seasonal debt, and outward spending while leaving our own households no stronger afterward. Stepping back for 7 days breaks the spending reflex, protects our reserves, and centers our own family and community remembrance."
+      },
+      prep: {
+        badge: "DAYS 1–3 PREP",
+        title: "What 2 Do Before the Holiday (3 Days Prep)",
+        text: "Audit upcoming expenses, stock up on everyday household essentials and fresh food ahead of time, settle bills early so nothing forces an emergency purchase, and set a firm zero-nonessential-spending rule."
+      },
+      strike: {
+        badge: "STRIKE ACTION",
+        title: "What 2 Do While Striking",
+        text: "Keep commercial spending at zero—skip retail sales, impulse online carts, and restaurant/event markups. Use the quiet time to cook at home, organize household finances, listen to ImanI audio, write or create, and hold real family conversations."
+      },
+      after: {
+        badge: "DAYS 5–7 DISCIPLINE",
+        title: "What 2 Do After the Holiday (3 Days Discipline)",
+        text: "Resist post-holiday clearance and 'end-of-season' traps. Review how much money stayed in your pocket during the 7-day strike, move a portion into savings or family reserves, and lock in that discipline for the week ahead."
+      }
+    };
+
+    const manifestoSections = {
+      origin: {
+        label: "Origin & Identity",
+        items: [
+          { code: "01", title: "Sovereign Ontology", desc: "ImanI stands as a proper noun of self-determined existence—not a borrowed label or temporary adjective. We declare our own standing, speak in our own voice, and answer to a higher standard of truth and dignity." },
+          { code: "02", title: "The People of Faith", desc: "We are a people anchored in living faith—faith that does not wait passively on outside permission, but builds discipline, unity, and resilience inside our own homes and community." },
+          { code: "03", title: "Faith in Action", desc: "Manifesto words mean nothing without daily execution. Faith in action means guarding our time, directing our dollars with purpose, teaching our youth, and showing up consistently for one another." },
+          { code: "04", title: "Proper Noun Identity", desc: "Capitalizing both the first and last 'I' in ImanI marks a conscious stand: we claim authorship over our name, our story, and our destiny rather than accepting secondhand definitions." },
+          { code: "05", title: "I M Very Beautiful", desc: "Spoken with conviction, ImanI carries the affirmation 'I M very beautiful'—honoring inner character, ancestral grace, and unshakable self-respect from the inside out." },
+          { code: "06", title: "Emerald, Onyx & Gold", desc: "Our manifesto colors speak a clear visual language: Emerald for growth and awakening, Onyx for strength and rooted identity, and Gold for enduring value, wisdom, and destiny." }
+        ]
+      },
+      codes: {
+        label: "Operational Codes",
+        items: [
+          { code: "01", title: "The Code of Silence", desc: "Keep internal plans, household numbers, and next moves private until the work is ready. Silence protects momentum and prevents unnecessary interference." },
+          { code: "02", title: "The Code of Ownership", desc: "Build toward owning what matters—our media, our tools, our land, our savings, and our voice—instead of renting our future indefinitely." },
+          { code: "03", title: "Answer Questions with a Question", desc: "Stay composed when questioned or probed. Asking a sharp question in return keeps clarity in your hands and reveals what is really behind the inquiry." }
+        ]
+      },
+      restitution: {
+        label: "9 Pillars of Total Restitution",
+        items: [
+          { code: "01", title: "Specie Cash", desc: "Direct, unconditional capital anchored in real store-of-value standards (gold and silver specie) to repair generational wealth gaps at the root." },
+          { code: "02", title: "Medical", desc: "Accessible, quality healthcare and wellness support to heal long-standing disparities and protect family longevity." },
+          { code: "03", title: "Housing", desc: "Safe, affordable, and secure housing and homeownership pathways that give families stability and roots." },
+          { code: "04", title: "Food", desc: "Reliable access to nourishing food and local agricultural strength so no household is left vulnerable to scarcity or poor nutrition." },
+          { code: "05", title: "Education", desc: "High-standard education and vocational mastery that open real doors to leadership, trade, and innovation." },
+          { code: "06", title: "Land & Wealth", desc: "Meaningful access to land, property, and productive capital that compounds across generations." },
+          { code: "07", title: "Justice", desc: "Fair treatment, equal protection, and true accountability across legal and civic institutions." },
+          { code: "08", title: "Environment", desc: "Clean air, clean water, and healthy neighborhoods free from environmental neglect." },
+          { code: "09", title: "Narrative", desc: "Full right and platform to tell our own history accurately, honor our ancestors, and shape our cultural legacy." }
+        ]
+      }
+    };
+
+    const tenMysteriesData = {
+      "01": {
+        tag: "Mystery 01",
+        title: "Alpha and Omega",
+        desc: "The two capitalized 'I' bookends of ImanI symbolize the complete, unbroken cycle of creation and sovereignty—initiating every endeavor with clear intention at the beginning and defending its fulfillment to the very end."
+      },
+      "02": {
+        tag: "Mystery 02",
+        title: "The Me in the Essence",
+        desc: "Right at the heart of ImanI sits 'man'—reminding every individual that personal accountability, self-mastery, and conscious governance of one's own mind and household form the core essence of the movement."
+      },
+      "03": {
+        tag: "Mystery 03",
+        title: "Pillars of Solomon",
+        desc: "The twin vertical 'I' pillars stand on the left and right like temple columns framing wisdom, strength, and balance—holding up a sovereign standard that cannot be shaken by outside noise or emotion."
+      },
+      "04": {
+        tag: "Mystery 04",
+        title: "Sun and Moon Power",
+        desc: "Harmonizing solar execution (bold daylight building, creation, and leadership) with lunar reflection (quiet night-watch strategy, intuition, and financial discipline) so every action is both powerful and measured."
+      },
+      "05": {
+        tag: "Mystery 05",
+        title: "I and I",
+        desc: "The sacred bond between the individual self and the collective family—recognizing that when each person stands in integrity, discipline, and self-respect, the entire people rises together."
+      },
+      "06": {
+        tag: "Mystery 06",
+        title: "I M is I am",
+        desc: "A direct declaration of present-tense existence and self-authorship: 'I M' affirms that we stand in our own name right now, without waiting for external validation or permission."
+      },
+      "07": {
+        tag: "Mystery 07",
+        title: "I M ani",
+        desc: "Uniting conscious presence ('I M') with beauty, grace, and intentional purpose ('ani')—reflecting inner worth, dignity, and creative excellence in everything we touch."
+      },
+      "08": {
+        tag: "Mystery 08",
+        title: "Initiation",
+        desc: "The conscious crossing from passive routine into purposeful mastery—choosing self-study, the 7-day economic fast, household order, and continuous personal growth."
+      },
+      "09": {
+        tag: "Mystery 09",
+        title: "Strategy",
+        desc: "Looking three steps ahead of every distraction. Instead of reacting emotionally to short-term traps, we move with quiet calculation, stealth discipline, and long-term vision."
+      },
+      "10": {
+        tag: "Mystery 10",
+        title: "1 0 1 ImanI 3 6 9",
+        desc: "The structural symmetry and harmonic rhythm of creation: binary clarity (1 0 1) and universal alignment (3 6 9) guiding thought, word, and disciplined execution."
+      }
+    };
+
+    const tenActivitiesData = {
+      "01": {
+        tag: "Activity 01",
+        title: "Economics",
+        desc: "Practicing cooperative economics (Ujamaa), guarding household reserves, cutting out wasteful spending, and directing resources toward family security and community-owned strength."
+      },
+      "02": {
+        tag: "Activity 02",
+        title: "Education",
+        desc: "Treating every home as a first school—building real literacy, financial discipline, historical clarity, and practical skills that equip the next generation to lead independently."
+      },
+      "03": {
+        tag: "Activity 03",
+        title: "Entertainment",
+        desc: "Crafting music, cinema, visual storyboards, and broadcasts that elevate consciousness, affirm identity, and inspire purposeful action rather than numbing the mind."
+      },
+      "04": {
+        tag: "Activity 04",
+        title: "Health",
+        desc: "Protecting physical vitality, mental steadiness, and daily movement—including fresh vegetables, clean hydration, indoor cycling or NuStep sessions, and steady recovery."
+      },
+      "05": {
+        tag: "Activity 05",
+        title: "Labor",
+        desc: "Honoring disciplined work, craftsmanship, and steady effort while channeling human energy toward lasting ownership and long-term household stability."
+      },
+      "06": {
+        tag: "Activity 06",
+        title: "Law",
+        desc: "Understanding rights, contracts, civic duties, and lawful protections so our family, creative works, and property stand on firm ground."
+      },
+      "07": {
+        tag: "Activity 07",
+        title: "Politics",
+        desc: "Organizing around clear principles, accountability, and real economic leverage rather than getting pulled into empty rhetoric or partisan distractions."
+      },
+      "08": {
+        tag: "Activity 08",
+        title: "Religion",
+        desc: "Living with spiritual reverence, moral honesty, and practical compassion—anchoring faith in disciplined conduct and service to human dignity."
+      },
+      "09": {
+        tag: "Activity 09",
+        title: "Sex",
+        desc: "Protecting intimacy, loyalty, and partnership within a foundation of mutual respect, trust, and care for family harmony."
+      },
+      "10": {
+        tag: "Activity 10",
+        title: "War",
+        desc: "Approaching conflict through strategic self-defense—guarding our peace, our focus, our capital, and our truth while refusing to fight on someone else's distracting terms."
+      }
+    };
+
+    const boycottPictureLibrary = [
+      { title: "The Price of Participation: Reclaiming Our Economic Sovereignty", tag: "Economic Sovereignty", src: "media/boycott/economic-sovereignty.png", isLocked: false },
+      { title: "George Floyd Day", tag: "Juneteenth • We Do We", src: "media/boycott/george-floyd-day.png", isLocked: false },
+      { title: "IAHBC 7-Day Overview", tag: "Boycott Strategy", src: "media/boycott/iahbc-7-day-overview.jpeg", isLocked: false },
+      { title: "Honor Our Heritage & Protect Dollars", tag: "Heritage & Principle", src: "media/boycott/iahbc-honor-our-heritage-protect-dollars-two.png", isLocked: false },
+      { title: "IAHBC Boycott American Holidays", tag: "Boycott Observance", src: "media/boycott/iahbc-imani-boycott-american-holidays.png", isLocked: false },
+      { title: "IAHBC Juneteenth Teach Seed Village", tag: "Community Education", src: "media/boycott/iahbc-juneteenth-teach-seed-village-square.png", isLocked: false },
+      { title: "IAHBC Theater Strategy", tag: "Political Theater", src: "media/boycott/iahbc-theater-three.png", isLocked: false },
+      { title: "IAHBC This Holiday We Don't Clock Out", tag: "Community Action", src: "media/boycott/iahbc-this-holiday-we-dont-clock-out-street2.png", isLocked: false },
+      { title: "IAHBC Why We Should Boycott Sale", tag: "Economic Fast", src: "media/boycott/iahbc-why-we-should-boycott-sale-window-two.png", isLocked: false },
+      { title: "June 15th — Declaration Day", tag: "Declaration Day", src: "media/boycott/june15-declaration-day.png", isLocked: false }
+    ];
+
+    const stillPictureLibrary = [
+      { title: "Chapter 0 — The ImanI Manifesto", tag: "Foundational Blueprint", src: "media/images/imanipix/chapter-0-manifesto.png", isLocked: false },
+      { title: "Chapter 1A — Community Blueprint", tag: "Strategic Framework", src: "media/images/imanipix/chapter-1a-blueprint.png", isLocked: false },
+      { title: "Chapter 2A — The First School of Life", tag: "Home Education", src: "media/images/imanipix/chapter-2a-home-school.png", isLocked: false },
+      { title: "Chapter 3A — Community Center Functional Map", tag: "Infrastructure", src: "media/images/imanipix/chapter-3a-imani-community-center-functional-map.png", isLocked: false },
+      { title: "Chapter 4A — Academy of Purpose Infographic", tag: "Education Blueprint", src: "media/images/imanipix/chapter-4a-the-academy-of-purpose-infographic.png", isLocked: false },
+      { title: "Chapter 5A — Marketplace Prosperity Infographic", tag: "Economics", src: "media/images/imanipix/chapter-5a-the-imani-marketplace-prosperity-infographic.png", isLocked: false },
+      { title: "Chapter 6A — Business District Overview", tag: "Commerce", src: "media/images/imanipix/chapter-6a-the-imani-business-district-overview.png", isLocked: false },
+      { title: "Chapter 7A — The Engine of Prosperity", tag: "Growth Engine", src: "media/images/imanipix/chapter-7a-the-engine-of-prosperity.png", isLocked: false },
+      { title: "Chapter 8A — Health Is Civilization Maintenance", tag: "Health & Vitality", src: "media/images/imanipix/chapter-8a-health-is-civilization-maintenance.png", isLocked: false },
+      { title: "ImanI Agenda Not Theirs", tag: "Sovereign Agenda", src: "media/images/imanipix/imani-agenda-not-theirs-square.png", isLocked: false },
+      { title: "ImanI We Are a New People", tag: "Identity", src: "media/images/imanipix/imani-we-are-a-new-people-sign-two.jpg", isLocked: false },
+      { title: "ImanI By My Own Authority Sovereignty", tag: "Members Only Vault", src: "media/images/imanipix/member-only/imani-by-my-own-authority-sovereignty-two.png", isLocked: true }
+    ];
+
+    const permanentAudioLibrary = [
+      { title: "I M Imani", category: "ImanI story", src: "media/audio/story/i-m-imani.mp3", isLocked: false },
+      { title: "I M Imani Because", category: "ImanI story", src: "media/audio/story/i-m-imani-because.mp3", isLocked: false },
+      { title: "I M Onyx in the Middle", category: "ImanI story", src: "media/audio/story/i-m-onyx-in-the-middle.mp3", isLocked: false },
+      { title: "I M Unlocking the Imani Mind", category: "ImanI story", src: "media/audio/story/i-m-unlocking-the-imani-mind.mp3", isLocked: false },
+      { title: "I M We R Imani", category: "ImanI story", src: "media/audio/story/i-m-we-r-imani.mp3", isLocked: false },
+      { title: "I M We R Imani 2", category: "ImanI story", src: "media/audio/story/i-m-we-r-imani2.mp3", isLocked: false },
+      { title: "I M Reparations Now", category: "ImanI story", src: "media/audio/story/i-m-reparations-now.mp3", isLocked: false },
+      { title: "I M Strategic Disengagement", category: "ImanI story", src: "media/audio/story/i-m-strategic-disengagement.mp3", isLocked: false },
+      { title: "ImanI Ignited", category: "ImanI story", src: "media/audio/story/imani-ignited.mp3", isLocked: false },
+      { title: "ImanI Code of Alignment", category: "ImanI story", src: "media/audio/story/imani-code-of-alignment.mp3", isLocked: false },
+      { title: "ImanI Code of Alliance", category: "ImanI story", src: "media/audio/story/imani-code-of-alliance.mp3", isLocked: false },
+      { title: "Written in the Law", category: "ImanI story", src: "media/audio/story/written-in-the-law.mp3", isLocked: false },
+      { title: "Declaration of the New Breed", category: "ImanI story", src: "media/audio/story/declaration-of-the-new-breed.mp3", isLocked: false },
+      { title: "Checkmate Mindset", category: "ImanI story", src: "media/audio/story/checkmate-mindset.mp3", isLocked: false },
+      { title: "Mystery 1 Cycle of ImanI Female", category: "The mysteries", src: "media/audio/mysteries/mystery-01-female.mp3", isLocked: true },
+      { title: "Mystery 1 Cycle of ImanI Male", category: "The mysteries", src: "media/audio/mysteries/mystery-01-male.mp3", isLocked: true },
+      { title: "Mystery 2 The Mirror That Doesn't Lie", category: "The mysteries", src: "media/audio/mysteries/mystery-02-mirror.wav", isLocked: true },
+      { title: "Mystery 3 Between the Pillars", category: "The mysteries", src: "media/audio/mysteries/mystery-03-pillars.mp3", isLocked: true },
+      { title: "Mystery 4 Solar and Lunar Power", category: "The mysteries", src: "media/audio/mysteries/mystery-04-solar-lunar.mp3", isLocked: true },
+      { title: "Mystery 5 I and I, Essence and Unity", category: "The mysteries", src: "media/audio/mysteries/mystery-05-essence-unity.mp3", isLocked: true },
+      { title: "Mystery 6 I M is I Am", category: "The mysteries", src: "media/audio/mysteries/mystery-06-i-m-is-i-am.mp3", isLocked: true },
+      { title: "Mystery 7 I M ani I M Beautiful", category: "The mysteries", src: "media/audio/mysteries/mystery-07-very-beautiful.mp3", isLocked: true },
+      { title: "Mystery 8 The Initiation The Sacred Circle", category: "The mysteries", src: "media/audio/mysteries/mystery-08-sacred-circle.wav", isLocked: true },
+      { title: "Mystery 9 We Got Systems Too", category: "The mysteries", src: "media/audio/mysteries/mystery-09-systems.mp3", isLocked: true },
+      { title: "Mystery 10 Rhythm of Return", category: "The mysteries", src: "media/audio/mysteries/mystery-10-return.wav", isLocked: true },
+      { title: "Agreement 1: Law of the Resonant Word", category: "Audio Agreements", src: "media/audio/agreements/agreement-1-resonant-word.mp3", isLocked: true },
+      { title: "Agreement 1: Words of Power", category: "Audio Agreements", src: "media/audio/agreements/agreement-1-words-of-power.mp3", isLocked: true },
+      { title: "Agreement 2: Immunity to Poison", category: "Audio Agreements", src: "media/audio/agreements/agreement-2-immunity-to-poison.wav", isLocked: true },
+      { title: "Agreement 3: Don't Make Assumptions", category: "Audio Agreements", src: "media/audio/agreements/agreement-3-no-assumptions.wav", isLocked: true },
+      { title: "Agreement 3: Rewrite Our Story", category: "Audio Agreements", src: "media/audio/agreements/agreement-3-rewrite-our-story.wav", isLocked: true },
+      { title: "Agreement 4: Always Do Your Best", category: "Audio Agreements", src: "media/audio/agreements/agreement-4-always-do-your-best.mp3", isLocked: true },
+      { title: "Agreement 5: Be Skeptical, But Learn to Listen", category: "Audio Agreements", src: "media/audio/agreements/agreement-5-listen.mp3", isLocked: true }
+    ];
+
+    const streamArchiveItems = [
+      { title: "Written in the Law — Official Video", meta: "Music Video • HD", src: "https://archive.org/download/written-in-the-law-video/written-in-the-law-video.mp4" },
+      { title: "Written in the Law Letter — Documentary", meta: "Cinema • Chapter 1", src: "https://archive.org/download/written-in-the-law-letter_202609/written-in-the-law-letter.ia.mp4" }
+    ];
+
+    let activeManifestoCategory = "origin";
+    let activeManifestoIndex = 0;
+    let activeBoycottIndex = 0;
+    let activeStillIndex = 0;
+
+    let currentAudioCategory = "ALL";
+    let activeTrackIndex = 0;
+    let isContinuousPlay = true;
+    let isRandomPlay = false;
+
+    let activeWisdomIndex = 0;
+
+    function getTodaysWisdomIndex() {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 0);
+      const diff = now - startOfYear;
+      const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+      return (dayOfYear - 1 + chattysWisdomDeck.length) % chattysWisdomDeck.length;
+    }
+
+    function renderWisdomCard(index) {
+      const total = chattysWisdomDeck.length;
+      const safeIndex = ((index % total) + total) % total;
+      activeWisdomIndex = safeIndex;
+
+      const card = chattysWisdomDeck[safeIndex];
+      const todayIdx = getTodaysWisdomIndex();
+      const now = new Date();
+      const formattedDate = now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+
+      const badgeEl = document.getElementById("wisdom-card-badge");
+      const dateEl = document.getElementById("wisdom-today-date");
+      const titleEl = document.getElementById("wisdom-card-title");
+      const affEl = document.getElementById("wisdom-card-affirmation");
+      const refEl = document.getElementById("wisdom-card-reflection");
+
+      if (badgeEl) badgeEl.textContent = `Chatty's Wisdom • Card ${String(safeIndex + 1).padStart(2, "0")} of ${total}`;
+      if (dateEl) dateEl.textContent = safeIndex === todayIdx ? `Today's Card • ${formattedDate}` : `Deck Preview • ${formattedDate}`;
+      if (titleEl) titleEl.textContent = card.title;
+      if (affEl) affEl.textContent = card.affirmation;
+      if (refEl) refEl.textContent = card.reflection;
+    }
+
+    function stepWisdomCard(delta) {
+      renderWisdomCard(activeWisdomIndex + delta);
+    }
+
+    function resetToTodaysWisdomCard() {
+      renderWisdomCard(getTodaysWisdomIndex());
+    }
+
+    function narrateDailyWisdom() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("wisdom-card-title")?.textContent || "";
+      const aff = document.getElementById("wisdom-card-affirmation")?.textContent || "";
+      const ref = document.getElementById("wisdom-card-reflection")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${aff} ${ref}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function handleChattyImageError(imgEl) {
+      if (!imgEl) return;
+      try {
+        const fallbacks = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
+        const step = Number(imgEl.getAttribute("data-fallback-step") || "0");
+        if (step < fallbacks.length) {
+          imgEl.setAttribute("data-fallback-step", String(step + 1));
+          imgEl.src = encodeURI(fallbacks[step]);
+          return;
+        }
+      } catch (e) {}
+      imgEl.style.display = "none";
+      const badge = document.getElementById("chatty-fallback-badge");
+      if (badge) badge.style.display = "flex";
+    }
+
+    function loadChattyWisdomImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById("chatty-wisdom-img");
+      const badge = document.getElementById("chatty-fallback-badge");
+      if (img) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = "block";
+      }
+      if (badge) badge.style.display = "none";
+    }
+
+    function isMemberUnlocked() {
+      return localStorage.getItem("imani_member_active") === "true";
+    }
+
+    function openMembershipModal() {
+      const modal = document.getElementById("membership-modal");
+      const err = document.getElementById("member-pass-error");
+      if (err) err.style.display = "none";
+      if (modal) modal.style.display = "flex";
+    }
+
+    function closeMembershipModal() {
+      const modal = document.getElementById("membership-modal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function submitMemberPass() {
+      const input = document.getElementById("member-pass-input");
+      const err = document.getElementById("member-pass-error");
+      if (!input) return;
+      if (input.value.trim().toUpperCase() === SECRET_ADMIN_KEY) {
+        localStorage.setItem("imani_member_active", "true");
+        closeMembershipModal();
+        renderPictureList("boycott-list-container", boycottPictureLibrary, activeBoycottIndex, selectBoycottPicture);
+        renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
+        renderPlaylistItems();
+      } else if (err) {
+        err.style.display = "block";
+      }
+    }
+
+    function openMediaLightbox(src, caption) {
+      const modal = document.getElementById("lightbox-modal");
+      const holder = document.getElementById("lightbox-media-container");
+      const cap = document.getElementById("lightbox-caption-text");
+      if (!modal || !holder) return;
+      holder.innerHTML = `<img src="${encodeURI(src)}" alt="${caption || ""}">`;
+      if (cap) cap.textContent = caption || "";
+      modal.style.display = "flex";
+    }
+
+    function closeMediaLightbox() {
+      const modal = document.getElementById("lightbox-modal");
+      if (modal) modal.style.display = "none";
+    }
+
+    function isEditModeActive() {
+      return localStorage.getItem("imani_admin_edit_mode") === "true" || window.location.search.includes("edit=true");
+    }
+
+    function toggleAdminEditMode() {
+      if (isEditModeActive()) {
+        localStorage.setItem("imani_admin_edit_mode", "false");
+        document.body.classList.remove("admin-mode");
+      } else {
+        const pass = prompt("Enter Creator Passphrase:");
+        if (pass && pass.toUpperCase() === SECRET_ADMIN_KEY) {
+          localStorage.setItem("imani_admin_edit_mode", "true");
+          document.body.classList.add("admin-mode");
+        } else if (pass !== null) {
+          alert("Incorrect passphrase.");
+        }
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
+        e.preventDefault();
+        toggleAdminEditMode();
+      }
+    });
+
+    function triggerFileSelect(id) {
+      const input = document.getElementById(id);
+      if (input) input.click();
+    }
+
+    function setTopStrikeBrief(key, btnEl) {
+      const info = topStrikeBriefs[key] || topStrikeBriefs.why;
+      const phaseEl = document.getElementById("guidance-phase");
+      const titleEl = document.getElementById("guidance-title");
+      const textEl = document.getElementById("guidance-text");
+      if (phaseEl) phaseEl.textContent = info.badge;
+      if (titleEl) titleEl.textContent = info.title;
+      if (textEl) textEl.textContent = info.text;
+
+      document.querySelectorAll("#top-strike-tabs .doctrine-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function selectBoycottPurpose(code) {
+      const item = boycottPurposeData[code];
+      if (!item) return;
+
+      document.querySelectorAll("#boycott-purpose-buttons .doctrine-btn").forEach(btn => {
+        const badge = btn.querySelector(".badge");
+        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
+      });
+
+      const tagEl = document.getElementById("boycott-purpose-tag");
+      const titleEl = document.getElementById("boycott-purpose-title");
+      const descEl = document.getElementById("boycott-purpose-desc");
+
+      if (tagEl) tagEl.textContent = item.tag;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    function narrateBoycottPurpose() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("boycott-purpose-title")?.textContent || "";
+      const desc = document.getElementById("boycott-purpose-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function getOrderedRunningHolidays() {
+      const now = new Date();
+      return runningHolidaysSchedule
+        .map(item => {
+          const dt = new Date(item.date);
+          const strikeStart = new Date(dt.getTime() - (3 * 24 * 60 * 60 * 1000));
+          const strikeEnd = new Date(dt.getTime() + (3 * 24 * 60 * 60 * 1000));
+          const isUpcoming = strikeEnd.getTime() >= now.getTime();
+          return { ...item, dt, strikeStart, strikeEnd, isUpcoming };
+        })
+        .sort((a, b) => {
+          if (a.isUpcoming !== b.isUpcoming) return a.isUpcoming ? -1 : 1;
+          return a.dt.getTime() - b.dt.getTime();
+        });
+    }
+
+    function updateTopHolidayAndStrikeCountdowns() {
+      const now = new Date();
+      const ordered = getOrderedRunningHolidays();
+      const nextTarget = ordered.find(item => item.dt.getTime() > now.getTime()) || ordered[0];
+      const diffMs = Math.max(0, nextTarget.dt.getTime() - now.getTime());
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val).padStart(2, "0");
+      };
+
+      setTxt("cd-days", days);
+      setTxt("cd-hours", hours);
+      setTxt("cd-mins", mins);
+      setTxt("cd-secs", secs);
+
+      const strikeStart = new Date(nextTarget.dt.getTime() - (3 * 24 * 60 * 60 * 1000));
+      const strikeEnd = new Date(nextTarget.dt.getTime() + (4 * 24 * 60 * 60 * 1000));
+      const strikeLabelEl = document.getElementById("strike-window-label");
+      const subEl = document.getElementById("banner-holiday-name");
+
+      const fmtShort = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      if (subEl) {
+        subEl.textContent = `Next Holiday: ${nextTarget.name} (${nextTarget.dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}) • 7-Day Strike Window: ${fmtShort(strikeStart)}–${fmtShort(nextTarget.strikeEnd)}`;
+      }
+
+      let strikeRemainingMs;
+      if (now.getTime() >= strikeStart.getTime() && now.getTime() <= strikeEnd.getTime()) {
+        strikeRemainingMs = Math.max(0, strikeEnd.getTime() - now.getTime());
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Active (Time Left)";
+      } else {
+        strikeRemainingMs = 7 * 24 * 60 * 60 * 1000;
+        if (strikeLabelEl) strikeLabelEl.textContent = "7-Day Strike Length";
+      }
+
+      const sDays = Math.floor(strikeRemainingMs / (1000 * 60 * 60 * 24));
+      const sHours = Math.floor((strikeRemainingMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const sMins = Math.floor((strikeRemainingMs % (1000 * 60 * 60)) / (1000 * 60));
+
+      setTxt("strike-cd-days", sDays);
+      setTxt("strike-cd-hours", sHours);
+      setTxt("strike-cd-mins", sMins);
+    }
+
+    function renderRunningHolidayCalendar() {
+      const container = document.getElementById("holiday-calendar-container");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const now = new Date();
+      const ordered = getOrderedRunningHolidays();
+
+      ordered.forEach((holiday, idx) => {
+        const diffDays = Math.ceil((holiday.dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+        const fmtDate = holiday.dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        const fmtWinStart = holiday.strikeStart.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const fmtWinEnd = holiday.strikeEnd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+        const row = document.createElement("div");
+        row.className = `holiday-row-card ${idx === 0 ? "active next-up" : ""}`;
+
+        let badgeText = `${diffDays} days away`;
+        if (diffDays === 0) badgeText = "Today";
+        else if (diffDays < 0) badgeText = "Completed";
+
+        row.innerHTML = `
+          <div>
+            <div class="holiday-row-title">${idx === 0 ? "NEXT • " : ""}${holiday.name}</div>
+            <div class="holiday-row-meta">${fmtDate}</div>
+            <div class="holiday-row-strike">7-Day Fast: ${fmtWinStart} – ${fmtWinEnd}</div>
+          </div>
+          <span class="holiday-days-badge">${badgeText}</span>
+        `;
+
+        row.onclick = () => {
+          document.querySelectorAll("#holiday-calendar-container .holiday-row-card").forEach(el => el.classList.remove("active"));
+          row.classList.add("active");
+          selectHolidayDetail(holiday, diffDays, fmtDate, `${fmtWinStart} – ${fmtWinEnd}`, idx === 0);
+        };
+
+        container.appendChild(row);
+      });
+
+      if (ordered.length > 0) {
+        const first = ordered[0];
+        const diffDays = Math.ceil((first.dt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+        const fmtDate = first.dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        const fmtWinStart = first.strikeStart.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const fmtWinEnd = first.strikeEnd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        selectHolidayDetail(first, diffDays, fmtDate, `${fmtWinStart} – ${fmtWinEnd}`, true);
+      }
+    }
+
+    function selectHolidayDetail(holiday, diffDays, fmtDate, windowText, isNext) {
+      const dateEl = document.getElementById("info-holiday-date");
+      const titleEl = document.getElementById("info-holiday-title");
+      const winEl = document.getElementById("info-holiday-window");
+      const briefEl = document.getElementById("info-holiday-brief");
+      const descEl = document.getElementById("info-holiday-desc");
+
+      const statusLabel = diffDays > 0 ? `${diffDays} days away` : (diffDays === 0 ? "Today" : "Observance passed");
+      if (dateEl) dateEl.textContent = `${isNext ? "Next Holiday • " : ""}${fmtDate} (${statusLabel})`;
+      if (titleEl) titleEl.textContent = holiday.name;
+      if (winEl) winEl.textContent = `7-Day Economic Fast Window: ${windowText}`;
+      if (briefEl) briefEl.textContent = holiday.brief;
+      if (descEl) descEl.textContent = holiday.why;
+    }
+
+    function narrateHolidayInfo() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("info-holiday-title")?.textContent || "";
+      const win = document.getElementById("info-holiday-window")?.textContent || "";
+      const desc = document.getElementById("info-holiday-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${win}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function selectManifestoCategory(categoryKey, btnEl) {
+      if (!manifestoSections[categoryKey]) return;
+      activeManifestoCategory = categoryKey;
+      activeManifestoIndex = 0;
+
+      document.querySelectorAll("#manifesto-category-tabs .pillar-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      renderManifestoButtons();
+      displayManifestoItem(0);
+    }
+
+    function renderManifestoButtons() {
+      const container = document.getElementById("manifesto-item-buttons");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const section = manifestoSections[activeManifestoCategory];
+      section.items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `doctrine-btn ${idx === activeManifestoIndex ? "active" : ""}`;
+        btn.innerHTML = `<span class="badge">${item.code}</span> ${item.title}`;
+        btn.onclick = () => {
+          activeManifestoIndex = idx;
+          renderManifestoButtons();
+          displayManifestoItem(idx);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function displayManifestoItem(idx) {
+      const section = manifestoSections[activeManifestoCategory];
+      const item = section.items[idx] || section.items[0];
+      const tagEl = document.getElementById("manifesto-rev-tag");
+      const titleEl = document.getElementById("manifesto-rev-title");
+      const descEl = document.getElementById("manifesto-rev-desc");
+
+      if (tagEl) tagEl.textContent = `${section.label} • ${item.code}`;
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.desc;
+    }
+
+    function narrateManifesto() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("manifesto-rev-title")?.textContent || "";
+      const desc = document.getElementById("manifesto-rev-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function selectMystery(code) {
+      const mystery = tenMysteriesData[code];
+      if (!mystery) return;
+
+      document.querySelectorAll("#mysteries-buttons .doctrine-btn").forEach(btn => {
+        const badge = btn.querySelector(".badge");
+        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
+      });
+
+      const tagEl = document.getElementById("mystery-tag");
+      const titleEl = document.getElementById("mystery-title");
+      const descEl = document.getElementById("mystery-desc");
+
+      if (tagEl) tagEl.textContent = mystery.tag;
+      if (titleEl) titleEl.textContent = mystery.title;
+      if (descEl) descEl.textContent = mystery.desc;
+    }
+
+    function narrateMystery() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("mystery-title")?.textContent || "";
+      const desc = document.getElementById("mystery-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function selectActivity(code) {
+      const activity = tenActivitiesData[code];
+      if (!activity) return;
+
+      document.querySelectorAll("#activities-buttons .doctrine-btn").forEach(btn => {
+        const badge = btn.querySelector(".badge");
+        btn.classList.toggle("active", badge && badge.textContent.trim() === code);
+      });
+
+      const tagEl = document.getElementById("activity-tag");
+      const titleEl = document.getElementById("activity-title");
+      const descEl = document.getElementById("activity-desc");
+
+      if (tagEl) tagEl.textContent = activity.tag;
+      if (titleEl) titleEl.textContent = activity.title;
+      if (descEl) descEl.textContent = activity.desc;
+    }
+
+    function narrateActivity() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const title = document.getElementById("activity-title")?.textContent || "";
+      const desc = document.getElementById("activity-desc")?.textContent || "";
+      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      utterance.rate = 0.96;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function renderPictureList(containerId, list, activeIndex, onSelectCallback) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = "";
+      const unlocked = isMemberUnlocked();
+
+      list.forEach((item, index) => {
+        const isLockedItem = item.isLocked && !unlocked;
+        const row = document.createElement("div");
+        row.className = `pic-queue-item ${index === activeIndex ? "active" : ""}`;
+        row.onclick = () => onSelectCallback(index);
+
+        row.innerHTML = `
+          <img src="${encodeURI(item.src)}" alt="${item.title}" class="pic-queue-thumb" style="${isLockedItem ? "filter: blur(3px) brightness(0.5);" : ""}" onerror="this.style.opacity='0.4';">
+          <div class="pic-queue-meta">
+            <span class="pic-queue-title">${index + 1}. ${item.title}</span>
+            <span class="pic-queue-tag">${isLockedItem ? "Locked • Members Only" : item.tag}</span>
+          </div>
+          <span class="holiday-days-badge">${isLockedItem ? "Members Only" : (index === activeIndex ? "Viewing" : "View")}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function selectBoycottPicture(index) {
+      if (index < 0 || index >= boycottPictureLibrary.length) return;
+      const pic = boycottPictureLibrary[index];
+      if (pic.isLocked && !isMemberUnlocked()) {
+        openMembershipModal();
+        return;
+      }
+      activeBoycottIndex = index;
+      document.getElementById("boycott-active-img").src = encodeURI(pic.src);
+      document.getElementById("boycott-active-title").textContent = pic.title;
+      document.getElementById("boycott-active-tag").textContent = `${pic.tag} • Selection #${index + 1} (Click Picture to Enlarge)`;
+      renderPictureList("boycott-list-container", boycottPictureLibrary, activeBoycottIndex, selectBoycottPicture);
+    }
+
+    function selectStillPicture(index) {
+      if (index < 0 || index >= stillPictureLibrary.length) return;
+      const pic = stillPictureLibrary[index];
+      if (pic.isLocked && !isMemberUnlocked()) {
+        openMembershipModal();
+        return;
+      }
+      activeStillIndex = index;
+      document.getElementById("still-active-img").src = encodeURI(pic.src);
+      document.getElementById("still-active-title").textContent = pic.title;
+      document.getElementById("still-active-tag").textContent = `${pic.tag} • Selection #${index + 1} (Click Picture to Enlarge)`;
+      renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
+    }
+
+    function setAudioCategory(category, btnEl) {
+      currentAudioCategory = category;
+      document.querySelectorAll("#audio-tabs-container .audio-tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      activeTrackIndex = 0;
+      renderPlaylistItems();
+    }
+
+    function getFilteredTrackPool() {
+      if (!currentAudioCategory || currentAudioCategory === "ALL") return permanentAudioLibrary;
+      return permanentAudioLibrary.filter(t => t.category === currentAudioCategory);
+    }
+
+    function renderPlaylistItems() {
+      const container = document.getElementById("playlist-items-container");
+      if (!container) return;
+      container.innerHTML = "";
+      const filtered = getFilteredTrackPool();
+      const unlocked = isMemberUnlocked();
+
+      filtered.forEach((track, index) => {
+        const isTrackLocked = (track.isLocked || track.category === "The mysteries" || track.category === "Audio Agreements") && !unlocked;
+        const item = document.createElement("div");
+        item.className = `playlist-item ${index === activeTrackIndex && !isTrackLocked ? "active" : ""}`;
+        let statusBadge = index === activeTrackIndex ? "▶ Playing" : "▶ Play";
+        if (isTrackLocked) statusBadge = "🔒 Members Only";
+
+        item.innerHTML = `
+          <div>
+            <div class="track-title">${track.title}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">${isTrackLocked ? "🔒 " + track.category : track.category}</div>
+          </div>
+          <span class="track-duration" style="${isTrackLocked ? "color: var(--gold-bright);" : ""}">${statusBadge}</span>
+        `;
+
+        item.onclick = () => {
+          if (isTrackLocked) {
+            openMembershipModal();
+          } else {
+            playTrackByIndex(index);
+          }
+        };
+        container.appendChild(item);
+      });
+    }
+
+    function playTrackByIndex(index) {
+      const filtered = getFilteredTrackPool();
+      if (index < 0 || index >= filtered.length) return;
+      const track = filtered[index];
+      const isTrackLocked = (track.isLocked || track.category === "The mysteries" || track.category === "Audio Agreements") && !isMemberUnlocked();
+      if (isTrackLocked) {
+        openMembershipModal();
+        return;
+      }
+
+      activeTrackIndex = index;
+      const titleEl = document.getElementById("current-title");
+      const catEl = document.getElementById("current-category");
+      const audio = document.getElementById("main-audio");
+      if (titleEl) titleEl.textContent = track.title;
+      if (catEl) catEl.textContent = track.category;
+      if (audio) {
+        audio.src = encodeURI(track.src);
+        audio.play().catch(() => {});
+      }
+      renderPlaylistItems();
+    }
+
+    function toggleContinuousPlay() {
+      isContinuousPlay = !isContinuousPlay;
+      const btn = document.getElementById("btn-continuous");
+      const lbl = document.getElementById("lbl-continuous");
+      if (btn) btn.classList.toggle("active", isContinuousPlay);
+      if (lbl) lbl.textContent = `Continuous: ${isContinuousPlay ? "ON" : "OFF"}`;
+    }
+
+    function toggleRandomPlay() {
+      isRandomPlay = !isRandomPlay;
+      const btn = document.getElementById("btn-random");
+      const lbl = document.getElementById("lbl-random");
+      if (btn) btn.classList.toggle("active", isRandomPlay);
+      if (lbl) lbl.textContent = `Random: ${isRandomPlay ? "ON" : "OFF"}`;
+    }
+
+    function findNextUnlockedIndex(startIdx, direction = 1) {
+      const filtered = getFilteredTrackPool();
+      if (filtered.length === 0) return -1;
+      const unlocked = isMemberUnlocked();
+
+      if (isRandomPlay) {
+        const candidates = filtered
+          .map((t, idx) => ({ t, idx }))
+          .filter(({ t }) => !((t.isLocked || t.category === "The mysteries" || t.category === "Audio Agreements") && !unlocked));
+        if (candidates.length === 0) return -1;
+        return candidates[Math.floor(Math.random() * candidates.length)].idx;
+      }
+
+      for (let step = 1; step <= filtered.length; step++) {
+        const nextIdx = (startIdx + (step * direction) + filtered.length) % filtered.length;
+        const t = filtered[nextIdx];
+        const locked = (t.isLocked || t.category === "The mysteries" || t.category === "Audio Agreements") && !unlocked;
+        if (!locked) return nextIdx;
+      }
+      return -1;
+    }
+
+    function playNextTrack() {
+      const nextIdx = findNextUnlockedIndex(activeTrackIndex, 1);
+      if (nextIdx !== -1) playTrackByIndex(nextIdx);
+    }
+
+    function playPreviousTrack() {
+      const prevIdx = findNextUnlockedIndex(activeTrackIndex, -1);
+      if (prevIdx !== -1) playTrackByIndex(prevIdx);
+    }
+
+    function handleTrackEnded() {
+      if (!isContinuousPlay) return;
+      playNextTrack();
+    }
+
+    function toggleStandbyAudio() {
+      const video = document.getElementById("standby-motion-player");
+      const muteText = document.getElementById("standby-mute-text");
+      if (!video) return;
+      if (video.muted || video.volume === 0) {
+        video.defaultMuted = false;
+        video.muted = false;
+        video.volume = 1.0;
+        video.play().then(() => {
+          if (muteText) muteText.textContent = "Mute Music";
+        }).catch(() => {});
+      } else {
+        video.muted = true;
+        if (muteText) muteText.textContent = "Unmute Music";
+      }
+    }
+
+    function playArchiveVideo(src, title) {
+      const standby = document.getElementById("standby-motion-player");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      if (standby) standby.pause();
+      livePlayer.style.display = "block";
+      livePlayer.src = src;
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `ARCHIVE • ${title}`;
+    }
+
+    function connectLiveStream() {
+      const urlInput = document.getElementById("stream-source-url");
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!urlInput || !livePlayer) return;
+      const url = urlInput.value.trim();
+      if (!url) return;
+
+      livePlayer.style.display = "block";
+      if (window.Hls && Hls.isSupported() && url.endsWith(".m3u8")) {
+        const hls = new Hls();
+        hls.loadSource(url);
+        hls.attachMedia(livePlayer);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => livePlayer.play().catch(() => {}));
+      } else {
+        livePlayer.src = url;
+        livePlayer.play().catch(() => {});
+      }
+      if (badge) badge.textContent = "LIVE STREAM • ON AIR";
+    }
+
+    function loadLocalVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const livePlayer = document.getElementById("live-video-player");
+      const badge = document.getElementById("live-indicator");
+      if (!livePlayer) return;
+      livePlayer.style.display = "block";
+      livePlayer.src = URL.createObjectURL(file);
+      livePlayer.play().catch(() => {});
+      if (badge) badge.textContent = `LOCAL LIVE • ${file.name}`;
+    }
+
+    function loadStandbyVideoFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const standby = document.getElementById("standby-motion-player");
+      if (!standby) return;
+      standby.src = URL.createObjectURL(file);
+      standby.play().catch(() => {});
+    }
+
+    function loadUserArchiveVideos(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        streamArchiveItems.unshift({
+          title: file.name.replace(/\.[^/.]+$/, ""),
+          meta: "Local Archive • Video",
+          src: URL.createObjectURL(file)
+        });
+      });
+      renderStreamArchive();
+    }
+
+    function renderStreamArchive() {
+      const container = document.getElementById("stream-archive-container");
+      if (!container) return;
+      container.innerHTML = "";
+      streamArchiveItems.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "archive-item-card";
+        card.onclick = () => playArchiveVideo(item.src, item.title);
+        card.innerHTML = `
+          <div class="archive-item-title">${item.title}</div>
+          <div class="archive-item-meta"><span>${item.meta}</span><span>Play</span></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chat-input-field");
+      const container = document.getElementById("chat-messages-container");
+      if (!input || !container) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble";
+      bubble.innerHTML = `
+        <span class="chat-author">Guest</span>
+        <span class="chat-text"></span>
+      `;
+      bubble.querySelector(".chat-text").textContent = text;
+      container.appendChild(bubble);
+      container.scrollTop = container.scrollHeight;
+      input.value = "";
+    }
+
+    function initImaniPage() {
+      if (isEditModeActive()) document.body.classList.add("admin-mode");
+      updateTopHolidayAndStrikeCountdowns();
+      setInterval(updateTopHolidayAndStrikeCountdowns, 1000);
+      renderStreamArchive();
+      renderManifestoButtons();
+      displayManifestoItem(0);
+      selectMystery("01");
+      selectActivity("01");
+      selectBoycottPurpose("01");
+      renderRunningHolidayCalendar();
+      renderPictureList("boycott-list-container", boycottPictureLibrary, activeBoycottIndex, selectBoycottPicture);
+      renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
+      renderPlaylistItems();
+      renderWisdomCard(getTodaysWisdomIndex());
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initImaniPage);
+    } else {
+      initImaniPage();
+    }
+  </script>
+
+</body>
+</html>
