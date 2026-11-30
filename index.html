@@ -271,6 +271,91 @@
       box-shadow: 0 0 14px var(--gold-glow);
     }
 
+    /* ATTRACTIVE BILINGUAL (ENGLISH + KISWAHILI) ACTIVITY BUTTONS */
+    .bilingual-activity-btn {
+      background: linear-gradient(145deg, rgba(16, 24, 21, 0.95), rgba(9, 15, 12, 0.96));
+      border: 1.5px solid var(--onyx-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .bilingual-activity-btn .badge {
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 900;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 6px;
+      padding: 3px 7px;
+      line-height: 1.2;
+    }
+
+    .bilingual-activity-btn .word-stack {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .bilingual-activity-btn .en-word {
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .bilingual-activity-btn .sw-word {
+      color: var(--emerald-accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .bilingual-activity-btn:hover {
+      border-color: var(--emerald-accent);
+      background: rgba(0, 208, 108, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .bilingual-activity-btn.active {
+      border-color: var(--gold-bright);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.24), rgba(0, 208, 108, 0.14));
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    .bilingual-activity-btn.active .en-word {
+      color: var(--gold-bright);
+    }
+
+    .bilingual-activity-btn.active .sw-word {
+      color: #7effb5;
+    }
+
+    .bilingual-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .swahili-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(0, 208, 108, 0.14);
+      border: 1px solid var(--emerald-accent);
+      color: #7effb5;
+      font-size: 1rem;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.03em;
+    }
+
     .guidance-phase-badge {
       background: #050706;
       border: 1.5px solid var(--gold-accent);
@@ -1524,32 +1609,35 @@
       </div>
     </section>
 
-    <!-- 4. MASTERY ACROSS THE TEN ACTIVITIES OF LIFE -->
+    <!-- 4. MASTERY ACROSS THE TEN ACTIVITIES OF LIFE (ENGLISH + KISWAHILI) -->
     <section id="ten-activities-section">
       <h2 class="section-title">Mastery Across the Ten Activities of Life</h2>
       <div class="doctrine-card">
         <p class="manifesto-lead">
-          Sovereignty is built across every arena of daily life. Click any of the ten core activities below to explore how <strong>ImanI</strong> applies discipline, ownership, and self-reliance in practice or listen aloud.
+          Sovereignty is built across every arena of daily life. Click any of the ten core activities below—paired with its <strong>Kiswahili</strong> expression—to explore how <strong>ImanI</strong> applies discipline, ownership, and self-reliance in practice or listen aloud.
         </p>
 
         <div class="button-matrix" id="activities-buttons">
-          <button type="button" class="doctrine-btn active" onclick="selectActivity('01')"><span class="badge">01</span> Economics</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('02')"><span class="badge">02</span> Education</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('03')"><span class="badge">03</span> Entertainment</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('04')"><span class="badge">04</span> Health</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('05')"><span class="badge">05</span> Labor</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('06')"><span class="badge">06</span> Law</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('07')"><span class="badge">07</span> Politics</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('08')"><span class="badge">08</span> Religion</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('09')"><span class="badge">09</span> Sex</button>
-          <button type="button" class="doctrine-btn" onclick="selectActivity('10')"><span class="badge">10</span> War</button>
+          <button type="button" class="bilingual-activity-btn active" onclick="selectActivity('01')"><span class="badge">01</span><span class="word-stack"><span class="en-word">Economics</span><span class="sw-word">Uchumi</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('02')"><span class="badge">02</span><span class="word-stack"><span class="en-word">Education</span><span class="sw-word">Elimu</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('03')"><span class="badge">03</span><span class="word-stack"><span class="en-word">Entertainment</span><span class="sw-word">Burudani</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('04')"><span class="badge">04</span><span class="word-stack"><span class="en-word">Health</span><span class="sw-word">Afya</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('05')"><span class="badge">05</span><span class="word-stack"><span class="en-word">Labor</span><span class="sw-word">Kazi</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('06')"><span class="badge">06</span><span class="word-stack"><span class="en-word">Law</span><span class="sw-word">Sheria</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('07')"><span class="badge">07</span><span class="word-stack"><span class="en-word">Politics</span><span class="sw-word">Siasa</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('08')"><span class="badge">08</span><span class="word-stack"><span class="en-word">Religion</span><span class="sw-word">Dini</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('09')"><span class="badge">09</span><span class="word-stack"><span class="en-word">Sex</span><span class="sw-word">Uhusiano / Tendo</span></span></button>
+          <button type="button" class="bilingual-activity-btn" onclick="selectActivity('10')"><span class="badge">10</span><span class="word-stack"><span class="en-word">War</span><span class="sw-word">Vita</span></span></button>
         </div>
 
         <div class="revelation-box" id="activity-display">
           <div class="rev-header-wrap">
             <div>
-              <div class="rev-tag" id="activity-tag">Activity 01</div>
-              <h3 class="rev-title" id="activity-title">Economics</h3>
+              <div class="rev-tag" id="activity-tag">Activity 01 • Kiswahili</div>
+              <div class="bilingual-title-row">
+                <h3 class="rev-title" id="activity-title">Economics</h3>
+                <span class="swahili-pill" id="activity-swahili">Uchumi</span>
+              </div>
             </div>
             <button type="button" class="btn-audio-narrate" onclick="narrateActivity()">🔊 Listen</button>
           </div>
@@ -2085,53 +2173,63 @@
 
     const tenActivitiesData = {
       "01": {
-        tag: "Activity 01",
+        tag: "Activity 01 • Kiswahili",
         title: "Economics",
+        swahili: "Uchumi",
         desc: "Practicing cooperative economics (Ujamaa), guarding household reserves, cutting out wasteful spending, and directing resources toward family security and community-owned strength."
       },
       "02": {
-        tag: "Activity 02",
+        tag: "Activity 02 • Kiswahili",
         title: "Education",
+        swahili: "Elimu",
         desc: "Treating every home as a first school—building real literacy, financial discipline, historical clarity, and practical skills that equip the next generation to lead independently."
       },
       "03": {
-        tag: "Activity 03",
+        tag: "Activity 03 • Kiswahili",
         title: "Entertainment",
+        swahili: "Burudani",
         desc: "Crafting music, cinema, visual storyboards, and broadcasts that elevate consciousness, affirm identity, and inspire purposeful action rather than numbing the mind."
       },
       "04": {
-        tag: "Activity 04",
+        tag: "Activity 04 • Kiswahili",
         title: "Health",
+        swahili: "Afya",
         desc: "Protecting physical vitality, mental steadiness, and daily movement—including fresh vegetables, clean hydration, indoor cycling or NuStep sessions, and steady recovery."
       },
       "05": {
-        tag: "Activity 05",
+        tag: "Activity 05 • Kiswahili",
         title: "Labor",
+        swahili: "Kazi",
         desc: "Honoring disciplined work, craftsmanship, and steady effort while channeling human energy toward lasting ownership and long-term household stability."
       },
       "06": {
-        tag: "Activity 06",
+        tag: "Activity 06 • Kiswahili",
         title: "Law",
+        swahili: "Sheria",
         desc: "Understanding rights, contracts, civic duties, and lawful protections so our family, creative works, and property stand on firm ground."
       },
       "07": {
-        tag: "Activity 07",
+        tag: "Activity 07 • Kiswahili",
         title: "Politics",
+        swahili: "Siasa",
         desc: "Organizing around clear principles, accountability, and real economic leverage rather than getting pulled into empty rhetoric or partisan distractions."
       },
       "08": {
-        tag: "Activity 08",
+        tag: "Activity 08 • Kiswahili",
         title: "Religion",
+        swahili: "Dini",
         desc: "Living with spiritual reverence, moral honesty, and practical compassion—anchoring faith in disciplined conduct and service to human dignity."
       },
       "09": {
-        tag: "Activity 09",
+        tag: "Activity 09 • Kiswahili",
         title: "Sex",
+        swahili: "Uhusiano / Tendo",
         desc: "Protecting intimacy, loyalty, and partnership within a foundation of mutual respect, trust, and care for family harmony."
       },
       "10": {
-        tag: "Activity 10",
+        tag: "Activity 10 • Kiswahili",
         title: "War",
+        swahili: "Vita",
         desc: "Approaching conflict through strategic self-defense—guarding our peace, our focus, our capital, and our truth while refusing to fight on someone else's distracting terms."
       }
     };
@@ -2638,17 +2736,19 @@
       const activity = tenActivitiesData[code];
       if (!activity) return;
 
-      document.querySelectorAll("#activities-buttons .doctrine-btn").forEach(btn => {
+      document.querySelectorAll("#activities-buttons .bilingual-activity-btn").forEach(btn => {
         const badge = btn.querySelector(".badge");
         btn.classList.toggle("active", badge && badge.textContent.trim() === code);
       });
 
       const tagEl = document.getElementById("activity-tag");
       const titleEl = document.getElementById("activity-title");
+      const swahiliEl = document.getElementById("activity-swahili");
       const descEl = document.getElementById("activity-desc");
 
       if (tagEl) tagEl.textContent = activity.tag;
       if (titleEl) titleEl.textContent = activity.title;
+      if (swahiliEl) swahiliEl.textContent = activity.swahili || "";
       if (descEl) descEl.textContent = activity.desc;
     }
 
@@ -2656,8 +2756,9 @@
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const title = document.getElementById("activity-title")?.textContent || "";
+      const swahili = document.getElementById("activity-swahili")?.textContent || "";
       const desc = document.getElementById("activity-desc")?.textContent || "";
-      const utterance = new SpeechSynthesisUtterance(`${title}. ${desc}`);
+      const utterance = new SpeechSynthesisUtterance(`${title}, Kiswahili: ${swahili}. ${desc}`);
       utterance.rate = 0.96;
       window.speechSynthesis.speak(utterance);
     }
