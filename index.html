@@ -1322,6 +1322,18 @@
       flex-shrink: 0;
     }
 
+    .share-logo-badge {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-accent);
+      background: #050706;
+      object-fit: cover;
+      display: block;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
     .lightbox-backdrop {
       display: none;
       position: fixed;
@@ -1855,7 +1867,7 @@
       </div>
     </section>
 
-    <!-- 11. SHARE THE MOVEMENT — QR CODE -->
+    <!-- 11. SHARE THE MOVEMENT — QR CODE & BYUS FORUS LOGO -->
     <section id="share-movement-qr-section">
       <div class="share-qr-box">
         <div class="share-qr-left">
@@ -1867,11 +1879,19 @@
             onclick="openMediaLightbox(this.src, 'Scan QR Code to Open https://byusforus.github.io')"
             style="cursor: pointer;"
           >
+          <img
+            id="byus-forus-share-logo"
+            src="media/images/websitepix/byus-forus-logo-may-19-2025.png"
+            alt="Byus Forus ImanI Logo"
+            class="share-logo-badge"
+            onclick="openMediaLightbox(this.src, 'Byus Forus — ImanI Emblem')"
+            onerror="this.style.display='none';"
+          >
           <div>
             <div style="font-size: 0.8rem; font-weight: 900; color: var(--emerald-accent); letter-spacing: 0.12em; text-transform: uppercase;">Share the Movement</div>
             <h3 style="font-size: 1.4rem; font-weight: 900; color: var(--gold-bright); margin: 4px 0;">Scan to Visit byusforus.github.io</h3>
-            <p style="font-size: 0.96rem; color: var(--text-muted); max-width: 540px;">
-              Point any smartphone camera at this QR code to open the ImanI portal immediately, or click the QR code to enlarge it for easy scanning.
+            <p style="font-size: 0.96rem; color: var(--text-muted); max-width: 480px;">
+              Point any smartphone camera at this QR code to open the ImanI portal immediately, or click the QR code or Byus Forus logo to enlarge.
             </p>
           </div>
         </div>
