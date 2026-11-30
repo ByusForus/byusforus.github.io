@@ -40,39 +40,52 @@
       overflow-y: auto;
     }
 
-    /* EVEN 3-MINERAL MIX: RAW GOLD NUGGETS, EMERALD CRYSTALS & BLACK ONYX */
     body {
       color: var(--text-main);
       font-family: var(--font-sans);
       line-height: 1.6;
       padding-bottom: 64px;
-      background-color: #050706;
-      background-image:
-        linear-gradient(180deg, rgba(5, 8, 6, 0.34) 0%, rgba(5, 8, 6, 0.28) 50%, rgba(5, 8, 6, 0.36) 100%),
-        url("media/images/websitepix/raw-gold-nuggets.png"),
-        url("media/images/websitepix/raw-emerald.png"),
-        url("media/images/websitepix/raw-black-onyx.png");
-      background-size:
-        100% 100%,
-        360px 360px,
-        360px 360px,
-        360px 360px;
-      background-position:
-        0 0,
-        0 0,
-        360px 180px,
-        720px 360px;
-      background-repeat:
-        no-repeat,
-        repeat,
-        repeat,
-        repeat;
-      background-blend-mode:
-        normal,
-        normal,
-        normal,
-        normal;
-      background-attachment: fixed;
+      background-color: transparent;
+    }
+
+    /* EVEN 3-MINERAL STONE MOSAIC LAYER (EMERALD, ONYX & GOLD SIDE-BY-SIDE) */
+    #mineral-stone-mosaic {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 340px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #mineral-stone-mosaic .stone-tile {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    #mineral-stone-mosaic .stone-emerald {
+      background-image: url("media/images/websitepix/raw-emerald.png");
+    }
+
+    #mineral-stone-mosaic .stone-onyx {
+      background-image: url("media/images/websitepix/raw-black-onyx.png");
+    }
+
+    #mineral-stone-mosaic .stone-gold {
+      background-image: url("media/images/websitepix/raw-gold-nuggets.png");
+    }
+
+    #mineral-stone-mosaic::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 6, 0.36);
+      pointer-events: none;
     }
 
     .admin-only { display: none !important; }
@@ -1284,6 +1297,21 @@
 </head>
 <body>
 
+  <div id="mineral-stone-mosaic" aria-hidden="true">
+    <div class="stone-tile stone-emerald"></div>
+    <div class="stone-tile stone-onyx"></div>
+    <div class="stone-tile stone-gold"></div>
+    <div class="stone-tile stone-gold"></div>
+    <div class="stone-tile stone-emerald"></div>
+    <div class="stone-tile stone-onyx"></div>
+    <div class="stone-tile stone-onyx"></div>
+    <div class="stone-tile stone-gold"></div>
+    <div class="stone-tile stone-emerald"></div>
+    <div class="stone-tile stone-emerald"></div>
+    <div class="stone-tile stone-onyx"></div>
+    <div class="stone-tile stone-gold"></div>
+  </div>
+
   <div class="admin-indicator-bar">
     CREATOR EDIT MODE ACTIVE — Click any image or use select buttons to update files. (Press Ctrl+Shift+E to exit)
   </div>
@@ -1303,7 +1331,7 @@
         <div>
           <div class="countdown-group-label" style="color: var(--gold-bright);">Until Next Holiday</div>
           <div class="countdown-display">
-            <div class="countdown-unit"><div class="countdown-val" id="cd-days">26</div><div class="countdown-lbl">Days</div></div>
+            <div class="countdown-unit"><div class="countdown-val" id="cd-days">25</div><div class="countdown-lbl">Days</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-hours">00</div><div class="countdown-lbl">Hours</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-mins">00</div><div class="countdown-lbl">Mins</div></div>
             <div class="countdown-unit"><div class="countdown-val" id="cd-secs">00</div><div class="countdown-lbl">Secs</div></div>
