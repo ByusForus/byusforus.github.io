@@ -1404,7 +1404,7 @@
   </div>
 
   <div class="admin-indicator-bar">
-    CREATOR EDIT MODE ACTIVE — Click any image or use select buttons to update files. (Press Ctrl+Shift+E to exit)
+    LOCAL PREVIEW MODE — Changes are visible only in this browser and do not publish to the website. (Press Ctrl+Shift+E to exit)
   </div>
 
   <!-- TOP BANNER: HOLIDAY COUNTDOWN + 7-DAY STRIKE COUNTDOWN + GUIDANCE -->
@@ -1776,6 +1776,7 @@
     <!-- 9. IMANI AUDIO PLAYER & AUDIO VAULT -->
     <section id="imani-audio-vault-section">
       <h2 class="section-title">ImanI Audio Player &amp; Audio Vault</h2>
+      <p style="margin: 10px 0 18px;"><a href="https://imani-sovereign-members-vault.roamingstoat4.chatgpt.site/" class="chat-send-btn" style="display:inline-block; text-decoration:none;">🔒 Enter the Sovereign Members Vault</a></p>
       <div class="doctrine-card">
         <div class="vault-grid">
           <div class="audio-player-card">
@@ -1929,7 +1930,7 @@
   <footer>
     <p>ImanI Cultural Movement &copy; 2026. All Rights Reserved.</p>
     <p style="margin-top: 6px;">
-      <a href="javascript:void(0)" onclick="toggleAdminEditMode()" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem;">Creator Portal</a>
+      <a href="javascript:void(0)" onclick="toggleAdminEditMode()" style="color: var(--text-muted); text-decoration: none; font-size: 0.78rem;">Local preview tools</a> &nbsp; · &nbsp; <a href="https://imani-sovereign-members-vault.roamingstoat4.chatgpt.site/" style="color: var(--gold-bright); font-size: 0.9rem;">Creator Portal / Members Vault</a>
     </p>
   </footer>
 
@@ -1948,18 +1949,13 @@
       <button type="button" class="lightbox-close-btn" onclick="closeMembershipModal()">&times;</button>
       <h3 style="color: var(--gold-bright); font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">ImanI Sovereign Pass</h3>
       <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 18px;">
-        This archive item is locked for Sovereign Membership holders. Enter your member passphrase below to unlock.
+        Exclusive media has moved to the protected ImanI Sovereign Members Vault. Sign in with your individual account; Karma must approve your membership.
       </p>
-      <div style="display: flex; gap: 8px; justify-content: center;">
-        <input type="password" id="member-pass-input" class="chat-input" placeholder="Passphrase..." style="max-width: 220px;" onkeydown="if(event.key==='Enter') submitMemberPass()">
-        <button type="button" class="chat-send-btn" onclick="submitMemberPass()">Unlock</button>
-      </div>
-      <p id="member-pass-error" style="color: #ff5555; font-size: 0.8rem; margin-top: 8px; display: none;">Invalid passphrase. Please try again.</p>
+      <a href="https://imani-sovereign-members-vault.roamingstoat4.chatgpt.site/" class="chat-send-btn" style="display:inline-block; text-decoration:none;">Open the Sovereign Members Vault</a>
     </div>
   </div>
 
   <script>
-    const SECRET_ADMIN_KEY = "[removed]";
 
     const chattysWisdomDeck = [
       { title: "Speak Your Name With Authority", affirmation: "“I M ImanI — I define my standing from within, never by outside permission.”", reflection: "Every day begins with the words you allow to govern your mind. When you stand in your own proper name, outside labels lose their power over your focus, your peace, and your decisions." },
@@ -2296,7 +2292,7 @@
       { title: "Chapter 8A — Health Is Civilization Maintenance", tag: "Health & Vitality", src: "media/images/imanipix/chapter-8a-health-is-civilization-maintenance.png", isLocked: false },
       { title: "ImanI Agenda Not Theirs", tag: "Sovereign Agenda", src: "media/images/imanipix/imani-agenda-not-theirs-square.png", isLocked: false },
       { title: "ImanI We Are a New People", tag: "Identity", src: "media/images/imanipix/imani-we-are-a-new-people-sign-two.jpg", isLocked: false },
-      { title: "ImanI By My Own Authority Sovereignty", tag: "Members Only Vault", src: "media/images/imanipix/member-only/imani-by-my-own-authority-sovereignty-two.png", isLocked: true }
+      { title: "ImanI By My Own Authority Sovereignty", tag: "Members Only Vault", isLocked: true }
     ];
 
     const permanentAudioLibrary = [
@@ -2314,24 +2310,24 @@
       { title: "Written in the Law", category: "ImanI story", src: "media/audio/story/written-in-the-law.mp3", isLocked: false },
       { title: "Declaration of the New Breed", category: "ImanI story", src: "media/audio/story/declaration-of-the-new-breed.mp3", isLocked: false },
       { title: "Checkmate Mindset", category: "ImanI story", src: "media/audio/story/checkmate-mindset.mp3", isLocked: false },
-      { title: "Mystery 1 Cycle of ImanI Female", category: "The mysteries", src: "media/audio/mysteries/mystery-01-female.mp3", isLocked: true },
-      { title: "Mystery 1 Cycle of ImanI Male", category: "The mysteries", src: "media/audio/mysteries/mystery-01-male.mp3", isLocked: true },
-      { title: "Mystery 2 The Mirror That Doesn't Lie", category: "The mysteries", src: "media/audio/mysteries/mystery-02-mirror.wav", isLocked: true },
-      { title: "Mystery 3 Between the Pillars", category: "The mysteries", src: "media/audio/mysteries/mystery-03-pillars.mp3", isLocked: true },
-      { title: "Mystery 4 Solar and Lunar Power", category: "The mysteries", src: "media/audio/mysteries/mystery-04-solar-lunar.mp3", isLocked: true },
-      { title: "Mystery 5 I and I, Essence and Unity", category: "The mysteries", src: "media/audio/mysteries/mystery-05-essence-unity.mp3", isLocked: true },
-      { title: "Mystery 6 I M is I Am", category: "The mysteries", src: "media/audio/mysteries/mystery-06-i-m-is-i-am.mp3", isLocked: true },
-      { title: "Mystery 7 I M ani I M Beautiful", category: "The mysteries", src: "media/audio/mysteries/mystery-07-very-beautiful.mp3", isLocked: true },
-      { title: "Mystery 8 The Initiation The Sacred Circle", category: "The mysteries", src: "media/audio/mysteries/mystery-08-sacred-circle.wav", isLocked: true },
-      { title: "Mystery 9 We Got Systems Too", category: "The mysteries", src: "media/audio/mysteries/mystery-09-systems.mp3", isLocked: true },
-      { title: "Mystery 10 Rhythm of Return", category: "The mysteries", src: "media/audio/mysteries/mystery-10-return.wav", isLocked: true },
-      { title: "Agreement 1: Law of the Resonant Word", category: "Audio Agreements", src: "media/audio/agreements/agreement-1-resonant-word.mp3", isLocked: true },
-      { title: "Agreement 1: Words of Power", category: "Audio Agreements", src: "media/audio/agreements/agreement-1-words-of-power.mp3", isLocked: true },
-      { title: "Agreement 2: Immunity to Poison", category: "Audio Agreements", src: "media/audio/agreements/agreement-2-immunity-to-poison.wav", isLocked: true },
-      { title: "Agreement 3: Don't Make Assumptions", category: "Audio Agreements", src: "media/audio/agreements/agreement-3-no-assumptions.wav", isLocked: true },
-      { title: "Agreement 3: Rewrite Our Story", category: "Audio Agreements", src: "media/audio/agreements/agreement-3-rewrite-our-story.wav", isLocked: true },
-      { title: "Agreement 4: Always Do Your Best", category: "Audio Agreements", src: "media/audio/agreements/agreement-4-always-do-your-best.mp3", isLocked: true },
-      { title: "Agreement 5: Be Skeptical, But Learn to Listen", category: "Audio Agreements", src: "media/audio/agreements/agreement-5-listen.mp3", isLocked: true }
+      { title: "Mystery 1 Cycle of ImanI Female", category: "The mysteries", isLocked: true },
+      { title: "Mystery 1 Cycle of ImanI Male", category: "The mysteries", isLocked: true },
+      { title: "Mystery 2 The Mirror That Doesn't Lie", category: "The mysteries", isLocked: true },
+      { title: "Mystery 3 Between the Pillars", category: "The mysteries", isLocked: true },
+      { title: "Mystery 4 Solar and Lunar Power", category: "The mysteries", isLocked: true },
+      { title: "Mystery 5 I and I, Essence and Unity", category: "The mysteries", isLocked: true },
+      { title: "Mystery 6 I M is I Am", category: "The mysteries", isLocked: true },
+      { title: "Mystery 7 I M ani I M Beautiful", category: "The mysteries", isLocked: true },
+      { title: "Mystery 8 The Initiation The Sacred Circle", category: "The mysteries", isLocked: true },
+      { title: "Mystery 9 We Got Systems Too", category: "The mysteries", isLocked: true },
+      { title: "Mystery 10 Rhythm of Return", category: "The mysteries", isLocked: true },
+      { title: "Agreement 1: Law of the Resonant Word", category: "Audio Agreements", isLocked: true },
+      { title: "Agreement 1: Words of Power", category: "Audio Agreements", isLocked: true },
+      { title: "Agreement 2: Immunity to Poison", category: "Audio Agreements", isLocked: true },
+      { title: "Agreement 3: Don't Make Assumptions", category: "Audio Agreements", isLocked: true },
+      { title: "Agreement 3: Rewrite Our Story", category: "Audio Agreements", isLocked: true },
+      { title: "Agreement 4: Always Do Your Best", category: "Audio Agreements", isLocked: true },
+      { title: "Agreement 5: Be Skeptical, But Learn to Listen", category: "Audio Agreements", isLocked: true }
     ];
 
     const streamArchiveItems = [
@@ -2429,35 +2425,15 @@
       if (badge) badge.style.display = "none";
     }
 
-    function isMemberUnlocked() {
-      return localStorage.getItem("imani_member_active") === "true";
-    }
-
+    // All exclusive media lives in the authenticated, server-protected Vault.
+    function isMemberUnlocked() { return false; }
     function openMembershipModal() {
       const modal = document.getElementById("membership-modal");
-      const err = document.getElementById("member-pass-error");
-      if (err) err.style.display = "none";
       if (modal) modal.style.display = "flex";
     }
-
     function closeMembershipModal() {
       const modal = document.getElementById("membership-modal");
       if (modal) modal.style.display = "none";
-    }
-
-    function submitMemberPass() {
-      const input = document.getElementById("member-pass-input");
-      const err = document.getElementById("member-pass-error");
-      if (!input) return;
-      if (input.value.trim().toUpperCase() === SECRET_ADMIN_KEY) {
-        localStorage.setItem("imani_member_active", "true");
-        closeMembershipModal();
-        renderPictureList("boycott-list-container", boycottPictureLibrary, activeBoycottIndex, selectBoycottPicture);
-        renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
-        renderPlaylistItems();
-      } else if (err) {
-        err.style.display = "block";
-      }
     }
 
     function openMediaLightbox(src, caption) {
@@ -2475,23 +2451,15 @@
       if (modal) modal.style.display = "none";
     }
 
+    // Public-page preview controls are browser-local, not an administrator login.
     function isEditModeActive() {
-      return localStorage.getItem("imani_admin_edit_mode") === "true" || window.location.search.includes("edit=true");
+      return sessionStorage.getItem("imani_local_preview") === "true";
     }
 
     function toggleAdminEditMode() {
-      if (isEditModeActive()) {
-        localStorage.setItem("imani_admin_edit_mode", "false");
-        document.body.classList.remove("admin-mode");
-      } else {
-        const pass = prompt("Enter Creator Passphrase:");
-        if (pass && pass.toUpperCase() === SECRET_ADMIN_KEY) {
-          localStorage.setItem("imani_admin_edit_mode", "true");
-          document.body.classList.add("admin-mode");
-        } else if (pass !== null) {
-          alert("Incorrect passphrase.");
-        }
-      }
+      const enabled = !isEditModeActive();
+      sessionStorage.setItem("imani_local_preview", String(enabled));
+      document.body.classList.toggle("admin-mode", enabled);
     }
 
     window.addEventListener("keydown", (e) => {
@@ -2813,7 +2781,7 @@
         row.onclick = () => onSelectCallback(index);
 
         row.innerHTML = `
-          <img src="${encodeURI(item.src)}" alt="${item.title}" class="pic-queue-thumb" style="${isLockedItem ? "filter: blur(3px) brightness(0.5);" : ""}" onerror="this.style.opacity='0.4';">
+          ${isLockedItem ? '<span class="pic-queue-thumb" style="display:grid;place-items:center;background:#101a15;color:#D4AF37" aria-label="Members only">🔒</span>' : `<img src="${encodeURI(item.src)}" alt="${item.title}" class="pic-queue-thumb" onerror="this.style.opacity='0.4';">`}
           <div class="pic-queue-meta">
             <span class="pic-queue-title">${index + 1}. ${item.title}</span>
             <span class="pic-queue-tag">${isLockedItem ? "Locked • Members Only" : item.tag}</span>
@@ -3107,6 +3075,10 @@
       renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
       renderPlaylistItems();
       renderWisdomCard(getTodaysWisdomIndex());
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
     }
 
     if (document.readyState === "loading") {

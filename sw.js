@@ -1,21 +1,10 @@
-const CACHE_NAME = 'imani-cache-v1';
-const ASSETS_TO_CACHE = [
-  './index.html',
-  './manifest.json',
-  './media/images/header-emblem.png',
-  './media/images/Chatty Wisdom Header.png',
-  './media/images/chatty-wisdom-landscape.png',
-  './media/images/we-r-imani-poster.png'
-];
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
-  );
+// Purge obsolete, cached public-site pages and use the network for current content.
+self.addEventListener('install', event => { self.skipWaiting(); });
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => name.startsWith('imani-cache-')).map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener('fetch', event => {
-  event.respondWith(
-    caches.match(event.request).then(response => response || fetch(event.request))
-  );
-});
+// No media or authentication responses are cached by this service worker.
