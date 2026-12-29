@@ -1481,7 +1481,7 @@
   <main>
 
     <div aria-label="Members music" style="text-align:center; margin: 0 0 18px;">
-      <a id="members-music-link" class="doctrine-btn active" href="https://imani-sovereign-members-vault.roamingstoat4.chatgpt.site/music" style="display:inline-flex; text-decoration:none; justify-content:center; min-width:150px;">Music</a>
+      <a id="members-music-link" class="doctrine-btn active" href="#imani-audio-vault-section" onclick="activateInlineMusic()" style="display:inline-flex; text-decoration:none; justify-content:center; min-width:150px;">Music</a>
       <p style="margin:6px 0 0; font-size:0.85rem; color:var(--text-muted);">Members only</p>
     </div>
 
@@ -1821,9 +1821,10 @@
                 <button type="button" class="audio-tab-btn" onclick="setAudioCategory('ImanI story', this)">Story (Free)</button>
                 <button type="button" class="audio-tab-btn" onclick="setAudioCategory('The mysteries', this)">🔒 Mysteries</button>
                 <button type="button" class="audio-tab-btn" onclick="setAudioCategory('Audio Agreements', this)">🔒 Agreements</button>
-                <a class="audio-tab-btn" id="members-only-player-link" href="https://imani-sovereign-members-vault.roamingstoat4.chatgpt.site/music" style="text-decoration:none;display:inline-flex;align-items:center;" aria-label="Music — Members Only">🔒 Music</a>
+                <button type="button" class="audio-tab-btn" id="members-only-player-link" onclick="activateInlineMusic()" aria-label="Music — Members Only">Music</button>
               </div>
             </div>
+            <p id="inline-music-status" role="status" aria-live="polite" style="display:none;margin:8px 0;color:var(--gold-bright);font-size:0.9rem;"></p>
             <div class="playlist-items-scroll" id="playlist-items-container"></div>
           </div>
         </div>
@@ -2826,7 +2827,78 @@
       renderPictureList("still-list-container", stillPictureLibrary, activeStillIndex, selectStillPicture);
     }
 
+
+    const memberMusicOrigin = "https://imani-sovereign-members-vault.roamingstoat4.chatgpt.site";
+    let memberMusicWindow = null, memberMusicState = "", memberMusicTracks = [], memberMusicRequest = 0, memberMusicPending = null, memberMusicBlob = null;
+    function memberMusicStatus(message) {
+      const el = document.getElementById("inline-music-status");
+      el.style.display = message && currentAudioCategory === "Music" ? "block" : "none";
+      el.textContent = message;
+    }
+    function releaseMemberMusicAudio() {
+      if(memberMusicBlob) {
+        const audio = document.getElementById("main-audio");
+        audio.pause(); audio.removeAttribute("src"); audio.load();
+        URL.revokeObjectURL(memberMusicBlob); memberMusicBlob = null;
+      }
+    }
+    function activateInlineMusic() {
+      const button = document.getElementById("members-only-player-link");
+      if(currentAudioCategory !== "Music") setAudioCategory("Music", button);
+      if(memberMusicTracks.length && memberMusicWindow && !memberMusicWindow.closed) {
+        memberMusicStatus(memberMusicTracks.length + " songs · Members Only"); renderPlaylistItems(); return;
+      }
+      connectInlineMusic();
+    }
+    function connectInlineMusic() {
+      memberMusicTracks=[]; memberMusicPending=null; memberMusicRequest++; releaseMemberMusicAudio();
+      memberMusicState=Array.from(crypto.getRandomValues(new Uint8Array(32)), b=>b.toString(16).padStart(2,"0")).join("");
+      memberMusicWindow=window.open(memberMusicOrigin+"/music-connect#state="+memberMusicState,"imaniMembersMusic");
+      if(!memberMusicWindow) {memberMusicStatus("Allow pop-ups, then click Music again to sign in.");renderPlaylistItems();return;}
+      memberMusicStatus("Sign in to the Vault in the new window, click Connect player, then return here. If sign-in disconnects the window, click Music again after signing in.");
+      renderPlaylistItems();
+    }
+    function renderMemberMusic() {
+      const container=document.getElementById("playlist-items-container");
+      container.replaceChildren();
+      if(!memberMusicTracks.length) {
+        const note=document.createElement("p");note.textContent="Members Only — connect your approved Vault account to play music.";note.style.padding="12px";container.append(note);
+        const button=document.createElement("button");button.type="button";button.className="audio-tab-btn";button.textContent="Connect or reconnect Music";button.addEventListener("click",connectInlineMusic);container.append(button);return;
+      }
+      memberMusicTracks.forEach((track,index)=>{
+        const item=document.createElement("button");item.type="button";item.className="playlist-item"+(index===activeTrackIndex?" active":"");item.style.width="100%";item.style.textAlign="left";
+        const title=document.createElement("span");title.className="track-title";title.textContent=track.title;
+        const badge=document.createElement("span");badge.className="track-duration";badge.textContent="▶ Play";item.append(title,badge);
+        item.addEventListener("click",()=>playTrackByIndex(index));container.append(item);
+      });
+    }
+    function playMemberMusic(index) {
+      if(!memberMusicWindow||memberMusicWindow.closed||!memberMusicTracks.length) {memberMusicTracks=[];memberMusicStatus("Connection closed. Click Music to reconnect.");renderMemberMusic();return;}
+      const track=memberMusicTracks[index];if(!track)return;
+      const audio=document.getElementById("main-audio");audio.pause();releaseMemberMusicAudio();
+      activeTrackIndex=index;document.getElementById("current-title").textContent=track.title;document.getElementById("current-category").textContent="Music · Members Only";
+      memberMusicPending={request:++memberMusicRequest,id:track.id,type:track.type,size:track.size};
+      memberMusicStatus("Loading "+track.title+"…");renderMemberMusic();
+      memberMusicWindow.postMessage({channel:"imani-music-v1",state:memberMusicState,kind:"track",id:track.id,request:memberMusicPending.request},memberMusicOrigin);
+    }
+    window.addEventListener("message",event=>{
+      const m=event.data;if(event.origin!==memberMusicOrigin||event.source!==memberMusicWindow||m?.channel!=="imani-music-v1"||m.state!==memberMusicState)return;
+      if(m.kind==="ready"&&Array.isArray(m.tracks)) {
+        memberMusicTracks=m.tracks.filter(t=>t&&typeof t.title==="string"&&/^[a-f0-9-]{36}$/.test(t.id)&&typeof t.type==="string"&&t.type.startsWith("audio/")&&Number.isSafeInteger(t.size)&&t.size>0&&t.size<=62914560);
+        if(currentAudioCategory==="Music"){activeTrackIndex=0;memberMusicStatus(memberMusicTracks.length+" songs · Members Only. Choose a track.");renderMemberMusic();}return;
+      }
+      if(currentAudioCategory!=="Music"||!memberMusicPending||m.request!==memberMusicPending.request)return;
+      if(m.kind==="error"){memberMusicPending=null;memberMusicStatus("Track unavailable. Check membership or reconnect Music.");return;}
+      if(m.kind!=="audio"||m.id!==memberMusicPending.id||m.type!==memberMusicPending.type||!(m.bytes instanceof ArrayBuffer)||m.bytes.byteLength!==memberMusicPending.size)return;
+      releaseMemberMusicAudio(); memberMusicPending=null;
+      memberMusicBlob=URL.createObjectURL(new Blob([m.bytes],{type:m.type}));
+      const audio=document.getElementById("main-audio");audio.src=memberMusicBlob;audio.play().then(()=>memberMusicStatus(memberMusicTracks.length+" songs · Members Only")).catch(()=>memberMusicStatus("Track loaded. Press Play on the website player."));
+    });
+    window.addEventListener("pagehide",()=>releaseMemberMusicAudio());
+
     function setAudioCategory(category, btnEl) {
+      if(currentAudioCategory === "Music" && category !== "Music"){memberMusicPending=null;memberMusicRequest++;releaseMemberMusicAudio();memberMusicStatus("");}
+      if(category === "Music" && currentAudioCategory !== "Music"){const audio=document.getElementById("main-audio");audio.pause();audio.removeAttribute("src");document.getElementById("main-audio-source").removeAttribute("src");audio.load();document.getElementById("current-title").textContent="Select a song";document.getElementById("current-category").textContent="Music · Members Only";}
       currentAudioCategory = category;
       document.querySelectorAll("#audio-tabs-container .audio-tab-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
@@ -2835,11 +2907,13 @@
     }
 
     function getFilteredTrackPool() {
+      if(currentAudioCategory === "Music")return memberMusicTracks;
       if (!currentAudioCategory || currentAudioCategory === "ALL") return permanentAudioLibrary;
       return permanentAudioLibrary.filter(t => t.category === currentAudioCategory);
     }
 
     function renderPlaylistItems() {
+      if(currentAudioCategory === "Music"){renderMemberMusic();return;}
       const container = document.getElementById("playlist-items-container");
       if (!container) return;
       container.innerHTML = "";
@@ -2873,6 +2947,7 @@
     }
 
     function playTrackByIndex(index) {
+      if(currentAudioCategory === "Music"){playMemberMusic(index);return;}
       const filtered = getFilteredTrackPool();
       if (index < 0 || index >= filtered.length) return;
       const track = filtered[index];
@@ -2912,6 +2987,7 @@
     }
 
     function findNextUnlockedIndex(startIdx, direction = 1) {
+      if(currentAudioCategory === "Music"){const n=memberMusicTracks.length;if(!n)return -1;if(isRandomPlay&&n>1){let x=Math.floor(Math.random()*(n-1));return x>=startIdx?x+1:x;}return (startIdx+direction+n)%n;}
       const filtered = getFilteredTrackPool();
       if (filtered.length === 0) return -1;
       const unlocked = isMemberUnlocked();
